@@ -46,12 +46,12 @@ begin
     raise exception 'register_visit: authentication required' using errcode = '28000';
   end if;
 
-  insert into public.profiles (user_id, visit_count, last_visit_at)
+  insert into public.profiles as p (user_id, visit_count, last_visit_at)
   values (uid, 1, now())
   on conflict (user_id) do update
-    set visit_count = public.profiles.visit_count + 1,
+    set visit_count = p.visit_count + 1,
         last_visit_at = now()
-  returning visit_count into new_count;
+  returning p.visit_count into new_count;
 
   return new_count;
 end;

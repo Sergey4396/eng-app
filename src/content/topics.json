@@ -1,0 +1,71 @@
+[
+  {
+    "id": "greetings",
+    "title": "Приветствия и знакомство",
+    "description": "Простые слова, чтобы поздороваться и представиться.",
+    "level": "A1",
+    "isPremium": false,
+    "words": [
+      {
+        "id": "hello",
+        "en": "hello",
+        "ru": "привет",
+        "example": "Hello! My name is Anna."
+      },
+      {
+        "id": "good-morning",
+        "en": "good morning",
+        "ru": "доброе утро",
+        "example": "Good morning! How are you?"
+      },
+      {
+        "id": "good-evening",
+        "en": "good evening",
+        "ru": "добрый вечер",
+        "example": "Good evening! Nice to meet you."
+      },
+      {
+        "id": "goodbye",
+        "en": "goodbye",
+        "ru": "до свидания",
+        "example": "Goodbye! See you tomorrow."
+      },
+      {
+        "id": "please",
+        "en": "please",
+        "ru": "пожалуйста (просьба)",
+        "example": "Please repeat that."
+      },
+      {
+        "id": "thank-you",
+        "en": "thank you",
+        "ru": "спасибо",
+        "example": "Thank you very much!"
+      },
+      {
+        "id": "sorry",
+        "en": "sorry",
+        "ru": "извините",
+        "example": "Sorry, I don't understand."
+      },
+      {
+        "id": "my-name-is",
+        "en": "my name is",
+        "ru": "меня зовут",
+        "example": "My name is Sergey."
+      },
+      {
+        "id": "nice-to-meet-you",
+        "en": "nice to meet you",
+        "ru": "приятно познакомиться",
+        "example": "Nice to meet you, Anna!"
+      },
+      {
+        "id": "how-are-you",
+        "en": "how are you?",
+        "ru": "как дела?",
+        "example": "Hi, how are you?"
+      }
+    ]
+  }
+]

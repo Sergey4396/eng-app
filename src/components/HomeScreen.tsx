@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { User } from "@supabase/supabase-js";
 import AuthDialog, { type AuthMode } from "@/components/AuthDialog";
+import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/lib/supabase";
 
 const secondaryButtonClass =
@@ -31,7 +31,7 @@ function pluralizeVisits(count: number): string {
 }
 
 export default function HomeScreen() {
-  const [user, setUser] = useState<User | null>(null);
+  const { user, loading, displayName, signOut } = useAuth();
   const [dialogMode, setDialogMode] = useState<AuthMode | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [visitStats, setVisitStats] = useState<{ userId: string; count: number } | null>(
@@ -39,35 +39,15 @@ export default function HomeScreen() {
   );
   const visitCheckedForRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (!supabase) {
-      return;
-    }
-
-    let active = true;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (active) {
-        setUser(data.session?.user ?? null);
-      }
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
-    return () => {
-      active = false;
-      subscription.unsubscribe();
-    };
-  }, []);
-
   const userId = user?.id ?? null;
 
   useEffect(() => {
-    if (!userId || !supabase || visitCheckedForRef.current === userId) {
+    if (!userId) {
+      visitCheckedForRef.current = null;
+      return;
+    }
+
+    if (!supabase || visitCheckedForRef.current === userId) {
       return;
     }
     visitCheckedForRef.current = userId;
@@ -111,19 +91,10 @@ export default function HomeScreen() {
   const visitCount =
     user && visitStats && visitStats.userId === user.id ? visitStats.count : null;
 
-  const metadataName =
-    typeof user?.user_metadata?.display_name === "string"
-      ? user.user_metadata.display_name.trim()
-      : "";
-  const displayName = metadataName || user?.email || "";
-
   async function handleSignOut() {
-    if (!supabase) {
-      return;
-    }
     setSigningOut(true);
     try {
-      await supabase.auth.signOut();
+      await signOut();
     } finally {
       setSigningOut(false);
     }
@@ -132,33 +103,34 @@ export default function HomeScreen() {
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center px-6">
       <header className="absolute right-4 top-4 flex items-center gap-2 sm:right-8 sm:top-6">
-        {user ? (
-          <button
-            type="button"
-            onClick={handleSignOut}
-            disabled={signingOut}
-            className={secondaryButtonClass}
-          >
-            {signingOut ? "Выходим…" : "Выйти"}
-          </button>
-        ) : (
-          <>
+        {!loading &&
+          (user ? (
             <button
               type="button"
-              onClick={() => setDialogMode("signin")}
+              onClick={handleSignOut}
+              disabled={signingOut}
               className={secondaryButtonClass}
             >
-              Войти
+              {signingOut ? "Выходим…" : "Выйти"}
             </button>
-            <button
-              type="button"
-              onClick={() => setDialogMode("signup")}
-              className={primaryButtonClass}
-            >
-              Зарегистрироваться
-            </button>
-          </>
-        )}
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setDialogMode("signin")}
+                className={secondaryButtonClass}
+              >
+                Войти
+              </button>
+              <button
+                type="button"
+                onClick={() => setDialogMode("signup")}
+                className={primaryButtonClass}
+              >
+                Зарегистрироваться
+              </button>
+            </>
+          ))}
       </header>
 
       <h1 className="text-center text-4xl font-bold tracking-tight sm:text-5xl">

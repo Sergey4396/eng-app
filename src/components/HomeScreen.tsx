@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import AuthDialog, { type AuthMode } from "@/components/AuthDialog";
 import { supabase } from "@/lib/supabase";
@@ -11,10 +11,33 @@ const secondaryButtonClass =
 const primaryButtonClass =
   "rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60";
 
+// Повторные открытия сайта в течение этого окна считаются одним заходом.
+const VISIT_WINDOW_MS = 30 * 60 * 1000;
+
+function lastVisitKey(userId: string): string {
+  return `eng-app:last-visit-at:${userId}`;
+}
+
+function pluralizeVisits(count: number): string {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) {
+    return "раз";
+  }
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return "раза";
+  }
+  return "раз";
+}
+
 export default function HomeScreen() {
   const [user, setUser] = useState<User | null>(null);
   const [dialogMode, setDialogMode] = useState<AuthMode | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+  const [visitStats, setVisitStats] = useState<{ userId: string; count: number } | null>(
+    null,
+  );
+  const visitCheckedForRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!supabase) {
@@ -40,6 +63,53 @@ export default function HomeScreen() {
       subscription.unsubscribe();
     };
   }, []);
+
+  const userId = user?.id ?? null;
+
+  useEffect(() => {
+    if (!userId || !supabase || visitCheckedForRef.current === userId) {
+      return;
+    }
+    visitCheckedForRef.current = userId;
+    const currentUserId = userId;
+
+    const client = supabase;
+
+    async function registerVisit() {
+      const now = Date.now();
+      const key = lastVisitKey(currentUserId);
+      const lastVisitAt = Number(window.localStorage.getItem(key) ?? 0);
+
+      if (lastVisitAt > 0 && now - lastVisitAt < VISIT_WINDOW_MS) {
+        // Заход уже учтён — просто показываем сохранённое значение.
+        const { data, error } = await client
+          .from("profiles")
+          .select("visit_count")
+          .eq("user_id", currentUserId)
+          .maybeSingle();
+        if (!error && data) {
+          setVisitStats({ userId: currentUserId, count: data.visit_count });
+        }
+        return;
+      }
+
+      const { data, error } = await client.rpc("register_visit");
+      if (error) {
+        console.error("register_visit failed:", error.message);
+        return;
+      }
+
+      window.localStorage.setItem(key, String(now));
+      if (typeof data === "number") {
+        setVisitStats({ userId: currentUserId, count: data });
+      }
+    }
+
+    void registerVisit();
+  }, [userId]);
+
+  const visitCount =
+    user && visitStats && visitStats.userId === user.id ? visitStats.count : null;
 
   const metadataName =
     typeof user?.user_metadata?.display_name === "string"
@@ -94,6 +164,12 @@ export default function HomeScreen() {
       <h1 className="text-center text-4xl font-bold tracking-tight sm:text-5xl">
         {user ? `Hello, ${displayName}` : "Hello World"}
       </h1>
+
+      {user && visitCount !== null && (
+        <p className="mt-4 text-center text-base text-foreground/60">
+          Вы заходили на сайт {visitCount} {pluralizeVisits(visitCount)}
+        </p>
+      )}
 
       {dialogMode && (
         <AuthDialog initialMode={dialogMode} onClose={() => setDialogMode(null)} />

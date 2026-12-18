@@ -471,6 +471,16 @@ export default function PoemScenePlayer({
 
   const layout = useMemo(() => (scene ? computePoemLayout(scene) : new Map()), [scene]);
 
+  // Картинка фона сцены — на мобильных растягивается на весь экран (object-fit: cover) позади сцены.
+  const backgroundUrl = useMemo(() => {
+    if (!scene) {
+      return null;
+    }
+    const backgroundNode =
+      scene.nodes.find((def) => def.id === "backgroundNode") ?? scene.nodes[0];
+    return backgroundNode?.image ? (scene.imageUrls[backgroundNode.image] ?? null) : null;
+  }, [scene]);
+
   const orderedNodes = useMemo(() => {
     const items: Array<{ def: PoemSceneNode; node: PoemLayoutNode; index: number }> = [];
     if (!scene) {
@@ -535,6 +545,10 @@ export default function PoemScenePlayer({
       />
 
       <div className="poem-shell relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6">
+        {backgroundUrl && (
+          <img src={backgroundUrl} alt="" aria-hidden="true" draggable={false} className="poem-backdrop" />
+        )}
+
         <header className="poem-topbar flex items-center justify-between gap-3">
           <button type="button" onClick={onBack} className={roundButtonClass + " poem-ctrl w-auto gap-2 px-4 text-sm font-medium"}>
             <span aria-hidden="true">←</span> Все стихи

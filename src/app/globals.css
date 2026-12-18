@@ -24,3 +24,29 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Стихи ABC: горизонтальная сцена 667×375 (как в исходном iOS-приложении). */
+.poem-stage {
+  width: min(100%, 960px, calc((100dvh - 190px) * 1.77867));
+  aspect-ratio: 667 / 375;
+}
+
+/* На телефонах/планшетах сцена занимает почти весь экран в ландшафтной ориентации. */
+@media (pointer: coarse) {
+  .poem-stage {
+    width: min(100%, 960px, calc((100dvh - 72px) * 1.77867));
+  }
+  .poem-hint {
+    display: none;
+  }
+}
+
+@keyframes poem-rotate-hint {
+  0%, 20% { transform: rotate(0deg); }
+  50%, 80% { transform: rotate(90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.poem-rotate-hint {
+  animation: poem-rotate-hint 2.4s ease-in-out infinite;
+}

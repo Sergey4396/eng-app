@@ -147,6 +147,9 @@ export default function HomeScreen() {
       )}
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Link href="/poems" className={secondaryButtonClass}>
+          Стихи ABC
+        </Link>
         <Link href="/level-test" className={secondaryButtonClass}>
           Тест на уровень
         </Link>

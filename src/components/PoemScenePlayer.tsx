@@ -8,6 +8,7 @@ import { useIsDesktop } from "@/hooks/useIsDesktop";
 import {
   POEM_STAGE_HEIGHT,
   POEM_STAGE_WIDTH,
+  POEM_TEXT_LEFT,
   computePoemLayout,
   evalPoemSceneExpr,
   hitTest,
@@ -509,15 +510,25 @@ export default function PoemScenePlayer({
     }
     const map = computePoemLayout(scene, view.w, view.h, view.s);
     if (!isDesktop) {
-      // На мобильных кнопка «назад» лежит поверх сцены в левом верхнем углу:
-      // сдвигаем большую букву вправо (минимум на 20% её ширины), чтобы они не пересекались.
       const letter = map.get("letterNode");
       if (letter) {
-        const minLeft = 52; // 4px отступ + 40px кнопка + 8px зазор
-        const shift = Math.max(
-          letter.width * 0.2,
-          minLeft - (letter.absX - letter.width / 2),
-        );
+        // В сцене C буква в исходнике заметно крупнее остальных — на мобильных чуть уменьшаем её.
+        if (scene.letter === "C") {
+          letter.width *= 0.78;
+          letter.height *= 0.78;
+        }
+        // Кнопка «назад» лежит поверх сцены в левом верхнем углу: сдвигаем букву вправо
+        // примерно на 18% её ширины, но не дальше, чем начинается текст стиха.
+        const desiredShift = letter.width * 0.18;
+        const letterRight = letter.absX + letter.width / 2;
+        let shift = desiredShift;
+        const poem = map.get("poem");
+        if (poem && poem.width > 0) {
+          const textLeft =
+            poem.absX - poem.width / 2 + poem.width * (POEM_TEXT_LEFT[scene.letter] ?? 0.05);
+          const allowed = textLeft - 6 - letterRight;
+          shift = Math.min(shift, Math.max(0, allowed));
+        }
         if (shift > 0) {
           letter.absX += shift;
           letter.relX += shift;

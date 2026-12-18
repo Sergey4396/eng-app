@@ -2,15 +2,23 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
+import { useAuth } from "@/components/AuthProvider";
 import Keyboard from "@/components/Keyboard";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import {
+  readStoredKeyboardLayout,
+  storeKeyboardLayout,
+  useStoredKeyboardLayout,
+} from "@/hooks/useStoredKeyboardLayout";
 import {
   CAPS_LOCK_KEY_INDEX,
   KEY_CODE_TO_INDEX,
   KEY_COUNT,
   KEYBOARD_LAYOUTS,
+  isKeyboardLayoutId,
   type KeyboardLayoutId,
 } from "@/lib/keyboard";
+import { supabase } from "@/lib/supabase";
 
 const MAX_TEXT_LENGTH = 400;
 
@@ -25,11 +33,18 @@ const backLinkClass =
 
 export default function KeyboardTrainer() {
   const isDesktop = useIsDesktop();
-  const [layout, setLayout] = useState<KeyboardLayoutId>("us");
+  const { user } = useAuth();
+  const storedLayout = useStoredKeyboardLayout();
+  const [remoteLayout, setRemoteLayout] = useState<KeyboardLayoutId | null>(null);
   const [text, setText] = useState("");
   const [pressed, setPressed] = useState<boolean[]>(ALL_RELEASED);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const capsLockTimerRef = useRef<number | null>(null);
+  const layoutTouchedRef = useRef(false);
+
+  // Итоговая раскладка: для вошедшего пользователя — из профиля (когда загрузится),
+  // до ответа базы и для гостя — сохранённая в браузере.
+  const layout: KeyboardLayoutId = remoteLayout ?? storedLayout;
 
   // Автофокус в поле ввода — только на ПК, чтобы на телефоне не выскакивала экранная клавиатура.
   useEffect(() => {
@@ -37,6 +52,84 @@ export default function KeyboardTrainer() {
       textareaRef.current?.focus({ preventScroll: true });
     }
   }, [isDesktop]);
+
+  // Загрузка раскладки из профиля пользователя (и перенос гостевого выбора в профиль).
+  useEffect(() => {
+    if (!user || !supabase) {
+      return;
+    }
+
+    layoutTouchedRef.current = false;
+    let cancelled = false;
+    const client = supabase;
+    const userId = user.id;
+
+    async function loadRemoteLayout() {
+      const { data, error } = await client
+        .from("profiles")
+        .select("keyboard_layout")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+      if (cancelled || layoutTouchedRef.current) {
+        return;
+      }
+      if (error) {
+        console.error("Не удалось загрузить раскладку клавиатуры:", error.message);
+        return;
+      }
+
+      const remote = data?.keyboard_layout;
+      if (isKeyboardLayoutId(remote)) {
+        setRemoteLayout(remote);
+        storeKeyboardLayout(remote);
+        return;
+      }
+
+      // В профиле выбор ещё не сохранён — переносим туда локальный выбор,
+      // если пользователь уже что-то выбирал в этом браузере.
+      const local = readStoredKeyboardLayout();
+      if (!local) {
+        return;
+      }
+      const { error: saveError } = await client
+        .from("profiles")
+        .upsert({ user_id: userId, keyboard_layout: local }, { onConflict: "user_id" });
+      if (saveError) {
+        console.error("Не удалось сохранить раскладку клавиатуры:", saveError.message);
+      }
+    }
+
+    void loadRemoteLayout();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  function handleSelectLayout(next: KeyboardLayoutId) {
+    if (next === layout) {
+      return;
+    }
+    layoutTouchedRef.current = true;
+    storeKeyboardLayout(next);
+
+    if (!user || !supabase) {
+      return;
+    }
+
+    setRemoteLayout(next);
+    const client = supabase;
+    const userId = user.id;
+    void client
+      .from("profiles")
+      .upsert({ user_id: userId, keyboard_layout: next }, { onConflict: "user_id" })
+      .then(({ error }) => {
+        if (error) {
+          console.error("Не удалось сохранить раскладку клавиатуры:", error.message);
+        }
+      });
+  }
 
   useEffect(() => {
     function releaseKey(index: number) {
@@ -157,7 +250,7 @@ export default function KeyboardTrainer() {
                   aria-pressed={active}
                   // Не забираем фокус у поля ввода при клике мышью.
                   onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => setLayout(item.id)}
+                  onClick={() => handleSelectLayout(item.id)}
                   className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm transition-colors ${
                     active
                       ? "bg-white font-medium text-neutral-900"

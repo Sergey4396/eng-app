@@ -112,6 +112,15 @@ export const KEYBOARD_LAYOUTS: { id: KeyboardLayoutId; label: string; hint: stri
   { id: "en", label: "Английская", hint: "UK" },
 ];
 
+export const DEFAULT_KEYBOARD_LAYOUT: KeyboardLayoutId = "us";
+
+/** Ключ в localStorage для гостей и для мгновенного выбора до ответа базы. */
+export const KEYBOARD_LAYOUT_STORAGE_KEY = "eng-app:keyboard-layout";
+
+export function isKeyboardLayoutId(value: unknown): value is KeyboardLayoutId {
+  return value === "us" || value === "en";
+}
+
 export const keyboardLayouts = keyboardLayoutsData as unknown as Record<
   KeyboardLayoutId,
   KeyboardLayoutData

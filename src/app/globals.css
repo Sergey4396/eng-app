@@ -33,38 +33,31 @@ body {
   isolation: isolate;
 }
 
-/* Фон сцены во весь экран на мобильных (на десктопе не показывается). */
-.poem-backdrop {
-  display: none;
-}
-
-/* Телефоны и планшеты (тач): сцена во весь экран, кнопки поверх. */
+/* Телефоны и планшеты (тач): фон сцены во весь экран, сама сцена вписывается в оставшееся место. */
 @media (pointer: coarse) {
   .poem-main {
-    min-height: 100dvh;
+    height: 100dvh;
+    min-height: 0;
     background: #000;
   }
   .poem-glow {
     display: none;
   }
   .poem-shell {
-    position: fixed;
-    inset: 0;
-    max-width: none;
-    /* Сверху — отдельная полоса под кнопки (52px + запас), чтобы сцена их не перекрывала. */
-    padding: 56px 0 0;
-    background: #000;
-  }
-  .poem-backdrop {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
+    /* Обычный поток вместо position: fixed — размеры сцены и фона считаются от одного контейнера,
+       поэтому на iOS/iPadOS не возникает расхождения между fixed-элементом и 100dvh. */
+    position: relative;
+    flex: 1;
     height: 100%;
+    min-height: 0;
     max-width: none;
-    object-fit: cover;
-    pointer-events: none;
+    width: 100%;
+    padding: 56px 0 0;
+    background-color: #000;
+    background-image: var(--poem-backdrop, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
   .poem-topbar {
     position: absolute;
@@ -97,11 +90,12 @@ body {
     flex: 1;
     min-height: 0;
     width: 100%;
+    /* Размеры сцены считаем от реального размера этого блока (container query units),
+       а не от 100dvh — так сцена всегда ровно вписывается в доступное место. */
+    container-type: size;
   }
   .poem-stage {
-    /* Сцена целиком вписывается в оставшуюся высоту (или ширину) без искажений,
-       а фон позади (.poem-backdrop) занимает весь экран. */
-    width: min(100vw, calc((100dvh - 56px) * 1.77867));
+    width: min(100cqw, calc(100cqh * 1.77867));
     max-width: none;
     flex-shrink: 1;
     border: none;

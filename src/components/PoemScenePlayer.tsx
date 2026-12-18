@@ -22,6 +22,10 @@ type Offset = { dx: number; dy: number };
 
 const ZERO_OFFSET: Offset = { dx: 0, dy: 0 };
 
+// «noImage» в исходных сценах — белый квадрат-заглушка; для нас это «ничего не показывать».
+const TRANSPARENT_IMAGE =
+  "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 type ActiveAnim = {
   frames: string[];
   tpfMs: number;
@@ -129,9 +133,11 @@ export default function PoemScenePlayer({
       return;
     }
     const urls = frames
-      .map((name) => current.imageUrls[name])
+      .map((name) =>
+        name === "noImage" ? TRANSPARENT_IMAGE : current.imageUrls[name],
+      )
       .filter((url): url is string => Boolean(url));
-    if (urls.length === 0) {
+    if (urls.length === 0 || urls.every((url) => url === TRANSPARENT_IMAGE)) {
       return;
     }
     const tpfMs = Math.max(16, timePerFrame * 1000);
@@ -230,6 +236,10 @@ export default function PoemScenePlayer({
             return;
           }
           case "setTexture": {
+            if (op.image === "noImage") {
+              setImages((prev) => ({ ...prev, [op.node]: TRANSPARENT_IMAGE }));
+              return;
+            }
             const url = sc.imageUrls[op.image];
             if (url) {
               setImages((prev) => ({ ...prev, [op.node]: url }));
@@ -364,7 +374,7 @@ export default function PoemScenePlayer({
 
         const initial: Record<string, string> = {};
         for (const node of data.nodes) {
-          if (node.image && data.imageUrls[node.image]) {
+          if (node.image && node.image !== "noImage" && data.imageUrls[node.image]) {
             initial[node.id] = data.imageUrls[node.image];
           }
         }
@@ -544,11 +554,14 @@ export default function PoemScenePlayer({
         className="poem-glow pointer-events-none absolute left-1/2 top-[-260px] h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-amber-400/20 blur-[130px] dark:bg-indigo-500/20"
       />
 
-      <div className="poem-shell relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6">
-        {backgroundUrl && (
-          <img src={backgroundUrl} alt="" aria-hidden="true" draggable={false} className="poem-backdrop" />
-        )}
-
+      <div
+        className="poem-shell relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6"
+        style={
+          backgroundUrl
+            ? ({ "--poem-backdrop": `url("${backgroundUrl}")` } as React.CSSProperties)
+            : undefined
+        }
+      >
         <header className="poem-topbar flex items-center justify-between gap-3">
           <button type="button" onClick={onBack} className={roundButtonClass + " poem-ctrl w-auto gap-2 px-4 text-sm font-medium"}>
             <span aria-hidden="true">←</span> Все стихи
@@ -584,7 +597,10 @@ export default function PoemScenePlayer({
               >
                 {orderedNodes.map(({ def, node, index }) => {
                   const url =
-                    images[def.id] ?? (def.image ? scene.imageUrls[def.image] : undefined);
+                    images[def.id] ??
+                    (def.image && def.image !== "noImage"
+                      ? scene.imageUrls[def.image]
+                      : undefined);
                   if (!url || hiddenNodes[def.id]) {
                     return null;
                   }

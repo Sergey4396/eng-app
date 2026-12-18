@@ -609,17 +609,47 @@ export default function PoemScenePlayer({
 
       <div className="poem-shell relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6">
         <header className="poem-topbar flex items-center justify-between gap-3">
-          <button type="button" onClick={onBack} className={roundButtonClass + " poem-ctrl w-auto gap-2 px-4 text-sm font-medium"}>
-            <span aria-hidden="true">←</span> Все стихи
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Все стихи"
+            className={roundButtonClass + " poem-ctrl poem-back w-auto gap-2 px-4 text-sm font-medium"}
+          >
+            <span aria-hidden="true">←</span>
+            <span className="poem-back-label">Все стихи</span>
           </button>
           <div className="flex items-center gap-2">
             <span className="poem-letter-tag mr-1 text-sm text-foreground/50">Буква {letter}</span>
-            <button type="button" onClick={onPrev} aria-label="Предыдущий стих" className={roundButtonClass + " poem-ctrl"}>
-              ‹
-            </button>
-            <button type="button" onClick={onNext} aria-label="Следующий стих" className={roundButtonClass + " poem-ctrl"}>
-              ›
-            </button>
+            <div className="poem-nav flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onPrev}
+                aria-label="Предыдущий стих"
+                className={roundButtonClass + " poem-ctrl poem-prev p-0"}
+              >
+                <img
+                  src="/poems/img/poem-btn-prev.png"
+                  alt=""
+                  draggable={false}
+                  className="poem-nav-img"
+                />
+                <span className="poem-nav-glyph">‹</span>
+              </button>
+              <button
+                type="button"
+                onClick={onNext}
+                aria-label="Следующий стих"
+                className={roundButtonClass + " poem-ctrl poem-next p-0"}
+              >
+                <img
+                  src="/poems/img/poem-btn-next.png"
+                  alt=""
+                  draggable={false}
+                  className="poem-nav-img"
+                />
+                <span className="poem-nav-glyph">›</span>
+              </button>
+            </div>
           </div>
         </header>
 

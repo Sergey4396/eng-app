@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import AuthDialog, { type AuthMode } from "@/components/AuthDialog";
 import { useAuth } from "@/components/AuthProvider";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { supabase } from "@/lib/supabase";
 
 const secondaryButtonClass =
@@ -32,6 +34,7 @@ function pluralizeVisits(count: number): string {
 
 export default function HomeScreen() {
   const { user, loading, displayName, signOut } = useAuth();
+  const isDesktop = useIsDesktop();
   const [dialogMode, setDialogMode] = useState<AuthMode | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [visitStats, setVisitStats] = useState<{ userId: string; count: number } | null>(
@@ -141,6 +144,12 @@ export default function HomeScreen() {
         <p className="mt-4 text-center text-base text-foreground/60">
           Вы заходили на сайт {visitCount} {pluralizeVisits(visitCount)}
         </p>
+      )}
+
+      {isDesktop && (
+        <Link href="/trainer" className={`mt-8 ${secondaryButtonClass}`}>
+          Клавиатурный тренажёр
+        </Link>
       )}
 
       {dialogMode && (

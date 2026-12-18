@@ -5,6 +5,7 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import PoemScenePlayer from "@/components/PoemScenePlayer";
+import RotateDeviceOverlay from "@/components/RotateDeviceOverlay";
 import { POEM_LETTERS } from "@/lib/poems";
 
 function readHashLetter(): string | null {
@@ -69,17 +70,17 @@ export default function PoemsHub() {
           </Link>
         </header>
 
-        <div className="flex flex-1 flex-col items-center justify-center py-8">
+        <div className="poem-menu flex flex-1 flex-col items-center justify-center py-8">
           <h1 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
             Стихи ABC
           </h1>
-          <p className="mt-3 max-w-xl text-center text-sm leading-relaxed text-foreground/65 sm:text-base">
+          <p className="poem-menu-intro mt-3 max-w-xl text-center text-sm leading-relaxed text-foreground/65 sm:text-base">
             26 коротких английских стихов — по одному на каждую букву алфавита. Выбирайте
             букву: внутри картинки, звуки и анимации. Нажимайте на предметы и персонажей —
             они оживают.
           </p>
 
-          <div className="mt-8 grid w-full max-w-2xl grid-cols-4 gap-3 sm:grid-cols-6 sm:gap-4 md:grid-cols-7">
+          <div className="poem-grid mt-8 grid w-full max-w-2xl grid-cols-4 gap-3 sm:grid-cols-6 sm:gap-4 md:grid-cols-7">
             {POEM_LETTERS.map((item) => (
               <button
                 key={item}
@@ -99,6 +100,7 @@ export default function PoemsHub() {
           </div>
         </div>
       </div>
+      <RotateDeviceOverlay />
     </main>
   );
 }

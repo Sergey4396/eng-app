@@ -404,13 +404,13 @@ def parse_touches(body, letter, anims):
                 'ops': [{'type': 'animate', 'node': nm.group(1) if nm else hit, 'frames': frames, 'timePerFrame': tm.group(1) if tm else '1/30'}]
                 + ([{'type': 'sound', 'name': resolve_str(sm.group(1), letter)}] if sm else [])
             }
-            entry['kind'] = 'anim'; entry['anim'] = name
+            entry['kind'] = 'anim'; entry['anims'] = [name]
             entries.append(entry); continue
         if calls:
-            entry['kind'] = 'anim'; entry['anim'] = calls[0]
+            entry['kind'] = 'anim'; entry['anims'] = calls
             entries.append(entry); continue
         warn(f'[{letter}] touchesBegan: пустое действие для {hit}: {b.strip()[:100]}')
-        entry['kind'] = 'anim'; entry['anim'] = None
+        entry['kind'] = 'anim'; entry['anims'] = []
         entries.append(entry)
     return entries
 

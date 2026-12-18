@@ -38,7 +38,8 @@ export type PoemTouchEntry = {
   guard?: string;
   cooldown?: { slot: number; seconds: number };
   kind: "restart" | "anim";
-  anim?: string | null;
+  /** Одно нажатие может запускать несколько анимаций (например, тучка + капли). */
+  anims?: string[];
 };
 
 export type PoemScene = {
@@ -64,6 +65,7 @@ export type PoemLayoutNode = {
   /** Центр в координатах сцены (начало координат — левый нижний угол, как в SpriteKit). */
   absX: number;
   absY: number;
+  /** Итоговый z с учётом zPosition родителей. */
   z: number;
 };
 
@@ -153,6 +155,7 @@ export function computePoemLayout(
     }
 
     const parent = def.parent ? layout.get(def.parent) : undefined;
+    const ownZ = def.z ?? 0;
     layout.set(def.id, {
       def,
       width,
@@ -161,7 +164,9 @@ export function computePoemLayout(
       relY,
       absX: parent ? parent.absX + relX : relX,
       absY: parent ? parent.absY + relY : relY,
-      z: def.z ?? 0,
+      // В SpriteKit zPosition ребёнка отсчитывается от zPosition родителя
+      // (звёздочки Клары: 3 + 2.5 = 5.5 — выше девочки; тучка с каплями: 3 + 3 = 6).
+      z: parent ? parent.z + ownZ : ownZ,
     });
   }
 

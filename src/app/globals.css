@@ -31,13 +31,82 @@ body {
   aspect-ratio: 667 / 375;
 }
 
-/* На телефонах/планшетах сцена занимает почти весь экран в ландшафтной ориентации. */
+/* Телефоны и планшеты (тач): сцена во весь экран, кнопки поверх. */
 @media (pointer: coarse) {
+  .poem-main {
+    min-height: 100dvh;
+    background: #000;
+  }
+  .poem-glow {
+    display: none;
+  }
+  .poem-shell {
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    padding: 32px 0 0;
+    background: #000;
+  }
+  .poem-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 8px 12px;
+    pointer-events: none;
+  }
+  .poem-topbar > * {
+    pointer-events: auto;
+  }
+  .poem-topbar .poem-ctrl {
+    background: rgba(0, 0, 0, 0.45);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+  .poem-topbar .poem-letter-tag {
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  }
+  .poem-body {
+    padding: 0;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
   .poem-stage {
-    width: min(100%, 960px, calc((100dvh - 72px) * 1.77867));
+    width: min(100vw, calc((100dvh - 32px) * 1.77867));
+    max-width: none;
+    flex-shrink: 1;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
   .poem-hint {
     display: none;
+  }
+}
+
+/* Компактное меню букв в ландшафте на телефоне/планшете. */
+@media (pointer: coarse) and (orientation: landscape) {
+  .poem-menu {
+    justify-content: flex-start;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .poem-menu h1 {
+    font-size: 1.25rem;
+    line-height: 1.6rem;
+  }
+  .poem-menu-intro {
+    display: none;
+  }
+  .poem-grid {
+    margin-top: 0.6rem;
+    max-width: 500px;
+    gap: 0.45rem;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
 

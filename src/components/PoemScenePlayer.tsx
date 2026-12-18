@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import RotateDeviceOverlay from "@/components/RotateDeviceOverlay";
 import {
   POEM_STAGE_HEIGHT,
   POEM_STAGE_WIDTH,
@@ -517,8 +518,8 @@ export default function PoemScenePlayer({
         restartPoem();
         continue;
       }
-      if (entry.anim) {
-        const anim = current.anims[entry.anim];
+      for (const animName of entry.anims ?? []) {
+        const anim = current.anims[animName];
         if (anim) {
           void runOps(anim.ops);
         }
@@ -527,29 +528,29 @@ export default function PoemScenePlayer({
   }
 
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
+    <main className="poem-main relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-260px] h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-amber-400/20 blur-[130px] dark:bg-indigo-500/20"
+        className="poem-glow pointer-events-none absolute left-1/2 top-[-260px] h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-amber-400/20 blur-[130px] dark:bg-indigo-500/20"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6">
-        <header className="flex items-center justify-between gap-3">
-          <button type="button" onClick={onBack} className={roundButtonClass + " w-auto gap-2 px-4 text-sm font-medium"}>
+      <div className="poem-shell relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6">
+        <header className="poem-topbar flex items-center justify-between gap-3">
+          <button type="button" onClick={onBack} className={roundButtonClass + " poem-ctrl w-auto gap-2 px-4 text-sm font-medium"}>
             <span aria-hidden="true">←</span> Все стихи
           </button>
           <div className="flex items-center gap-2">
-            <span className="mr-1 text-sm text-foreground/50">Буква {letter}</span>
-            <button type="button" onClick={onPrev} aria-label="Предыдущий стих" className={roundButtonClass}>
+            <span className="poem-letter-tag mr-1 text-sm text-foreground/50">Буква {letter}</span>
+            <button type="button" onClick={onPrev} aria-label="Предыдущий стих" className={roundButtonClass + " poem-ctrl"}>
               ‹
             </button>
-            <button type="button" onClick={onNext} aria-label="Следующий стих" className={roundButtonClass}>
+            <button type="button" onClick={onNext} aria-label="Следующий стих" className={roundButtonClass + " poem-ctrl"}>
               ›
             </button>
           </div>
         </header>
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 py-4">
+        <div className="poem-body flex flex-1 flex-col items-center justify-center gap-4 py-4">
           {error && (
             <div className="rounded-2xl border border-red-500/25 bg-red-500/10 px-5 py-4 text-sm text-red-600 dark:text-red-400">
               Не удалось загрузить стих: {error}
@@ -599,17 +600,7 @@ export default function PoemScenePlayer({
           )}
         </div>
       </div>
-      {/* Подсказка для телефонов в портретной ориентации: сцены горизонтальные. */}
-      <div className="fixed inset-0 z-50 hidden flex-col items-center justify-center gap-4 bg-background px-8 text-center text-foreground [@media(orientation:portrait)_and_(pointer:coarse)]:flex">
-        <div aria-hidden="true" className="poem-rotate-hint flex h-20 w-12 items-center justify-center rounded-2xl border-2 border-foreground/60">
-          <span className="h-1.5 w-1.5 rounded-full bg-foreground/60" />
-        </div>
-        <p className="text-base font-medium">Поверните телефон горизонтально</p>
-        <p className="max-w-xs text-sm leading-relaxed text-foreground/55">
-          Стихи ABC задуманы как горизонтальные сцены — поверните устройство, и стих
-          откроется целиком.
-        </p>
-      </div>
+      <RotateDeviceOverlay />
     </main>
   );
 }

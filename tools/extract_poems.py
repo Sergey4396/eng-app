@@ -114,15 +114,19 @@ def parse_array_exprs(content):
     return split_args(content)
 
 def parse_adapt(body):
+    """Возвращает {переменная: [значение для s=0, s=1, s=2]}."""
     arrays = {}
     for m in re.finditer(r'let\s+(\w+)\s*=\s*\[', body):
         content, _ = bracket_block(body, m.end() - 1)
-        arrays[m.group(1)] = parse_array_exprs(content)
+        arrays[m.group(1)] = [x.strip() for x in parse_array_exprs(content)]
     overrides = {}
     for m in re.finditer(r'(\w+)\s*=\s*(\w+)\[s\]', body):
         var, arr = m.group(1), m.group(2)
         if arr in arrays and arrays[arr]:
-            overrides[var] = arrays[arr][0].strip()
+            vals = arrays[arr]
+            while len(vals) < 3:
+                vals = vals + [vals[-1]]
+            overrides[var] = vals[:3]
     return overrides
 
 def parse_props(head):
@@ -514,10 +518,14 @@ def main():
         props, node_names = parse_props(head)
 
         adapt = parse_adapt(funcs.get('adaptToDifferentScreens', ''))
-        props.update(adapt)
 
         nodes, local_vars = parse_add_all_nodes(funcs.get('addAllNodes', ''), letter, props)
-        all_vars = dict(props); all_vars.update(local_vars)
+        # Все переменные сцены — в трёх вариантах (s=0: 16:9 телефон, s=1: iPhone X и новее, s=2: iPad).
+        all_vars = {}
+        for name, val in props.items():
+            all_vars[name] = list(adapt.get(name, [val, val, val]))
+        for name, val in local_vars.items():
+            all_vars[name] = [val, val, val]
 
         anims = {}
         for fname, fbody in funcs.items():

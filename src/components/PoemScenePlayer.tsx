@@ -4,6 +4,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import RotateDeviceOverlay from "@/components/RotateDeviceOverlay";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 import {
   POEM_STAGE_HEIGHT,
   POEM_STAGE_WIDTH,
@@ -11,14 +12,18 @@ import {
   evalPoemSceneExpr,
   hitTest,
   parseTimeValue,
+  pickPoemScaleIndex,
   poemNodeStyle,
   type PoemAnimOp,
   type PoemLayoutNode,
+  type PoemScaleIndex,
   type PoemScene,
   type PoemSceneNode,
 } from "@/lib/poems";
 
 type Offset = { dx: number; dy: number };
+
+type StageView = { w: number; h: number; s: PoemScaleIndex };
 
 const ZERO_OFFSET: Offset = { dx: 0, dy: 0 };
 
@@ -66,9 +71,16 @@ export default function PoemScenePlayer({
   const [offsets, setOffsets] = useState<Record<string, Offset>>({});
   const [hiddenNodes, setHiddenNodes] = useState<Record<string, boolean>>({});
 
+  const isDesktop = useIsDesktop();
+  // Реальный размер сцены на экране (для тач-устройств сцена занимает весь экран).
+  const [stageSize, setStageSize] = useState<{ w: number; h: number } | null>(() =>
+    typeof window === "undefined" ? null : { w: window.innerWidth, h: window.innerHeight },
+  );
+
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<PoemScene | null>(null);
   const layoutRef = useRef<Map<string, PoemLayoutNode>>(new Map());
+  const viewRef = useRef<StageView>({ w: POEM_STAGE_WIDTH, h: POEM_STAGE_HEIGHT, s: 0 });
   const animsRef = useRef<Map<string, ActiveAnim>>(new Map());
   const movesRef = useRef<Map<string, ActiveMove>>(new Map());
   const offsetsRef = useRef<Record<string, Offset>>({});
@@ -263,7 +275,8 @@ export default function PoemScenePlayer({
             if (!nodeId) {
               return;
             }
-            const value = evalPoemSceneExpr(sc, layout, op.value);
+            const v = viewRef.current;
+            const value = evalPoemSceneExpr(sc, layout, op.value, v.w, v.h, v.s);
             await startMove(nodeId, op.axis, value, parseTimeValue(op.duration) * 1000);
             return;
           }
@@ -364,7 +377,6 @@ export default function PoemScenePlayer({
         }
 
         sceneRef.current = data;
-        layoutRef.current = computePoemLayout(data);
         offsetsRef.current = {};
         animsRef.current.clear();
         movesRef.current.clear();
@@ -479,17 +491,58 @@ export default function PoemScenePlayer({
     };
   }, []);
 
-  const layout = useMemo(() => (scene ? computePoemLayout(scene) : new Map()), [scene]);
-
-  // Картинка фона сцены — на мобильных растягивается на весь экран (object-fit: cover) позади сцены.
-  const backgroundUrl = useMemo(() => {
-    if (!scene) {
-      return null;
+  // Логический размер сцены: на десктопе — фиксированные 667×375 (вариант s=0),
+  // на телефонах/планшетах — реальный размер экрана (фон и сцена занимают весь экран),
+  // а вариант адаптации (s) подбирается под соотношение сторон устройства.
+  const view = useMemo<StageView>(() => {
+    if (isDesktop) {
+      return { w: POEM_STAGE_WIDTH, h: POEM_STAGE_HEIGHT, s: 0 };
     }
-    const backgroundNode =
-      scene.nodes.find((def) => def.id === "backgroundNode") ?? scene.nodes[0];
-    return backgroundNode?.image ? (scene.imageUrls[backgroundNode.image] ?? null) : null;
-  }, [scene]);
+    const w = stageSize?.w || POEM_STAGE_WIDTH;
+    const h = stageSize?.h || POEM_STAGE_HEIGHT;
+    return { w, h, s: pickPoemScaleIndex(w / h) };
+  }, [isDesktop, stageSize]);
+
+  const layout = useMemo(
+    () => (scene ? computePoemLayout(scene, view.w, view.h, view.s) : new Map<string, PoemLayoutNode>()),
+    [scene, view],
+  );
+
+  // Синхронизируем refs до запуска эффектов ниже (ими пользуются анимации и обработчик нажатий).
+  useEffect(() => {
+    layoutRef.current = layout;
+    viewRef.current = view;
+  }, [layout, view]);
+
+  // Следим за реальным размером сцены на тач-устройствах (поворот экрана, панели браузера).
+  useEffect(() => {
+    if (isDesktop || !ready) {
+      return;
+    }
+    const element = stageRef.current;
+    if (!element) {
+      return;
+    }
+    const update = () => {
+      const rect = element.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) {
+        return;
+      }
+      setStageSize((prev) =>
+        prev && Math.abs(prev.w - rect.width) < 0.5 && Math.abs(prev.h - rect.height) < 0.5
+          ? prev
+          : { w: rect.width, h: rect.height },
+      );
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    window.addEventListener("orientationchange", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("orientationchange", update);
+    };
+  }, [isDesktop, ready]);
 
   const orderedNodes = useMemo(() => {
     const items: Array<{ def: PoemSceneNode; node: PoemLayoutNode; index: number }> = [];
@@ -513,12 +566,12 @@ export default function PoemScenePlayer({
       return;
     }
     const rect = stage.getBoundingClientRect();
-    if (rect.width === 0) {
+    if (rect.width === 0 || rect.height === 0) {
       return;
     }
-    const scale = rect.width / POEM_STAGE_WIDTH;
-    const x = (event.clientX - rect.left) / scale;
-    const y = POEM_STAGE_HEIGHT - (event.clientY - rect.top) / scale;
+    const v = viewRef.current;
+    const x = ((event.clientX - rect.left) / rect.width) * v.w;
+    const y = v.h - ((event.clientY - rect.top) / rect.height) * v.h;
     const now = performance.now();
 
     for (const entry of current.touches) {
@@ -554,14 +607,7 @@ export default function PoemScenePlayer({
         className="poem-glow pointer-events-none absolute left-1/2 top-[-260px] h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-amber-400/20 blur-[130px] dark:bg-indigo-500/20"
       />
 
-      <div
-        className="poem-shell relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6"
-        style={
-          backgroundUrl
-            ? ({ "--poem-backdrop": `url("${backgroundUrl}")` } as React.CSSProperties)
-            : undefined
-        }
-      >
+      <div className="poem-shell relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:px-6">
         <header className="poem-topbar flex items-center justify-between gap-3">
           <button type="button" onClick={onBack} className={roundButtonClass + " poem-ctrl w-auto gap-2 px-4 text-sm font-medium"}>
             <span aria-hidden="true">←</span> Все стихи
@@ -605,7 +651,7 @@ export default function PoemScenePlayer({
                     return null;
                   }
                   const offset = offsets[def.id] ?? ZERO_OFFSET;
-                  const style = poemNodeStyle(node, offset);
+                  const style = poemNodeStyle(node, offset, view.w, view.h);
                   return (
                     <img
                       key={def.id}

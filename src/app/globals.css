@@ -25,7 +25,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Стихи ABC: горизонтальная сцена 667×375 (как в исходном iOS-приложении). */
+/* Стихи ABC: горизонтальная сцена (как в исходном iOS-приложении). */
 .poem-stage {
   width: min(100%, 960px, calc((100dvh - 190px) * 1.77867));
   aspect-ratio: 667 / 375;
@@ -33,7 +33,7 @@ body {
   isolation: isolate;
 }
 
-/* Телефоны и планшеты (тач): фон сцены во весь экран, сама сцена вписывается в оставшееся место. */
+/* Телефоны и планшеты (тач): одна сцена со своим фоном занимает весь экран, кнопки поверх неё. */
 @media (pointer: coarse) {
   .poem-main {
     height: 100dvh;
@@ -44,20 +44,14 @@ body {
     display: none;
   }
   .poem-shell {
-    /* Обычный поток вместо position: fixed — размеры сцены и фона считаются от одного контейнера,
-       поэтому на iOS/iPadOS не возникает расхождения между fixed-элементом и 100dvh. */
     position: relative;
     flex: 1;
     height: 100%;
     min-height: 0;
     max-width: none;
     width: 100%;
-    padding: 56px 0 0;
-    background-color: #000;
-    background-image: var(--poem-backdrop, none);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    padding: 0;
+    background: transparent;
   }
   .poem-topbar {
     position: absolute;
@@ -68,18 +62,19 @@ body {
     padding: 6px 12px;
     padding-left: calc(12px + env(safe-area-inset-left, 0px));
     padding-right: calc(12px + env(safe-area-inset-right, 0px));
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
     pointer-events: none;
   }
   .poem-topbar > * {
     pointer-events: auto;
   }
   .poem-topbar .poem-ctrl {
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.5);
     border-color: rgba(255, 255, 255, 0.18);
     color: #fff;
   }
   .poem-topbar .poem-letter-tag {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.9);
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   }
   .poem-body {
@@ -90,14 +85,13 @@ body {
     flex: 1;
     min-height: 0;
     width: 100%;
-    /* Размеры сцены считаем от реального размера этого блока (container query units),
-       а не от 100dvh — так сцена всегда ровно вписывается в доступное место. */
-    container-type: size;
   }
   .poem-stage {
-    width: min(100cqw, calc(100cqh * 1.77867));
+    width: 100%;
+    height: 100%;
     max-width: none;
-    flex-shrink: 1;
+    flex: 1;
+    aspect-ratio: auto;
     border: none;
     border-radius: 0;
     box-shadow: none;

@@ -1,9 +1,26 @@
 // Типы и расчёт геометрии сцен стихов ABC (порт SpriteKit-сцен abcPoems).
 
-// Сцены abcPoems задуманы как горизонтальные (iPhone 6/7/8 landscape: 667×375 точек).
+/** Логический размер сцены на десктопе (16:9-вариант исходного приложения, s = 0). */
 export const POEM_STAGE_WIDTH = 667;
 export const POEM_STAGE_HEIGHT = 375;
 export const POEM_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+/**
+ * Вариант адаптации сцены из adaptToDifferentScreens в исходном приложении:
+ * 0 — iPhone 6/7/8 (16:9), 1 — iPhone X и новее (≈19.5:9), 2 — iPad (4:3).
+ */
+export type PoemScaleIndex = 0 | 1 | 2;
+
+/** Подбирает вариант адаптации по соотношению сторон экрана. */
+export function pickPoemScaleIndex(aspect: number): PoemScaleIndex {
+  if (aspect < 1.56) {
+    return 2;
+  }
+  if (aspect < 1.96) {
+    return 0;
+  }
+  return 1;
+}
 
 export type PoemSceneNode = {
   id: string;
@@ -45,7 +62,8 @@ export type PoemTouchEntry = {
 export type PoemScene = {
   letter: string;
   nodes: PoemSceneNode[];
-  vars: Record<string, string>;
+  /** Переменные сцены: [значение для s=0, для s=1, для s=2]. */
+  vars: Record<string, string[]>;
   anims: Record<string, { ops: PoemAnimOp[] }>;
   showPoem: { ops: PoemAnimOp[] };
   restart: { sound: string; soundDelay: number; lock: number };
@@ -115,21 +133,38 @@ function evalPoemExpr(
   }
 }
 
-export function computePoemLayout(
+function createScope(
+  w: number,
+  h: number,
   scene: PoemScene,
-  w = POEM_STAGE_WIDTH,
-  h = POEM_STAGE_HEIGHT,
-): Map<string, PoemLayoutNode> {
-  const layout = new Map<string, PoemLayoutNode>();
-  // Сначала переменные сцены (они зависят только от w/h и других переменных).
-  const scope: Record<string, number> = { w, h, s: 0 };
+  layout: Map<string, PoemLayoutNode>,
+  scaleIndex: PoemScaleIndex,
+): Record<string, number> {
+  const scope: Record<string, number> = { w, h, s: scaleIndex };
   for (let n = 1; n <= 100; n += 1) {
     scope[`h${n}`] = (h * n) / 100;
     scope[`w${n}`] = (w * n) / 100;
   }
-  for (const [name, expr] of Object.entries(scene.vars)) {
+  for (const [name, values] of Object.entries(scene.vars)) {
+    const expr = values[scaleIndex] ?? values[0];
     scope[name] = evalPoemExpr(expr, scope, layout);
   }
+  return scope;
+}
+
+/**
+ * Считает геометрию сцены для экрана w×h и варианта адаптации scaleIndex.
+ * Все позиции/размеры в исходнике заданы формулами от w/h и переменных сцены,
+ * поэтому один и тот же код работает и для 667×375, и для 844×390, и для iPad.
+ */
+export function computePoemLayout(
+  scene: PoemScene,
+  w = POEM_STAGE_WIDTH,
+  h = POEM_STAGE_HEIGHT,
+  scaleIndex: PoemScaleIndex = 0,
+): Map<string, PoemLayoutNode> {
+  const layout = new Map<string, PoemLayoutNode>();
+  const scope = createScope(w, h, scene, layout, scaleIndex);
 
   for (const def of scene.nodes) {
     const width = def.sizeFrom
@@ -180,16 +215,9 @@ export function evalPoemSceneExpr(
   expr: string,
   w = POEM_STAGE_WIDTH,
   h = POEM_STAGE_HEIGHT,
+  scaleIndex: PoemScaleIndex = 0,
 ): number {
-  // Переменные сцены уже посчитаны при layout; пересобираем scope.
-  const scope: Record<string, number> = { w, h, s: 0 };
-  for (let n = 1; n <= 100; n += 1) {
-    scope[`h${n}`] = (h * n) / 100;
-    scope[`w${n}`] = (w * n) / 100;
-  }
-  for (const [name, value] of Object.entries(scene.vars)) {
-    scope[name] = evalPoemExpr(value, scope, layout);
-  }
+  const scope = createScope(w, h, scene, layout, scaleIndex);
   return evalPoemExpr(expr, scope, layout);
 }
 
@@ -227,14 +255,16 @@ export function hitTest(
 export function poemNodeStyle(
   node: PoemLayoutNode,
   offset: { dx: number; dy: number },
+  w = POEM_STAGE_WIDTH,
+  h = POEM_STAGE_HEIGHT,
 ): { left: string; top: string; width: string; height: string } {
   const left = node.absX + offset.dx - node.width / 2;
   const bottom = node.absY + offset.dy - node.height / 2;
-  const top = POEM_STAGE_HEIGHT - (bottom + node.height);
+  const top = h - (bottom + node.height);
   return {
-    left: `${(left / POEM_STAGE_WIDTH) * 100}%`,
-    top: `${(top / POEM_STAGE_HEIGHT) * 100}%`,
-    width: `${(node.width / POEM_STAGE_WIDTH) * 100}%`,
-    height: `${(node.height / POEM_STAGE_HEIGHT) * 100}%`,
+    left: `${(left / w) * 100}%`,
+    top: `${(top / h) * 100}%`,
+    width: `${(node.width / w) * 100}%`,
+    height: `${(node.height / h) * 100}%`,
   };
 }

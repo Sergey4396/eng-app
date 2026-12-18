@@ -43,7 +43,8 @@ body {
   .poem-main {
     height: 100dvh;
     min-height: 0;
-    background: #000;
+    /* Пока сцена грузится — белый фон (как было в приложении), а не чёрный. */
+    background: #fff;
   }
   .poem-glow {
     display: none;
@@ -76,12 +77,17 @@ body {
   /* Кнопка «назад» на мобильных — просто стрелка, полупрозрачная светлая, у самого края. */
   .poem-topbar .poem-back {
     width: 2.5rem;
+    height: 2.5rem;
     padding: 0;
     background: rgba(255, 255, 255, 0.55);
     border-color: rgba(0, 0, 0, 0.08);
     color: #1f2937;
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
+  }
+  .poem-topbar .poem-back .poem-back-icon {
+    width: 1.5rem;
+    height: 1.5rem;
   }
   .poem-back-label {
     display: none;

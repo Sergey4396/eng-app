@@ -503,10 +503,29 @@ export default function PoemScenePlayer({
     return { w, h, s: pickPoemScaleIndex(w / h) };
   }, [isDesktop, stageSize]);
 
-  const layout = useMemo(
-    () => (scene ? computePoemLayout(scene, view.w, view.h, view.s) : new Map<string, PoemLayoutNode>()),
-    [scene, view],
-  );
+  const layout = useMemo(() => {
+    if (!scene) {
+      return new Map<string, PoemLayoutNode>();
+    }
+    const map = computePoemLayout(scene, view.w, view.h, view.s);
+    if (!isDesktop) {
+      // На мобильных кнопка «назад» лежит поверх сцены в левом верхнем углу:
+      // сдвигаем большую букву вправо (минимум на 20% её ширины), чтобы они не пересекались.
+      const letter = map.get("letterNode");
+      if (letter) {
+        const minLeft = 52; // 4px отступ + 40px кнопка + 8px зазор
+        const shift = Math.max(
+          letter.width * 0.2,
+          minLeft - (letter.absX - letter.width / 2),
+        );
+        if (shift > 0) {
+          letter.absX += shift;
+          letter.relX += shift;
+        }
+      }
+    }
+    return map;
+  }, [scene, view, isDesktop]);
 
   // Синхронизируем refs до запуска эффектов ниже (ими пользуются анимации и обработчик нажатий).
   useEffect(() => {
@@ -615,7 +634,19 @@ export default function PoemScenePlayer({
             aria-label="Все стихи"
             className={roundButtonClass + " poem-ctrl poem-back w-auto gap-2 px-4 text-sm font-medium"}
           >
-            <span aria-hidden="true">←</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="poem-back-icon h-5 w-5 shrink-0"
+            >
+              <path d="M19 12H5" />
+              <path d="M11 6l-6 6 6 6" />
+            </svg>
             <span className="poem-back-label">Все стихи</span>
           </button>
           <div className="flex items-center gap-2">
@@ -661,7 +692,7 @@ export default function PoemScenePlayer({
           )}
 
           {!error && !ready && (
-            <div className="text-sm text-foreground/55">Загружаем стих…</div>
+            <div className="text-sm text-neutral-500">Загружаем стих…</div>
           )}
 
           {ready && scene && (

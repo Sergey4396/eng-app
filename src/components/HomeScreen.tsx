@@ -146,11 +146,16 @@ export default function HomeScreen() {
         </p>
       )}
 
-      {isDesktop && (
-        <Link href="/trainer" className={`mt-8 ${secondaryButtonClass}`}>
-          Клавиатурный тренажёр
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Link href="/level-test" className={secondaryButtonClass}>
+          Тест на уровень
         </Link>
-      )}
+        {isDesktop && (
+          <Link href="/trainer" className={secondaryButtonClass}>
+            Клавиатурный тренажёр
+          </Link>
+        )}
+      </div>
 
       {dialogMode && (
         <AuthDialog initialMode={dialogMode} onClose={() => setDialogMode(null)} />

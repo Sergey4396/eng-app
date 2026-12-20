@@ -29,7 +29,7 @@ export const ALPHABET: AlphabetLetter[] = [
   { upper: "O", lower: "o", nameIpa: "/əʊ/", nameRu: "оу", example: "orange", exampleRu: "апельсин" },
   { upper: "P", lower: "p", nameIpa: "/piː/", nameRu: "пи", example: "pen", exampleRu: "ручка" },
   { upper: "Q", lower: "q", nameIpa: "/kjuː/", nameRu: "кью", example: "queen", exampleRu: "королева" },
-  { upper: "R", lower: "r", nameIpa: "/ɑː/ (BrE) / /ɑːr/ (AmE)", nameRu: "а (BrE) / ар (AmE)", example: "rabbit", exampleRu: "кролик" },
+  { upper: "R", lower: "r", nameIpa: "/ɑː/ (BrE), /ɑːr/ (AmE)", nameRu: "а (BrE) / ар (AmE)", example: "rabbit", exampleRu: "кролик" },
   { upper: "S", lower: "s", nameIpa: "/es/", nameRu: "эс", example: "sun", exampleRu: "солнце" },
   { upper: "T", lower: "t", nameIpa: "/tiː/", nameRu: "ти", example: "table", exampleRu: "стол" },
   { upper: "U", lower: "u", nameIpa: "/juː/", nameRu: "ю", example: "umbrella", exampleRu: "зонт" },
@@ -37,7 +37,7 @@ export const ALPHABET: AlphabetLetter[] = [
   { upper: "W", lower: "w", nameIpa: "/ˈdʌbljuː/", nameRu: "дабл-ю", example: "window", exampleRu: "окно" },
   { upper: "X", lower: "x", nameIpa: "/eks/", nameRu: "экс", example: "box", exampleRu: "коробка" },
   { upper: "Y", lower: "y", nameIpa: "/waɪ/", nameRu: "уай", example: "yellow", exampleRu: "жёлтый" },
-  { upper: "Z", lower: "z", nameIpa: "/zed/ (BrE) / /ziː/ (AmE)", nameRu: "зэд (BrE) / зи (AmE)", example: "zebra", exampleRu: "зебра" },
+  { upper: "Z", lower: "z", nameIpa: "/zed/ (BrE), /ziː/ (AmE)", nameRu: "зэд (BrE) / зи (AmE)", example: "zebra", exampleRu: "зебра" },
 ];
 
 export type LessonTaskKind = "listen" | "speak" | "write" | "check" | "repeat" | "teacher";
@@ -62,11 +62,20 @@ export type LessonTableRow = {
   audio?: string[];
 };
 
+export type LessonQuizQuestion = {
+  prompt: string;
+  options: string[];
+  /** Индекс правильного варианта в options. */
+  correct: number;
+  explain?: string;
+};
+
 export type LessonBlock =
   | { type: "paragraph"; text: string }
   | { type: "note"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "table"; headers: string[]; rows: LessonTableRow[] };
+  | { type: "table"; headers: string[]; rows: LessonTableRow[] }
+  | { type: "quiz"; title?: string; questions: LessonQuizQuestion[] };
 
 export type LessonSection = {
   /** id пункта чек-листа, к которому относится раздел. */
@@ -115,13 +124,20 @@ function letterNamesTable(indices: number[]): LessonBlock {
   };
 }
 
-const SIMILAR_PAIRS = new Set(["C", "I", "O", "S", "V", "W", "X", "Z"]);
+const SIMILAR_PAIRS = new Set(["C", "O", "S", "V", "W", "X", "Z"]);
+
+function caseDifference(upper: string): string {
+  if (upper === "I") {
+    return "похожи, но у i есть точка";
+  }
+  return SIMILAR_PAIRS.has(upper) ? "похожи (размером)" : "сильно отличаются";
+}
 
 const ALPHABET_LESSON: A0Lesson = {
   slug: "alphabet",
   title: "Урок: английский алфавит",
   subtitle:
-    "Полный курс по теме «Алфавит»: все 26 букв, их названия, заглавные и строчные, гласные и согласные, буквы и звуки, spelling. Теория, аудио, прописи в тетради, упражнения с ответами и план повторения.",
+    "Полный курс по теме «Алфавит»: все 26 букв, их названия, заглавные и строчные, гласные и согласные, буквы и звуки, spelling. Теория, аудио, прописи в тетради, интерактивные мини-тесты, упражнения с ответами и план повторения.",
   sections: [
     // ============================================================
     {
@@ -140,7 +156,11 @@ const ALPHABET_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Названия английских букв не совпадают с русскими: H — /eɪtʃ/ («эйч»), W — /ˈdʌbljuː/ («дабл-ю»), R — /ɑː/ (BrE) /ɑːr/ (AmE), Z — /zed/ (BrE) или /ziː/ (AmE). Подробный разбор названий — в разделе 2. Кнопка 🔊 в таблице озвучивает название буквы и слово-пример.",
+          text: "Порядок букв помогают запомнить песенки про алфавит (Alphabet Song, мотив «Twinkle, Twinkle, Little Star»). Учитывай: в американских версиях в конце поют Z /ziː/, а в британских — /zed/. Пой или проговаривай вслух — главное, чтобы названия букв были английскими, а не русскими.",
+        },
+        {
+          type: "note",
+          text: "Названия английских букв не совпадают с русскими: H — /eɪtʃ/ («эйч»), W — /ˈdʌbljuː/ («дабл-ю»), R — /ɑː/ (BrE) или /ɑːr/ (AmE), Z — /zed/ (BrE) или /ziː/ (AmE). Подробный разбор названий — в разделе 2. Кнопка 🔊 в таблице озвучивает название буквы и слово-пример.",
         },
         { type: "paragraph", text: "Отрезок 1. A–J (10 букв)" },
         alphabetTable(0, 9),
@@ -148,6 +168,38 @@ const ALPHABET_LESSON: A0Lesson = {
         alphabetTable(10, 19),
         { type: "paragraph", text: "Отрезок 3. U–Z (6 букв)" },
         alphabetTable(20, 25),
+        {
+          type: "quiz",
+          title: "Проверь себя: порядок букв",
+          questions: [
+            {
+              prompt: "Сколько букв в английском алфавите?",
+              options: ["24", "26", "28", "33"],
+              correct: 1,
+            },
+            {
+              prompt: "Какая буква идёт сразу после G?",
+              options: ["H", "I", "F", "J"],
+              correct: 0,
+              explain: "H называется /eɪtʃ/ («эйч»).",
+            },
+            {
+              prompt: "Какая буква стоит между T и V?",
+              options: ["S", "U", "W", "R"],
+              correct: 1,
+            },
+            {
+              prompt: "Какие три буквы идут после W?",
+              options: ["X, Y, Z", "Y, Z, A", "V, X, Y", "X, Z, Y"],
+              correct: 0,
+            },
+            {
+              prompt: "Сколько букв в третьем отрезке U–Z?",
+              options: ["5", "6", "7", "10"],
+              correct: 1,
+            },
+          ],
+        },
       ],
       tasks: [
         {
@@ -203,6 +255,14 @@ const ALPHABET_LESSON: A0Lesson = {
           answer: "Заглавные: U V W X Y Z\nСтрочные: u v w x y z",
         },
         {
+          id: "write-4",
+          title: "Вставь пропущенные буквы",
+          kind: "write",
+          duration: "~3 мин",
+          body: "Перепиши ряды в тетрадь и вставь пропущенные буквы. Затем назови каждый ряд вслух по-английски.\n1. A B _ D _ F G _ I J\n2. K L _ N O _ Q R S _\n3. U V _ X _ Z\n4. _ C D _ F\n5. P _ R S _\n6. Напиши по памяти три буквы, которые идут после M, и две буквы перед W.",
+          answer: "1. A B C D E F G H I J\n2. K L M N O P Q R S T\n3. U V W X Y Z\n4. B C D E F\n5. P Q R S T\n6. после M: N, O, P; перед W: U, V.",
+        },
+        {
           id: "check-1",
           title: "Расскажи алфавит по памяти",
           kind: "check",
@@ -238,13 +298,39 @@ const ALPHABET_LESSON: A0Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "В английском буквы называются иначе, чем в русском. Сравни: русское «Б» — это /be/, а английская B — /biː/ («би»); русское «Х» — /xa/, а английская H — /eɪtʃ/ («эйч»). Когда вы диктуете имя, email или слово по буквам, нужно называть именно английские названия — иначе собеседник вас не поймёт.",
+          text: "В английском буквы называются иначе, чем в русском. По-русски мы говорим «бэ», «цэ», «ка» — а по-английски B звучит как /biː/ («би»), C — /siː/ («си»), H — /eɪtʃ/ («эйч»). Когда вы диктуете имя, email или слово по буквам, нужно называть именно английские названия — иначе собеседник вас не поймёт.",
         },
         {
           type: "paragraph",
           text: "Полная таблица: все 26 букв, их названия в транскрипции, подсказка по-русски и слово-пример. Нажимай 🔊, чтобы услышать название буквы и слово.",
         },
         letterNamesTable(ALPHABET.map((_, index) => index)),
+        {
+          type: "paragraph",
+          text: "Особое внимание — буквам, которые внешне похожи на русские. Их хочется назвать по-русски, но английские названия у них другие:",
+        },
+        {
+          type: "table",
+          headers: ["Буква", "Похожа на русскую", "Называется", "По-русски"],
+          rows: [
+            { cells: ["B", "В", "/biː/", "«би»"], audio: ["B"] },
+            { cells: ["C", "С", "/siː/", "«си»"], audio: ["C"] },
+            { cells: ["E", "Е", "/iː/", "«и»"], audio: ["E"] },
+            { cells: ["H", "Н", "/eɪtʃ/", "«эйч»"], audio: ["H"] },
+            { cells: ["K", "К", "/keɪ/", "«кей»"], audio: ["K"] },
+            { cells: ["M", "М", "/em/", "«эм»"], audio: ["M"] },
+            { cells: ["O", "О", "/əʊ/", "«оу»"], audio: ["O"] },
+            { cells: ["P", "Р", "/piː/", "«пи»"], audio: ["P"] },
+            { cells: ["T", "Т", "/tiː/", "«ти»"], audio: ["T"] },
+            { cells: ["U", "У", "/juː/", "«ю»"], audio: ["U"] },
+            { cells: ["X", "Х", "/eks/", "«экс»"], audio: ["X"] },
+            { cells: ["Y", "У (строчная y)", "/waɪ/", "«уай»"], audio: ["Y"] },
+          ],
+        },
+        {
+          type: "note",
+          text: "Строчные буквы тоже обманывают: c похожа на русскую «с», p — на «р», y — на «у», a — на «а», но называются по-английски: /siː/, /piː/, /waɪ/, /eɪ/. И ещё: название буквы — не то же самое, что её звук в слове. B называется /biː/ («би»), но в слове book читается /b/; H называется /eɪtʃ/, а в слове house — /h/. Подробнее о звуках — в разделе 5.",
+        },
         {
           type: "paragraph",
           text: "Частые ошибки — проверь себя по этому списку:",
@@ -263,7 +349,42 @@ const ALPHABET_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Секрет: в английских названиях букв почти нет звука, похожего на русское «э» в начале. Не добавляй его: B — «би», а не «эби»; K — «кей», а не «экей»; M — «эм», но N — «эн», L — «эл».",
+          text: "Секрет: не добавляй лишний звук «э» к названиям, где его нет. B, C, D, G, P, T, V, Z оканчиваются на долгий /iː/: «би», «си», «ди», «джи»… — а не «эби», «эси». Но у F /ef/, L /el/, M /em/, N /en/, S /es/, X /eks/ звук «э» в начале есть — так и говори: «эф», «эл», «эм», «эн», «эс», «экс».",
+        },
+        {
+          type: "quiz",
+          title: "Проверь себя: названия букв",
+          questions: [
+            {
+              prompt: "Как называется буква H?",
+              options: ["/eɪtʃ/", "/hɑː/", "/eɪ/", "/heɪ/"],
+              correct: 0,
+              explain: "«Эйч», не «аш» и не «хэ».",
+            },
+            {
+              prompt: "Какая буква называется /waɪ/?",
+              options: ["I", "Y", "W", "E"],
+              correct: 1,
+              explain: "I — /aɪ/, W — /ˈdʌbljuː/.",
+            },
+            {
+              prompt: "Как по-английски называется буква W?",
+              options: ["«вэ»", "«дабл-ю»", "«дубль-вэ»", "«уай»"],
+              correct: 1,
+            },
+            {
+              prompt: "Какая буква называется /dʒeɪ/?",
+              options: ["J", "G", "K", "H"],
+              correct: 0,
+              explain: "G — /dʒiː/, J — /dʒeɪ/.",
+            },
+            {
+              prompt: "Как называется буква Z в британском варианте?",
+              options: ["/ziː/", "/zed/", "/zɑː/", "/eɪtʃ/"],
+              correct: 1,
+              explain: "BrE /zed/ («зэд»), AmE /ziː/ («зи»).",
+            },
+          ],
         },
       ],
       tasks: [
@@ -328,7 +449,7 @@ const ALPHABET_LESSON: A0Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "У каждой английской буквы две формы: заглавная (capital / uppercase) и строчная (small / lowercase). Заглавная буква — та, что стоит в начале предложения или имени; строчная — все остальные. В английском нет отдельного понятия «прописные буквы» для рукописного текста: в тетради мы пишем те же строчные буквы, только аккуратно.",
+          text: "У каждой английской буквы две формы: заглавная (capital / uppercase) и строчная (small / lowercase). Заглавная буква — та, что стоит в начале предложения или имени; строчная — все остальные. В английском нет такого разделения, как в русском, на «печатные» и «прописные» буквы: и в книге, и в тетради пишут одни и те же буквы. Рукописный курсив (cursive) в обычной жизни почти не используют — только для подписи. Поэтому в тетради пишем аккуратные печатные буквы.",
         },
         {
           type: "paragraph",
@@ -359,16 +480,73 @@ const ALPHABET_LESSON: A0Lesson = {
           type: "table",
           headers: ["Заглавная", "Строчная", "Отличие"],
           rows: ALPHABET.map((letter) => ({
-            cells: [
-              letter.upper,
-              letter.lower,
-              SIMILAR_PAIRS.has(letter.upper) ? "похожи (размером)" : "сильно отличаются",
-            ],
+            cells: [letter.upper, letter.lower, caseDifference(letter.upper)],
           })),
+        },
+        { type: "paragraph", text: "Как писать и различать буквы в тетради:" },
+        {
+          type: "list",
+          items: [
+            "Высокие буквы поднимаются над строкой: b, d, f, h, k, l, t. Их палочки должны быть выше остальных строчных.",
+            "Хвостики вниз, под строку, опускают: g, j, p, q, y.",
+            "Легко перепутать b и d: у b кружок справа, у d — слева. Запомни: b — «бочка» с палочкой справа, d — наоборот.",
+            "Похожи p и q (у p кружок справа, у q — слева), n и h (у h высокая палочка), u и n (u открыта сверху, n — как «ворота»).",
+            "Строчная i — короткая палочка с точкой, j — палочка с точкой и хвостиком вниз; l (эль) — высокая палочка без точки.",
+          ],
+        },
+        {
+          type: "note",
+          text: "Пиши буквы, проговаривая их английские названия, — так рука и память работают вместе. Слова на отработку похожих букв: bed /bed/ (кровать), bad /bæd/ (плохой), dad /dæd/ (папа), pig /pɪɡ/ (свинья), big /bɪɡ/ (большой), pen /pen/ (ручка), Ben /ben/ (имя Бен).",
         },
         {
           type: "paragraph",
           text: "Примеры с заглавными буквами — прочитай и объясни, почему буква заглавная: My name is Anna. I am from Russia. I speak Russian and a little English. Today is Monday. We live in Moscow. My friend Tom and I are students.",
+        },
+        {
+          type: "quiz",
+          title: "Проверь себя: заглавные буквы",
+          questions: [
+            {
+              prompt: "Какое предложение записано правильно?",
+              options: [
+                "my friend and i are students.",
+                "My friend and I are students.",
+                "My friend and i are Students.",
+                "my Friend and i are students.",
+              ],
+              correct: 1,
+              explain: "С заглавной пишутся первое слово предложения и местоимение I.",
+            },
+            {
+              prompt: "Какое слово пишется со строчной буквы?",
+              options: ["Monday", "English", "winter", "Russia"],
+              correct: 2,
+              explain: "Времена года пишутся со строчной; дни недели, языки и страны — с заглавной.",
+            },
+            {
+              prompt: "У какой буквы строчная форма сильно отличается от заглавной?",
+              options: ["C", "O", "S", "D"],
+              correct: 3,
+              explain: "D–d: у d кружок слева. C–c, O–o, S–s похожи на заглавные, только меньше.",
+            },
+            {
+              prompt: "Выбери правильное окончание: «I speak …» (я говорю по-русски и по-английски).",
+              options: [
+                "russian and english.",
+                "Russian and English.",
+                "Russian and english.",
+                "russian and English.",
+              ],
+              correct: 1,
+              explain: "Названия языков всегда пишутся с заглавной буквы.",
+            },
+            {
+              prompt: "Какое слово нужно писать с заглавной буквы в середине предложения?",
+              options: ["mum (в my mum)", "Tom", "winter", "birthday"],
+              correct: 1,
+              explain: "Имена пишутся с заглавной; my mum, winter, birthday — со строчной.",
+            },
+          ],
         },
       ],
       tasks: [
@@ -407,6 +585,14 @@ const ALPHABET_LESSON: A0Lesson = {
             "Пример: My name is Sergey. I am from Russia. I speak Russian. Today is Monday. My friend is Tom.",
         },
         {
+          id: "write-4",
+          title: "Напиши строчные буквы по их названиям",
+          kind: "write",
+          duration: "~3 мин",
+          body: "Прочитай названия букв и запиши соответствующие строчные буквы в тетрадь. Затем назови получившиеся буквы вслух.\n1. /biː/  2. /diː/  3. /piː/  4. /kjuː/  5. /dʒiː/  6. /eɪtʃ/  7. /aɪ/  8. /dʒeɪ/  9. /waɪ/  10. /eɪ/",
+          answer: "1. b\n2. d\n3. p\n4. q\n5. g\n6. h\n7. i\n8. j\n9. y\n10. a\n\nЕщё раз проверь b–d и p–q: у b и p кружок справа, у d и q — слева.",
+        },
+        {
           id: "repeat-1",
           title: "Повтори через 1 день",
           kind: "repeat",
@@ -439,7 +625,7 @@ const ALPHABET_LESSON: A0Lesson = {
         },
         {
           type: "paragraph",
-          text: "В каждом английском слове есть хотя бы одна гласная буква (или её заменяет Y). Гласные — «каркас» слова: именно они чаще всего читаются по-разному и определяют, как слово звучит. Слоги в английских словах тоже строятся вокруг гласных: cat — один слог, ta-ble — два, ba-na-na — три.",
+          text: "В каждом обычном английском слове есть хотя бы один гласный звук — его обозначает одна из гласных букв или Y. Гласные — «каркас» слова: именно они чаще всего читаются по-разному и определяют, как слово звучит. Слоги в английских словах тоже строятся вокруг гласных: cat — один слог, ta-ble — два, ba-na-na — три.",
         },
         {
           type: "paragraph",
@@ -448,14 +634,45 @@ const ALPHABET_LESSON: A0Lesson = {
         {
           type: "list",
           items: [
-            "Как согласная: в начале слова перед гласной — звук /j/ («й»): yes /jes/, yellow /ˈjeləʊ/, you /juː/, year /jɪə/.",
-            "Как гласная: в конце слова — звук /aɪ/ («ай»): my /maɪ/, fly /flaɪ/, sky /skaɪ/.",
-            "Как гласная: в конце слова в многосложных словах — звук /i/ («и»): happy /ˈhæpi/, city /ˈsɪti/, baby /ˈbeɪbi/, family /ˈfæməli/.",
+            "Как согласная — в начале слова перед гласной, звук /j/ («й»): yes /jes/, yellow /ˈjeləʊ/, you /juː/, year /jɪə/.",
+            "Как гласная — в конце односложного слова, звук /aɪ/ («ай»): my /maɪ/, fly /flaɪ/, sky /skaɪ/.",
+            "Как гласная — в конце многосложного слова, звук /i/ («и»): happy /ˈhæpi/, city /ˈsɪti/, baby /ˈbeɪbi/, family /ˈfæməli/.",
+            "Как гласная — в середине слова, где Y заменяет букву i: gym /dʒɪm/ (спортзал), type /taɪp/ (тип), cycle /ˈsaɪkl/ (велосипед).",
           ],
         },
         {
           type: "note",
-          text: "Проверить себя просто: если Y стоит в начале слова (yes) — это согласная; если в конце (my, happy) — гласная. Внутри слова Y встречается редко (например, в словах type /taɪp/ — там Y гласная).",
+          text: "Проверить себя просто: если Y стоит в начале слова перед гласной (yes, yellow) — это согласная /j/; если Y в конце слова (my, happy) или внутри вместо i (gym, type) — гласная. Ещё примеры: yoga /ˈjəʊɡə/ (йога), year /jɪə/ (год), party /ˈpɑːti/ (вечеринка), story /ˈstɔːri/ (история).",
+        },
+        {
+          type: "quiz",
+          title: "Проверь себя: гласные и согласные",
+          questions: [
+            {
+              prompt: "Сколько гласных букв в английском алфавите?",
+              options: ["3", "5", "6", "20"],
+              correct: 1,
+              explain: "A, E, I, O, U — пять гласных, согласных — 20.",
+            },
+            {
+              prompt: "Какая буква может быть и гласной, и согласной?",
+              options: ["W", "Y", "H", "U"],
+              correct: 1,
+              explain: "Y /j/ в yes — согласная; /aɪ/ в my и /i/ в happy — гласная.",
+            },
+            {
+              prompt: "В каком слове Y — согласная?",
+              options: ["my", "happy", "yes", "fly"],
+              correct: 2,
+              explain: "В начале слова перед гласной Y даёт звук /j/.",
+            },
+            {
+              prompt: "Сколько гласных букв в слове family?",
+              options: ["1", "2", "3", "4"],
+              correct: 2,
+              explain: "a, i и Y /i/ — три гласные.",
+            },
+          ],
         },
       ],
       tasks: [
@@ -487,6 +704,13 @@ const ALPHABET_LESSON: A0Lesson = {
             "1. cat — 1 гласная: a.\n2. book — 2 гласные: oo.\n3. my — Y гласная (/aɪ/).\n4. fly — Y гласная (/aɪ/).\n5. yellow — 2 гласные: e, o; Y согласная (/j/).\n6. happy — 2 гласные: a и Y (/i/).\n7. family — 3 гласные: a, i, Y (/i/).\n8. you — 2 гласные: ou; Y согласная (/j/).",
         },
         {
+          id: "speak-1",
+          title: "Назови гласные, согласные и примеры с Y",
+          kind: "speak",
+          duration: "~2 мин",
+          body: "Назови вслух пять гласных букв по-английски — сначала по порядку (A, E, I, O, U), потом в обратном порядке. Затем назови все 20 согласных по таблице, проговаривая английские названия. В конце приведи по одному своему примеру на каждую роль Y: согласная в начале слова, /aɪ/ в конце, /i/ в конце многосложного слова.",
+        },
+        {
           id: "repeat-1",
           title: "Повтори через 1 день",
           kind: "repeat",
@@ -511,6 +735,10 @@ const ALPHABET_LESSON: A0Lesson = {
         {
           type: "paragraph",
           text: "Чтобы знать, как слово звучит, в словарях рядом с ним пишут транскрипцию — запись звуков специальными значками: cat [kæt], name [neɪm], book [bʊk]. Транскрипция всегда в квадратных [ ] или косых / / скобках; она показывает звучание, а не написание.",
+        },
+        {
+          type: "note",
+          text: "Транскрипции в этом уроке — британские (BrE). В американском варианте (AmE) после гласных произносится r (car /kɑːr/), а звук /ɒ/ часто заменяется на /ɑː/ или /ɔː/ (dog /dɑːɡ/). Различия не мешают понимать друг друга — важно придерживаться одного варианта при чтении транскрипции.",
         },
         {
           type: "paragraph",
@@ -538,20 +766,60 @@ const ALPHABET_LESSON: A0Lesson = {
         },
         {
           type: "paragraph",
-          text: "Согласные буквы обычно читаются одним звуком: B /b/ (book), D /d/ (dog), F /f/ (fish), H /h/ (house), J /dʒ/ (jam), K /k/ (key), L /l/ (lion), M /m/ (milk), N /n/ (nose), P /p/ (pen), Q /kw/ (queen), R /r/ (rabbit), T /t/ (table), V /v/ (van), W /w/ (window), X /ks/ (box), Z /z/ (zebra). Но есть «двуликие» согласные:",
+          text: "Согласные буквы чаще всего читаются одним звуком: B /b/ (book), D /d/ (dog), F /f/ (fish), H /h/ (house), J /dʒ/ (jam), K /k/ (key), L /l/ (lion), M /m/ (milk), N /n/ (nose), P /p/ (pen), R /r/ (rabbit), T /t/ (table), V /v/ (van), W /w/ (window), Z /z/ (zebra). Буква Q без u почти не встречается, а в сочетании qu читается /kw/ (queen /kwiːn/). Буква X — это сразу два звука /ks/ (box) или особый случай /z/ в начале слова (xylophone). Букву Y мы уже разобрали в разделе 4: это согласная /j/ (yes) или гласная. Некоторые согласные — «двуликие»:",
         },
         {
           type: "list",
           items: [
             "C читается /k/ перед a, o, u и согласными (cat, cup, clock) и /s/ перед e, i, y (city, cycle).",
             "G читается /g/ перед a, o, u и согласными (go, game, green) и /dʒ/ перед e, i, y (page, gym).",
-            "S чаще всего читается /s/ (sun, sister), но между гласными и в конце служебных слов — /z/ (is, his, dogs).",
-            "Буква X в начале слова читается /z/ (xylophone), а в конце и в середине — /ks/ (box, text), реже /gz/ (exam).",
+            "S чаще всего читается /s/ (sun, sister), но в конце слов после гласного или звонкого согласного и в некоторых служебных словах — /z/ (is, his, dogs).",
+            "X в начале слова читается /z/ (xylophone), в конце и в середине — /ks/ (box, text), реже /gz/ (exam).",
           ],
         },
         {
           type: "note",
           text: "Важно: в английском буквы и звуки — не одно и то же. Слово cat состоит из трёх букв и трёх звуков /kæt/, а слово book — из четырёх букв, но трёх звуков /bʊk/ (oo читается одним долгим звуком).",
+        },
+        {
+          type: "quiz",
+          title: "Проверь себя: буквы и звуки",
+          questions: [
+            {
+              prompt: "Чем буква отличается от звука?",
+              options: [
+                "Букву мы пишем, звук — слышим и произносим",
+                "Это одно и то же",
+                "Звук мы пишем, букву произносим",
+                "Буквы есть только в английском",
+              ],
+              correct: 0,
+            },
+            {
+              prompt: "Сколько звуков (примерно) в английском языке?",
+              options: ["26", "33", "44", "20"],
+              correct: 2,
+              explain: "Букв 26, а звуков около 44: примерно 24 согласных и 20 гласных.",
+            },
+            {
+              prompt: "Как читается буква C в слове city?",
+              options: ["/k/", "/s/", "/tʃ/", "/z/"],
+              correct: 1,
+              explain: "Перед e, i, y буква C читается /s/.",
+            },
+            {
+              prompt: "В каком слове буква G читается /dʒ/?",
+              options: ["go", "game", "green", "page"],
+              correct: 3,
+              explain: "Перед e, i, y буква G читается /dʒ/: page, gym.",
+            },
+            {
+              prompt: "Сколько звуков в слове book?",
+              options: ["3", "4", "5", "2"],
+              correct: 0,
+              explain: "/bʊk/: oo даёт один гласный звук.",
+            },
+          ],
         },
       ],
       tasks: [
@@ -648,8 +916,62 @@ const ALPHABET_LESSON: A0Lesson = {
           text: "Как диктовать email: @ называется at («эт»), точка — dot («дот»), нижнее подчёркивание _ — underscore («андерскор»), дефис - — hyphen («хайфен»). Например, anna_25@mail.ru читается по буквам так: A-N-N-A, underscore, two, five, at, M-A-I-L, dot, R-U.",
         },
         {
+          type: "paragraph",
+          text: "Если в слове две одинаковые буквы подряд, их часто так и называют — double: Anna → A — double N — A; book → B — double O — K; hello → H-E — double L — O. А ещё названия букв нужны, чтобы читать аббревиатуры: TV /tiː-viː/ (телевизор), OK /əʊ-keɪ/, PC /piː-siː/ (компьютер), USA /juː-es-eɪ/, UK /juː-keɪ/, WC /ˈdʌbljuː-siː/ (туалет).",
+        },
+        {
           type: "note",
           text: "Совет: если собеседник не понял букву, не повторяй её громче — назови слово-подсказку. В английском для этого используют имена: A for Anna, B for Bob, C for Cat, D for David… Например: «It's M — M for Mary».",
+        },
+        {
+          type: "quiz",
+          title: "Проверь себя: spelling",
+          questions: [
+            {
+              prompt: "Как попросить продиктовать имя по буквам?",
+              options: [
+                "How do you spell your name?",
+                "What's your name?",
+                "How old are you?",
+                "Where are you from?",
+              ],
+              correct: 0,
+            },
+            {
+              prompt: "Как прочитать по буквам слово dog?",
+              options: ["/diː-əʊ-dʒiː/", "/biː-əʊ-biː/", "/diː-əʊ-ɡiː/", "/diː-ɒ-ɡiː/"],
+              correct: 0,
+              explain: "D /diː/, O /əʊ/, G /dʒiː/.",
+            },
+            {
+              prompt: "Что означает слово at при диктовке email?",
+              options: ["точка", "значок @ («собака»)", "дефис", "нижнее подчёркивание"],
+              correct: 1,
+              explain: "dot — точка, underscore — _, hyphen — -.",
+            },
+            {
+              prompt: "Как уточнить букву, если собеседник её не понял?",
+              options: [
+                "«It's M — M for Mary»",
+                "Повторить букву громче",
+                "Назвать её по-русски: «эм»",
+                "Показать на неё в алфавите",
+              ],
+              correct: 0,
+              explain: "Слово-подсказка (M for Mary) снимает путаницу между похожими буквами.",
+            },
+            {
+              prompt: "Как по буквам прочитать имя Anna?",
+              options: [
+                "A-N-N-A — /eɪ-en-en-eɪ/",
+                "A-N-A — /eɪ-en-eɪ/",
+                "A-N-N-A — /eɪ-en-en-eɪ-en/",
+                "A-N-N-A — /eɪ-en-eɪ-en/",
+              ],
+              correct: 0,
+              explain: "Можно и так: A — double N — A.",
+            },
+          ],
         },
       ],
       tasks: [
@@ -678,6 +1000,14 @@ const ALPHABET_LESSON: A0Lesson = {
           body: "Напиши в тетради своё имя (или имя друга) латинскими буквами, а под ним — как оно произносится по буквам. Например: Anna → A-N-N-A (/eɪ-en-en-eɪ/).",
           answer:
             "Пример: Anna → A-N-N-A (/eɪ-en-en-eɪ/); Sergey → S-E-R-G-E-Y (/es-iː-ɑː-dʒiː-iː-waɪ/).\nНазвания букв: A /eɪ/, E /iː/, N /en/, R /ɑː/, S /es/, G /dʒiː/, Y /waɪ/, W /ˈdʌbljuː/.",
+        },
+        {
+          id: "write-2",
+          title: "Запиши слова, продиктованные по буквам",
+          kind: "write",
+          duration: "~3 мин",
+          body: "Запиши в тетрадь слова, которые диктуют по буквам. Затем продиктуй каждое слово вслух сам(а).\n1. /dʒeɪ-eɪ-en-iː/\n2. /biː-əʊ-biː/\n3. /piː-iː-en/\n4. /es-juː-en/\n5. /biː-əʊ-eks/\n6. /el-iː-əʊ/",
+          answer: "1. Jane\n2. Bob\n3. pen\n4. sun\n5. box\n6. Leo",
         },
         {
           id: "check-1",

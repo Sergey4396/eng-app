@@ -6,6 +6,7 @@ import { useAuth } from "@/components/AuthProvider";
 import {
   getA0Lesson,
   type LessonBlock,
+  type LessonQuizQuestion,
   type LessonTableRow,
   type LessonTask,
   type LessonTaskKind,
@@ -151,6 +152,110 @@ function LessonTable({
   );
 }
 
+function LessonQuiz({
+  title = "Проверь себя",
+  questions,
+}: {
+  title?: string;
+  questions: LessonQuizQuestion[];
+}) {
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const answeredCount = Object.keys(answers).length;
+  const correctCount = questions.reduce(
+    (sum, question, index) => sum + (answers[index] === question.correct ? 1 : 0),
+    0,
+  );
+
+  return (
+    <div className="rounded-2xl border border-teal-500/25 bg-teal-500/[0.04] p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-semibold">{title}</h3>
+        <div className="flex items-center gap-3">
+          <span className="text-xs tabular-nums text-foreground/55">
+            Отвечено: {answeredCount}/{questions.length} · Верно: {correctCount}
+          </span>
+          {answeredCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setAnswers({})}
+              className="text-xs font-medium text-teal-700 underline decoration-teal-500/30 underline-offset-2 transition-colors hover:text-teal-800 dark:text-teal-300 dark:hover:text-teal-200"
+            >
+              Пройти заново
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-col gap-2.5">
+        {questions.map((question, index) => {
+          const chosen = answers[index];
+          const answered = chosen !== undefined;
+          const chosenCorrect = chosen === question.correct;
+
+          return (
+            <div
+              key={index}
+              className="rounded-xl border border-foreground/10 bg-background/70 p-3.5"
+            >
+              <p className="text-sm font-medium leading-relaxed">
+                <span className="mr-1.5 text-foreground/40">{index + 1}.</span>
+                {question.prompt}
+              </p>
+              <div className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
+                {question.options.map((option, optionIndex) => {
+                  const isCorrect = optionIndex === question.correct;
+                  const isChosen = chosen === optionIndex;
+
+                  let optionClass =
+                    "border-foreground/15 bg-background text-foreground/80 hover:border-foreground/35 hover:bg-foreground/5";
+                  if (answered) {
+                    if (isCorrect) {
+                      optionClass =
+                        "border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200";
+                    } else if (isChosen) {
+                      optionClass =
+                        "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300";
+                    } else {
+                      optionClass = "border-foreground/10 bg-background text-foreground/40";
+                    }
+                  }
+
+                  return (
+                    <button
+                      key={optionIndex}
+                      type="button"
+                      disabled={answered}
+                      onClick={() =>
+                        setAnswers((prev) => ({
+                          ...prev,
+                          [index]: optionIndex,
+                        }))
+                      }
+                      className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors ${optionClass}`}
+                    >
+                      <span>{option}</span>
+                      {answered && isCorrect && <span aria-hidden="true">✓</span>}
+                      {answered && isChosen && !isCorrect && <span aria-hidden="true">✕</span>}
+                    </button>
+                  );
+                })}
+              </div>
+              {answered && (
+                <p className="mt-2 text-xs leading-relaxed text-foreground/60">
+                  {chosenCorrect
+                    ? "Верно!"
+                    : `Правильный ответ: ${question.options[question.correct]}.`}
+                  {question.explain ? ` ${question.explain}` : ""}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function BlockView({ block }: { block: LessonBlock }) {
   if (block.type === "paragraph") {
     return (
@@ -181,6 +286,10 @@ function BlockView({ block }: { block: LessonBlock }) {
         ))}
       </ListTag>
     );
+  }
+
+  if (block.type === "quiz") {
+    return <LessonQuiz title={block.title} questions={block.questions} />;
   }
 
   return <LessonTable headers={block.headers} rows={block.rows} />;

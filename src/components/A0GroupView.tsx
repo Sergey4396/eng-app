@@ -119,8 +119,9 @@ export default function A0GroupView({ slug }: { slug: string }) {
               <div>
                 <p className="text-sm font-semibold">{lesson.title}</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-foreground/60">
-                  Полный урок по теме: теория с таблицами, аудио, прописи в тетради, упражнения с
-                  ответами и план повторения — {lesson.sections.length} разделов.
+                  Полный урок по теме: теория с таблицами, аудио, прописи в тетради, интерактивные
+                  мини-тесты, упражнения с ответами и план повторения — {lesson.sections.length}{" "}
+                  разделов.
                 </p>
               </div>
               <Link

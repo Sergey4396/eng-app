@@ -17,7 +17,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "В английском приветствие зависит от времени суток и от того, насколько хорошо вы знакомы. Есть три «временных» приветствия, одно универсальное и два неформальных. Запомни главное правило: после 12:00 «Good morning» не говорят, даже если ты только что проснулся(ась).",
+          text: "В английском приветствие зависит от времени суток и от того, насколько хорошо вы знакомы. Есть три «временных» приветствия (Good morning, Good afternoon, Good evening), универсальное Hello! и неформальное Hi!, а ещё Good night! — но это не приветствие, а прощание перед сном. Запомни главное правило: после 12:00 «Good morning» не говорят, даже если ты только что проснулся(ась).",
         },
         {
           type: "table",
@@ -108,7 +108,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
           title: "Выбери правильное приветствие",
           kind: "check",
           duration: "~3 мин",
-          body: "Выбери подходящую фразу для каждой ситуации и объясни, почему.\n1. Ты встретил друга-ровесника во дворе. (Hello, Mr Brown! / Hi, Tom! / Good night!)\n2. Ты пришёл в гости к бабушке в 19:00. (Good morning! / Good evening! / Good night!)\n3. Ты уходишь из гостей домой в 21:00. (Good night! / Goodbye! / Good morning!)\n4. Ты ложишься спать. (Bye! / Good night! / Good afternoon!)\n5. Ты пришёл в класс в 13:00. (Good morning! / Good afternoon! / Good evening!)",
+          body: "Выбери подходящую фразу для каждой ситуации и объясни, почему.\n1. Ты встретил во дворе друга Тома. (Hello, Mr Brown! / Hi, Tom! / Good night!)\n2. Ты пришёл в гости к бабушке в 19:00. (Good morning! / Good evening! / Good night!)\n3. Ты уходишь из гостей домой в 21:00. (Good night! / Goodbye! / Good morning!)\n4. Ты ложишься спать. (Bye! / Good night! / Good afternoon!)\n5. Ты пришёл в класс в 13:00. (Good morning! / Good afternoon! / Good evening!)",
           answer: "1. Hi, Tom! — неформально, с ровесником.\n2. Good evening! — после 18:00.\n3. Goodbye! — ты уходишь, но ещё не спать.\n4. Good night! — прощание перед сном.\n5. Good afternoon! — после 12:00 уже не morning.",
         },
         {
@@ -175,7 +175,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Почему именно так. I'm = I am («я»). Fine / good / OK / not bad — короткие оценки, после них почти всегда говорят thanks («спасибо»). And you? /ˈænd juː/ — «А ты? / А вы?» — без этого вопроса диалог выглядит односторонним: ты ответил(а), но не поинтересовался(ась) собеседником. Ответ «So-so» («так себе») или «I'm tired» («я устал(а)») допустим с близкими, но с незнакомыми и в официальной обстановке лучше сказать I'm fine, thanks. / I'm OK, thanks.",
+          text: "Почему именно так. I'm = I am (буквально «я есть»). Fine / good / OK / not bad — короткие оценки, после них почти всегда говорят thanks («спасибо»). And you? /ˈænd juː/ — «А ты? / А вы?» — без этого вопроса диалог выглядит односторонним: ты ответил(а), но не поинтересовался(ась) собеседником. Ответ «So-so» («так себе») или «I'm tired» («я устал(а)») допустим с близкими, но с незнакомыми и в официальной обстановке лучше сказать I'm fine, thanks. / I'm OK, thanks.",
         },
         {
           type: "note",
@@ -241,7 +241,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
           title: "Выбери подходящий ответ",
           kind: "check",
           duration: "~3 мин",
-          body: "Выбери правильный вариант и проверь себя по ответу.\n1. — Hi! How are you?  (a) I'm fine, thanks. And you?  (b) My name is Tom.  (c) Good night!)\n2. — I'm fine, thanks. And you?  (a) I'm good, thanks.  (b) You're welcome.  (c) I'm ten.)\n3. — How are you? (ты разговариваешь с преподавателем)  (a) So-so, my back hurts.  (b) I'm fine, thanks. And you?  (c) Good afternoon!)\n4. — How's it going? (друг спрашивает неформально)  (a) Not bad, thanks. And you?  (b) My name is Anna.  (c) Goodbye!)",
+          body: "Выбери правильный вариант и проверь себя по ответу.\n1. — Hi! How are you?  (a) I'm fine, thanks. And you?  (b) My name is Tom.  (c) Good night!)\n2. — I'm fine, thanks. And you?  (a) I'm good, thanks.  (b) You're welcome.  (c) I'm ten.)\n3. — How are you? (ты разговариваешь с преподавателем)  (a) So-so, I'm tired.  (b) I'm fine, thanks. And you?  (c) Good afternoon!)\n4. — How's it going? (друг спрашивает неформально)  (a) Not bad, thanks. And you?  (b) My name is Anna.  (c) Goodbye!)",
           answer: "1. a — I'm fine, thanks. And you?\n2. a — I'm good, thanks.\n3. b — I'm fine, thanks. And you? (в официальной беседе не жалуемся)\n4. a — Not bad, thanks. And you?",
         },
         {
@@ -319,8 +319,8 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
               correct: 0,
             },
             {
-              prompt: "Какое предложение записано правильно?",
-              options: ["My name is Anna.", "My name Anna.", "My name is a Anna.", "I'm a Anna."],
+              prompt: "Что такое first name?",
+              options: ["Имя", "Фамилия", "Отчество", "Прозвище"],
               correct: 0,
             },
             {
@@ -468,7 +468,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
             },
             {
               prompt: "Какой вопрос вежливее с незнакомым взрослым?",
-              options: ["Could you tell me your name, please?", "What's your name, hey?", "Who are you?", "Your name!"],
+              options: ["Could you tell me your name, please?", "What's your name?", "Who are you?", "Your name!"],
               correct: 0,
               explain: "Could you tell me your name, please? — вежливо; What's your name? — нормально с ровесниками и в классе; Who are you? может звучать резко.",
             },
@@ -598,7 +598,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
               correct: 1,
             },
             {
-              prompt: "Какое слово нужно вставить: I'm ___ Moscow.",
+              prompt: "Как сказать «Я из Москвы»? Вставь пропущенное слово: I'm ___ Moscow.",
               options: ["in", "from", "at", "to"],
               correct: 1,
               explain: "from — «из»: I'm from Moscow. «Я живу в Москве» — I live in Moscow.",
@@ -629,7 +629,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
           title: "Вставь from или in",
           kind: "check",
           duration: "~3 мин",
-          body: "Заполни пропуски словами from или in:\n1. I'm ___ Russia.\n2. I live ___ Moscow.\n3. Where are you ___?\n4. I live ___ Russia.\n5. I'm ___ Moscow.",
+          body: "Заполни пропуски словами from или in:\n1. I'm ___ Russia.\n2. I live ___ Moscow.\n3. Where are you ___?\n4. I live ___ Russia.\n5. I'm ___ Moscow. (Я из Москвы.)",
           answer: "1. from — I'm from Russia. (Я из России.)\n2. in — I live in Moscow. (Я живу в Москве.)\n3. from — Where are you from? (Откуда ты?)\n4. in — I live in Russia.\n5. from — I'm from Moscow. (Я из Москвы.)",
         },
         {
@@ -663,7 +663,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
       itemId: "introductions-06",
       title: "Возраст: How old are you?",
       summary:
-        "How old are you? — I'm twenty-five. Числа 1–20, десятки и составные числа (twenty-one, thirty-two), правило «мне … лет» без have и years, написание forty, eighteen, twenty-one.",
+        "How old are you? — I'm twenty-five. Числа 1–20, десятки и составные числа (twenty-one, thirty-two), правило «мне … лет» без have (I'm twenty-five / I'm twenty-five years old), написание forty, eighteen, twenty-one.",
       blocks: [
         {
           type: "paragraph",
@@ -1027,7 +1027,7 @@ export const INTRODUCTIONS_LESSON: A0Lesson = {
           kind: "write",
           duration: "~4 мин",
           body: "Запиши, что скажешь в каждой ситуации (вариантов может быть несколько):\n1. Ты уходишь из класса и увидишься с друзьями завтра.\n2. Ты ложишься спать.\n3. Ты уходишь из магазина и хочешь пожелать продавцу хорошего дня.\n4. Ты прощаешься с преподавателем после урока (нейтрально/официально).\n5. Друг уезжает надолго, хочешь пожелать ему всего доброго.\n6. Ты уходишь с урока и увидишься с одноклассником через час.",
-          answer: "1. See you tomorrow! / Bye!\n2. Good night!\n3. Have a nice day!\n4. Goodbye!\n5. Take care! / Bye! Goodbye!\n6. See you later! / See you!",
+          answer: "1. See you tomorrow! / Bye!\n2. Good night!\n3. Have a nice day!\n4. Goodbye!\n5. Take care! / Bye! / Goodbye!\n6. See you later! / See you!",
         },
         {
           id: "check-1",

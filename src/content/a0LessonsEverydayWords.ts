@@ -406,7 +406,7 @@ export const EVERYDAY_WORDS_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "О нескольких предметах: What are these? — «Что это (эти)?» — They're books. — «Это книги.» What are those? — «Что то (те)?» — They're cars. — «Это машины.» В ответе множественное число с -s: books, cars, pens.",
+          text: "О нескольких предметах: What are these? — «Что это?» (об этих, рядом) — They're books. — «Это книги.» What are those? — «Что то?» (о тех, вдали) — They're cars. — «Это машины.» В ответе множественное число с -s: books, cars, pens.",
         },
         {
           type: "note",
@@ -641,7 +641,7 @@ export const EVERYDAY_WORDS_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "«Я хочу есть» по-английски — I'm hungry. (дословно «я голоден»), а не «I want to eat» (это звучит прямолинейно, как требование). «Я хочу пить» — I'm thirsty. Так же вежливо говорят I'm hungry. Can I have some water, please? — «Я хочу пить. Можно мне воды, пожалуйста?»",
+          text: "«Я хочу есть» по-английски — I'm hungry. (дословно «я голоден»), а не «I want to eat» (это звучит прямолинейно, как требование). «Я хочу пить» — I'm thirsty. Связка с вежливой просьбой: I'm hungry. Can I have some bread, please? — «Я хочу есть. Можно мне хлеба, пожалуйста?» I'm thirsty. Can I have some water, please? — «Я хочу пить. Можно мне воды, пожалуйста?»",
         },
         {
           type: "note",
@@ -718,7 +718,7 @@ export const EVERYDAY_WORDS_LESSON: A0Lesson = {
           title: "Повтори через 1 и 3 дня",
           kind: "repeat",
           duration: "~2 мин за подход",
-          body: "Через 1 день назови вслух 5 фраз: I'm hungry., I'm thirsty., Are you hungry?, Yes, I am., No, I'm not. Через 3 дня разыграй диалог из задания «Разыграй диалог» и составь 4 предложения: I'm hungry. Can I have some bread, please? / I'm thirsty. Can I have some water, please? / He's hungry. / She's thirsty.",
+          body: "Через 1 день назови вслух 5 фраз (I'm hungry. / I'm thirsty. / Are you hungry? / Yes, I am. / No, I'm not.) Через 3 дня разыграй диалог из задания «Разыграй диалог» и составь 4 предложения: I'm hungry. Can I have some bread, please? / I'm thirsty. Can I have some water, please? / He's hungry. / She's thirsty.",
           repeat: "2 подхода: через 1 и 3 дня.",
         },
       ],
@@ -835,7 +835,7 @@ export const EVERYDAY_WORDS_LESSON: A0Lesson = {
           title: "Повтори через 1 и 3 дня",
           kind: "repeat",
           duration: "~2 мин за подход",
-          body: "Через 1 день назови по памяти 4 просьбы из таблицы (Can I have some water, please?, A cup of tea, please., Can I have an apple, please?, A glass of water, please.) и ответы Sure. Here you are. — Thank you! — You're welcome. Через 3 дня разыграй диалог в кафе без подсказки и повтори: some water, some bread — но an apple, a cup of tea.",
+          body: "Через 1 день назови по памяти 4 просьбы из таблицы (Can I have some water, please? / A cup of tea, please. / Can I have an apple, please? / A glass of water, please.) и ответы Sure. Here you are. — Thank you! — You're welcome. Через 3 дня разыграй диалог в кафе без подсказки и повтори: some water, some bread — но an apple, a cup of tea.",
           repeat: "2 подхода: через 1 и 3 дня.",
         },
       ],
@@ -961,7 +961,7 @@ export const EVERYDAY_WORDS_LESSON: A0Lesson = {
           title: "Повтори через 1 и 3 дня",
           kind: "repeat",
           duration: "~2 мин за подход",
-          body: "Через 1 день напиши по памяти 6 команд (Open your book., Close your book., Read., Write., Listen., Repeat, please.) и проверь правописание write и listen. Через 3 дня пусть кто-то даёт тебе эти команды по-английски, а ты выполняй их; потом поменяйтесь ролями. Повтори: please делает команду вежливой просьбой (Repeat, please.).",
+          body: "Через 1 день напиши по памяти 6 команд (Open your book. / Close your book. / Read. / Write. / Listen. / Repeat, please.) и проверь правописание write и listen. Через 3 дня пусть кто-то даёт тебе эти команды по-английски, а ты выполняй их; потом поменяйтесь ролями. Повтори: please делает команду вежливой просьбой (Repeat, please.).",
           repeat: "2 подхода: через 1 и 3 дня.",
         },
       ],

@@ -155,7 +155,7 @@ export const COLOURS_DESCRIPTIONS_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Порядок слов в вопросе. What colour is it? — глагол is стоит перед it, а не после: нельзя «What colour it is?». С предметом так же: What colour is the bag? — Is the bag red? (общий вопрос). Ответ: It's black. / The bag is black.",
+          text: "Порядок слов в вопросе. What colour is it? — глагол is стоит перед it, а не после: нельзя «What colour it is?». С предметом — так же: What colour is the bag? Ответ: It's black. / The bag is black. Общий вопрос: Is the bag red? — Yes, it is.",
         },
         {
           type: "note",
@@ -762,7 +762,7 @@ export const COLOURS_DESCRIPTIONS_LESSON: A0Lesson = {
         },
         {
           type: "paragraph",
-          text: "Примеры: a light blue bag — «светло-голубая сумка»; a dark blue car — «тёмно-синяя машина»; a light green bag — «светло-зелёная сумка»; a dark brown table — «тёмно-коричневый стол»; light grey eyes — «светло-серые глаза»; a dark red bag — «тёмно-красная сумка».",
+          text: "Примеры: a light blue bag — «светло-голубая сумка»; a dark blue car — «тёмно-синяя машина»; a light green apple — «светло-зелёное яблоко»; a dark brown table — «тёмно-коричневый стол»; light grey eyes — «светло-серые глаза»; a dark red bag — «тёмно-красная сумка».",
         },
         {
           type: "note",
@@ -770,7 +770,7 @@ export const COLOURS_DESCRIPTIONS_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Light — не только «светлый»: light может значить «свет» (Light! — «Свет!») и «лёгкий» (a light bag — «лёгкая сумка»). Dark — «тёмный»: a dark room — «тёмная комната», dark blue — «тёмно-синий». Понимать эти значения полезно, но в описании цвета light и dark — просто «светлый» и «тёмный».",
+          text: "Light — не только «светлый»: оно также значит «свет» (light and dark — «свет и тьма») и «лёгкий» (a light bag — «лёгкая сумка»). Dark — «тёмный»: a dark room — «тёмная комната», dark blue — «тёмно-синий». Понимать эти значения полезно, но в описании цвета light и dark — просто «светлый» и «тёмный».",
         },
         {
           type: "note",

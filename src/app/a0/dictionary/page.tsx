@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import A0DictionaryView from "@/components/A0DictionaryView";
+import { DICTIONARY_TOTAL_WORDS, DICTIONARY_TOPICS } from "@/content/a0Dictionary";
+
+export const metadata: Metadata = {
+  title: "Словарь A0 — Английский с нуля — English App",
+  description: `Словарь уровня A0: ${DICTIONARY_TOTAL_WORDS} слов и фраз по ${DICTIONARY_TOPICS.length} темам — перевод, британская транскрипция, примеры с переводом, озвучка и отметки «знаю / не знаю».`,
+};
+
+export default function A0DictionaryPage() {
+  return <A0DictionaryView />;
+}

@@ -150,6 +150,9 @@ export default function HomeScreen() {
         <Link href="/a0" className={secondaryButtonClass}>
           Английский с нуля
         </Link>
+        <Link href="/a0/dictionary" className={secondaryButtonClass}>
+          Словарь A0
+        </Link>
         <Link href="/poems" className={secondaryButtonClass}>
           Стихи ABC
         </Link>

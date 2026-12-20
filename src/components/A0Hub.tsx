@@ -3,6 +3,7 @@
 import Link from "next/link";
 import A0ProgressBar from "@/components/A0ProgressBar";
 import { A0_GROUPS, A0_TOTAL_ITEMS } from "@/content/a0";
+import { DICTIONARY_TOPICS, DICTIONARY_TOTAL_WORDS } from "@/content/a0Dictionary";
 import { getA0Lesson } from "@/content/a0Lessons";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import { countMarks } from "@/lib/checklist";
@@ -12,6 +13,10 @@ const ALL_ITEM_IDS = A0_GROUPS.flatMap((group) => group.items.map((item) => item
 export default function A0Hub() {
   const { marks, loaded } = useChecklistProgress();
   const totals = countMarks(marks, ALL_ITEM_IDS);
+  const dictionaryKnown = DICTIONARY_TOPICS.reduce(
+    (sum, topic) => sum + topic.words.filter((word) => marks[word.id] === 3).length,
+    0,
+  );
 
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
@@ -75,6 +80,32 @@ export default function A0Hub() {
               </span>
             </div>
           </section>
+
+          <Link
+            href="/a0/dictionary"
+            className="group mt-6 flex flex-col gap-4 rounded-2xl border border-sky-500/25 bg-sky-500/[0.06] p-5 transition-colors hover:border-sky-500/45 hover:bg-sky-500/[0.09] sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-base font-semibold">Словарь A0</h2>
+                <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-300">
+                  {DICTIONARY_TOTAL_WORDS} слов · {DICTIONARY_TOPICS.length} тем
+                </span>
+              </div>
+              <p className="mt-1 text-sm leading-relaxed text-foreground/60">
+                Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю» / «Не знаю» и
+                повторяй только то, что ещё не запомнил(а).
+              </p>
+              <p className="mt-2 text-xs tabular-nums text-foreground/50">
+                Знаю слов:{" "}
+                <span className="font-semibold text-foreground/75">{dictionaryKnown}</span> из{" "}
+                {DICTIONARY_TOTAL_WORDS}
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity group-hover:opacity-85">
+              Открыть словарь <span aria-hidden="true">→</span>
+            </span>
+          </Link>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {A0_GROUPS.map((group, index) => {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import A0ProgressBar from "@/components/A0ProgressBar";
 import { useAuth } from "@/components/AuthProvider";
 import { A0_GROUPS, getA0Group } from "@/content/a0";
+import { getDictionaryTopicsForA0Group } from "@/content/a0Dictionary";
 import { getA0Lesson } from "@/content/a0Lessons";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import {
@@ -65,6 +66,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
 
   // Урок по теме (если уже готов) и прогресс по его практическим заданиям.
   const lesson = getA0Lesson(group.slug);
+  const dictionaryTopics = getDictionaryTopicsForA0Group(group.slug);
   let materialTotal = 0;
   let materialDone = 0;
   let materialsSkipped = 0;
@@ -166,6 +168,28 @@ export default function A0GroupView({ slug }: { slug: string }) {
               </div>
             )}
           </section>
+
+          {dictionaryTopics.length > 0 && (
+            <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-foreground/55">
+              <span>Слова по теме в «Словаре A0»:</span>
+              {dictionaryTopics.map((topic, index) => (
+                <span key={topic.slug} className="inline-flex items-center gap-2">
+                  {index > 0 && (
+                    <span aria-hidden="true" className="text-foreground/25">
+                      ·
+                    </span>
+                  )}
+                  <Link
+                    href={`/a0/dictionary/#topic-${topic.slug}`}
+                    className="font-medium text-sky-700 underline decoration-sky-500/30 underline-offset-2 transition-colors hover:text-sky-800 dark:text-sky-300 dark:hover:text-sky-200"
+                  >
+                    {topic.title}{" "}
+                    <span className="font-normal text-foreground/40">({topic.words.length})</span>
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
 
           <ul className="mt-5 flex flex-col gap-3">
             {group.items.map((item, index) => {

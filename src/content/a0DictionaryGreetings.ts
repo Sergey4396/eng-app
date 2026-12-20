@@ -1,0 +1,48 @@
+// Словарь A0 · Тема «Приветствия и вежливые слова».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const GREETINGS_TOPIC: DictionaryTopicData = {
+  slug: "greetings",
+  title: "Приветствия и вежливые слова",
+  description:
+    "Здороваемся, прощаемся, благодарим, извиняемся и отвечаем на «спасибо».",
+  words: [
+    word("hello", "hello", "/həˈləʊ/", "привет; здравствуйте", "Hello! My name is Anna.", "Здравствуйте! Меня зовут Анна."),
+    word("hi", "hi", "/haɪ/", "привет (разговорно)", "Hi, Tom! How are you?", "Привет, Том! Как дела?", "разговорно, с друзьями и ровесниками"),
+    word("good-morning", "good morning", "/ɡʊd ˈmɔːnɪŋ/", "доброе утро", "Good morning, Mum!", "Доброе утро, мама!", "до 12:00"),
+    word("good-afternoon", "good afternoon", "/ɡʊd ˌɑːftəˈnuːn/", "добрый день", "Good afternoon! Nice to meet you.", "Добрый день! Очень приятно познакомиться.", "с 12:00 до 18:00"),
+    word("good-evening", "good evening", "/ɡʊd ˈiːvnɪŋ/", "добрый вечер", "Good evening, Mr Brown!", "Добрый вечер, мистер Браун!", "после 18:00"),
+    word("good-night", "good night", "/ɡʊd ˈnaɪt/", "спокойной ночи", "Good night! Sleep well.", "Спокойной ночи! Спи спокойно.", "это прощание — говорят перед сном"),
+    word("goodbye", "goodbye", "/ˌɡʊdˈbaɪ/", "до свидания", "Goodbye! See you tomorrow!", "До свидания! До завтра!"),
+    word("bye", "bye", "/baɪ/", "пока", "Bye! See you later!", "Пока! Увидимся позже!", "разговорно"),
+    word("see-you", "see you", "/ˈsiː juː/", "увидимся", "See you on Monday!", "Увидимся в понедельник!"),
+    word("see-you-later", "see you later", "/ˈsiː juː ˈleɪtə/", "увидимся позже", "I'm busy now. See you later!", "Я сейчас занят(а). Увидимся позже!"),
+    word("see-you-tomorrow", "see you tomorrow", "/ˈsiː juː təˈmɒrəʊ/", "до завтра", "Bye! See you tomorrow!", "Пока! До завтра!"),
+    word("have-a-nice-day", "have a nice day", "/hæv ə ˌnaɪs ˈdeɪ/", "хорошего дня", "Thank you! Have a nice day!", "Спасибо! Хорошего дня!"),
+    word("please", "please", "/pliːz/", "пожалуйста (в просьбе)", "Can I have some water, please?", "Можно мне воды, пожалуйста?", "в ответ на «спасибо» говорят you're welcome, а не please"),
+    word("thank-you", "thank you", "/ˈθæŋk juː/", "спасибо", "Thank you very much!", "Большое спасибо!"),
+    word("thanks", "thanks", "/θæŋks/", "спасибо (разговорно)", "Thanks for your help!", "Спасибо за помощь!", "проще и дружелюбнее, чем thank you"),
+    word("thanks-a-lot", "thanks a lot", "/ˌθæŋks ə ˈlɒt/", "большое спасибо", "Thanks a lot for the tea!", "Большое спасибо за чай!"),
+    word("thank-you-very-much", "thank you very much", "/ˌθæŋk juː ˈveri mʌtʃ/", "огромное спасибо", "Thank you very much for your help.", "Огромное спасибо за помощь."),
+    word("youre-welcome", "you're welcome", "/jʊə ˈwelkəm/", "пожалуйста; не за что", "— Thank you! — You're welcome.", "— Спасибо! — Пожалуйста.", "стандартный ответ на «спасибо»"),
+    word("no-problem", "no problem", "/nəʊ ˈprɒbləm/", "без проблем; не за что", "— Sorry, I'm late! — No problem.", "— Извини(те), я опоздал(а)! — Ничего страшного.", "по-дружески, разговорно"),
+    word("sorry", "sorry", "/ˈsɒri/", "извини(те); жаль", "Sorry, I'm late.", "Извини(те), я опоздал(а).", "извинение за ошибку или проступок"),
+    word("excuse-me", "excuse me", "/ɪkˈskjuːz miː/", "извините (чтобы обратиться)", "Excuse me, can I ask a question?", "Извините, можно задать вопрос?", "когда обращаешься к незнакомому человеку или хочешь пройти"),
+    word("yes", "yes", "/jes/", "да", "— Tea? — Yes, please.", "— Чай? — Да, пожалуйста."),
+    word("no", "no", "/nəʊ/", "нет", "— Coffee? — No, thanks.", "— Кофе? — Нет, спасибо."),
+    word("ok", "OK", "/ˌəʊˈkeɪ/", "хорошо; ладно", "— See you at six. — OK!", "— Увидимся в шесть. — Хорошо!", "разговорное, но вежливое согласие"),
+    word("sure", "sure", "/ʃʊə/", "конечно", "— Can I ask a question? — Sure!", "— Можно задать вопрос? — Конечно!"),
+    word("of-course", "of course", "/əv ˈkɔːs/", "конечно; разумеется", "— Can I come in? — Of course!", "— Можно войти? — Конечно!"),
+    word("nice-to-meet-you", "nice to meet you", "/ˌnaɪs tə ˈmiːt juː/", "очень приятно познакомиться", "— This is my friend Tom. — Nice to meet you!", "— Это мой друг Том. — Очень приятно познакомиться!", "при первой встрече; в ответ говорят nice to meet you too"),
+    word("nice-to-meet-you-too", "nice to meet you too", "/ˌnaɪs tə ˈmiːt juː ˈtuː/", "мне тоже очень приятно", "— Nice to meet you! — Nice to meet you too!", "— Очень приятно познакомиться! — Мне тоже!"),
+    word("how-are-you", "how are you", "/haʊ ɑː ˈjuː/", "как дела?", "Hi, Anna! How are you?", "Привет, Анна! Как дела?"),
+    word("im-fine-thanks", "I'm fine, thanks", "/aɪm ˌfaɪn ˈθæŋks/", "у меня всё хорошо, спасибо", "— How are you? — I'm fine, thanks. And you?", "— Как дела? — Всё хорошо, спасибо. А у тебя?", "стандартный ответ; после него хорошо добавить and you?"),
+    word("im-ok-thanks", "I'm OK, thanks", "/aɪm əʊˈkeɪ ˈθæŋks/", "всё нормально, спасибо", "— How are you? — I'm OK, thanks.", "— Как дела? — Всё нормально, спасибо."),
+    word("not-bad-thanks", "not bad, thanks", "/nɒt ˈbæd ˈθæŋks/", "неплохо, спасибо", "— How are you? — Not bad, thanks.", "— Как дела? — Неплохо, спасибо."),
+    word("and-you", "and you?", "/ænd ˈjuː/", "а ты? а вы?", "— I'm fine, thanks. And you? — I'm fine too.", "— У меня всё хорошо, спасибо. А у тебя? — У меня тоже."),
+    word("welcome", "welcome", "/ˈwelkəm/", "добро пожаловать", "Welcome to Moscow!", "Добро пожаловать в Москву!"),
+    word("good-luck", "good luck", "/ɡʊd ˈlʌk/", "удачи", "Good luck on your exam!", "Удачи на экзамене!"),
+    word("take-care", "take care", "/teɪk ˈkeə/", "береги себя; всего доброго", "Bye, Tom! Take care!", "Пока, Том! Береги себя!", "по-дружески, особенно когда прощаешься надолго"),
+  ],
+};

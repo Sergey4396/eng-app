@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
+import SpeakerIcon from "@/components/SpeakerIcon";
 import {
   getA0Lesson,
   type LessonBlock,
@@ -16,6 +17,7 @@ import {
   progressKey,
   useLearningProgress,
 } from "@/hooks/useLearningProgress";
+import { speakWord } from "@/lib/speak";
 
 const TASK_KIND_META: Record<LessonTaskKind, { label: string; className: string }> = {
   listen: {
@@ -43,51 +45,6 @@ const TASK_KIND_META: Record<LessonTaskKind, { label: string; className: string 
     className: "border-rose-500/25 bg-rose-500/10 text-rose-600 dark:text-rose-300",
   },
 };
-
-function speakWord(text: string) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    return;
-  }
-  try {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    // Одиночные заглавные буквы многие голоса читают как «capital A», поэтому отправляем их в нижнем регистре.
-    const spokenText = /^[A-Za-z]$/.test(text) ? text.toLowerCase() : text;
-    const utterance = new SpeechSynthesisUtterance(spokenText);
-    utterance.lang = "en-US";
-    utterance.rate = 0.85;
-    const voices = synth.getVoices();
-    const english =
-      voices.find((voice) => voice.lang === "en-US" && /Google|Samantha|Alex|Daniel/i.test(voice.name)) ??
-      voices.find((voice) => voice.lang.startsWith("en-US")) ??
-      voices.find((voice) => voice.lang.startsWith("en"));
-    if (english) {
-      utterance.voice = english;
-    }
-    synth.speak(utterance);
-  } catch {
-    // озвучка не критична — текст и транскрипция остаются на экране
-  }
-}
-
-function SpeakerIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M11 5 6 9H2v6h4l5 4V5z" />
-      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-      <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-    </svg>
-  );
-}
 
 function LessonTable({
   headers,

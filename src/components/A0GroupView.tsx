@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import A0MaterialPanel from "@/components/A0MaterialPanel";
 import A0ProgressBar from "@/components/A0ProgressBar";
 import { useAuth } from "@/components/AuthProvider";
 import { A0_GROUPS, getA0Group } from "@/content/a0";
-import { getA0Materials } from "@/content/a0Materials";
+import { getA0Lesson } from "@/content/a0Lessons";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import {
   SKIP_STEP_ID,
@@ -48,11 +47,7 @@ const CHOICES: Choice[] = [
 export default function A0GroupView({ slug }: { slug: string }) {
   const { user } = useAuth();
   const { marks, loaded, setConfidence } = useChecklistProgress();
-  const {
-    marks: learnMarks,
-    loaded: learnLoaded,
-    setStep,
-  } = useLearningProgress();
+  const { marks: learnMarks, loaded: learnLoaded } = useLearningProgress();
   const group = getA0Group(slug);
 
   if (!group) {
@@ -68,27 +63,26 @@ export default function A0GroupView({ slug }: { slug: string }) {
     group.items.map((item) => item.id),
   );
 
-  // Прогресс по учебным материалам темы (только для пунктов, к которым материалы уже готовы).
+  // Урок по теме (если уже готов) и прогресс по его практическим заданиям.
+  const lesson = getA0Lesson(group.slug);
   let materialTotal = 0;
   let materialDone = 0;
   let materialsSkipped = 0;
-  for (const item of group.items) {
-    const plan = getA0Materials(item.id);
-    if (!plan) {
-      continue;
-    }
-    if (learnMarks[progressKey(item.id, SKIP_STEP_ID)]) {
-      materialsSkipped += 1;
-      continue;
-    }
-    materialTotal += plan.steps.length;
-    for (const step of plan.steps) {
-      if (learnMarks[progressKey(item.id, step.id)]) {
-        materialDone += 1;
+  if (lesson) {
+    for (const section of lesson.sections) {
+      if (learnMarks[progressKey(section.itemId, SKIP_STEP_ID)]) {
+        materialsSkipped += 1;
+        continue;
+      }
+      materialTotal += section.tasks.length;
+      for (const task of section.tasks) {
+        if (learnMarks[progressKey(section.itemId, task.id)]) {
+          materialDone += 1;
+        }
       }
     }
   }
-  const showMaterialsSummary = materialTotal > 0 || materialsSkipped > 0;
+  const showMaterialsSummary = Boolean(lesson) && (materialTotal > 0 || materialsSkipped > 0);
 
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
@@ -120,6 +114,24 @@ export default function A0GroupView({ slug }: { slug: string }) {
             {group.description}
           </p>
 
+          {lesson && (
+            <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-sky-500/25 bg-sky-500/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <div>
+                <p className="text-sm font-semibold">{lesson.title}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-foreground/60">
+                  Полный урок по теме: теория с таблицами, аудио, прописи в тетради, упражнения с
+                  ответами и план повторения — {lesson.sections.length} разделов.
+                </p>
+              </div>
+              <Link
+                href={`/a0/${group.slug}/lesson/`}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              >
+                Начать урок <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          )}
+
           <section className="mt-5 rounded-2xl border border-foreground/10 bg-background/80 p-4 backdrop-blur sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2 className="text-sm font-semibold">
@@ -135,11 +147,11 @@ export default function A0GroupView({ slug }: { slug: string }) {
               <div className="mt-4 border-t border-foreground/10 pt-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-foreground/60">
                   <span>
-                    Материалы: выполнено{" "}
+                    Урок: выполнено{" "}
                     <span className="font-semibold text-foreground">{materialDone}</span> из{" "}
-                    {materialTotal} шагов
+                    {materialTotal} заданий
                   </span>
-                  {materialsSkipped > 0 && <span>Не изучаю: {materialsSkipped} п.</span>}
+                  {materialsSkipped > 0 && <span>Не изучаю разделов: {materialsSkipped}</span>}
                 </div>
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
                   <div
@@ -209,20 +221,24 @@ export default function A0GroupView({ slug }: { slug: string }) {
                         })}
                       </div>
 
-                      {(() => {
-                        const plan = getA0Materials(item.id);
-                        if (!plan) {
-                          return null;
-                        }
-                        return (
-                          <A0MaterialPanel
-                            itemId={item.id}
-                            steps={plan.steps}
-                            marks={learnMarks}
-                            setStep={setStep}
-                          />
-                        );
-                      })()}
+                      {lesson && (
+                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-foreground/10 pt-3">
+                          <Link
+                            href={`/a0/${group.slug}/lesson/#${item.id}`}
+                            className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/[0.03] px-3 py-1.5 text-xs font-medium text-foreground/75 transition-colors hover:border-foreground/30 hover:bg-foreground/[0.06]"
+                          >
+                            Как выучить <span aria-hidden="true">→</span>
+                          </Link>
+                          <span className="text-[11px] text-foreground/40">
+                            раздел {lesson.sections.findIndex((s) => s.itemId === item.id) + 1} урока
+                          </span>
+                          {learnMarks[progressKey(item.id, SKIP_STEP_ID)] && (
+                            <span className="inline-flex items-center rounded-full border border-foreground/15 bg-foreground/5 px-2.5 py-1 text-[11px] font-medium text-foreground/60">
+                              Не изучаю — уже знаю
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </li>

@@ -1,10 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import A0MaterialPanel from "@/components/A0MaterialPanel";
 import A0ProgressBar from "@/components/A0ProgressBar";
 import { useAuth } from "@/components/AuthProvider";
 import { A0_GROUPS, getA0Group } from "@/content/a0";
+import { getA0Materials } from "@/content/a0Materials";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
+import {
+  SKIP_STEP_ID,
+  progressKey,
+  useLearningProgress,
+} from "@/hooks/useLearningProgress";
 import { countMarks, type Confidence } from "@/lib/checklist";
 
 type Choice = {
@@ -41,6 +48,11 @@ const CHOICES: Choice[] = [
 export default function A0GroupView({ slug }: { slug: string }) {
   const { user } = useAuth();
   const { marks, loaded, setConfidence } = useChecklistProgress();
+  const {
+    marks: learnMarks,
+    loaded: learnLoaded,
+    setStep,
+  } = useLearningProgress();
   const group = getA0Group(slug);
 
   if (!group) {
@@ -55,6 +67,28 @@ export default function A0GroupView({ slug }: { slug: string }) {
     marks,
     group.items.map((item) => item.id),
   );
+
+  // Прогресс по учебным материалам темы (только для пунктов, к которым материалы уже готовы).
+  let materialTotal = 0;
+  let materialDone = 0;
+  let materialsSkipped = 0;
+  for (const item of group.items) {
+    const plan = getA0Materials(item.id);
+    if (!plan) {
+      continue;
+    }
+    if (learnMarks[progressKey(item.id, SKIP_STEP_ID)]) {
+      materialsSkipped += 1;
+      continue;
+    }
+    materialTotal += plan.steps.length;
+    for (const step of plan.steps) {
+      if (learnMarks[progressKey(item.id, step.id)]) {
+        materialDone += 1;
+      }
+    }
+  }
+  const showMaterialsSummary = materialTotal > 0 || materialsSkipped > 0;
 
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
@@ -96,6 +130,28 @@ export default function A0GroupView({ slug }: { slug: string }) {
               </span>
             </div>
             <A0ProgressBar counts={counts} className={`mt-3 ${loaded ? "" : "opacity-50"}`} />
+
+            {showMaterialsSummary && (
+              <div className="mt-4 border-t border-foreground/10 pt-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-foreground/60">
+                  <span>
+                    Материалы: выполнено{" "}
+                    <span className="font-semibold text-foreground">{materialDone}</span> из{" "}
+                    {materialTotal} шагов
+                  </span>
+                  {materialsSkipped > 0 && <span>Не изучаю: {materialsSkipped} п.</span>}
+                </div>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
+                  <div
+                    className="h-full rounded-full bg-sky-500 transition-all"
+                    style={{
+                      width: `${materialTotal > 0 ? (materialDone / materialTotal) * 100 : 0}%`,
+                    }}
+                  />
+                </div>
+                {!learnLoaded && <span className="sr-only">Загружаем прогресс материалов</span>}
+              </div>
+            )}
           </section>
 
           <ul className="mt-5 flex flex-col gap-3">
@@ -152,6 +208,21 @@ export default function A0GroupView({ slug }: { slug: string }) {
                           );
                         })}
                       </div>
+
+                      {(() => {
+                        const plan = getA0Materials(item.id);
+                        if (!plan) {
+                          return null;
+                        }
+                        return (
+                          <A0MaterialPanel
+                            itemId={item.id}
+                            steps={plan.steps}
+                            marks={learnMarks}
+                            setStep={setStep}
+                          />
+                        );
+                      })()}
                     </div>
                   </div>
                 </li>

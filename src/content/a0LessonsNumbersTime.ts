@@ -52,7 +52,7 @@ export const NUMBERS_TIME_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Что запомнить по написанию: 2 — two (немая w); 3 — three (th); 4 — four (не «for»); 5 — five (v на конце); 8 — eight (gh не читается); 9 — nine (с e на конце); 11 — eleven и 12 — twelve (не «oneteen/twoteen»); 13 — thirteen (thirteen, не «threeteen»); 15 — fifteen (не «fiveteen»); 18 — eighteen (одна t); 20 — twenty (tw-, а не «twelve-ty»).",
+          text: "Что запомнить по написанию: 2 — two (немая w); 3 — three (th); 4 — four (не «for»); 5 — five (v на конце); 8 — eight (gh не читается); 9 — nine (с e на конце); 11 — eleven и 12 — twelve (не «oneteen/twoteen»); 13 — thirteen (не «threeteen»); 15 — fifteen (не «fiveteen»); 18 — eighteen (одна t); 20 — twenty (tw-, а не «twelve-ty»).",
         },
         {
           type: "note",
@@ -409,7 +409,7 @@ export const NUMBERS_TIME_LESSON: A0Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "How old are you? /ˌhaʊ ˈəʊld ə juː/ — «Сколько тебе/вам лет?». Ответ: I'm twenty-one. /aɪm ˌtwenti ˈwʌn/ — «Мне двадцать один (год).» Можно и полнее: I'm twenty-one years old. — «Мне двадцать один год». Для родителей, друзей и других людей: He's thirty. / She's eighteen. — «Ему тридцать. / Ей восемнадцать.»",
+          text: "How old are you? /ˌhaʊ ˈəʊld ə juː/ — «Сколько тебе/вам лет?». Ответ: I'm twenty-one. /aɪm ˌtwenti ˈwʌn/ — «Мне двадцать один (год).» Можно и полнее: I'm twenty-one years old. — «Мне двадцать один год». О родителях, друзьях и других людях: He's thirty. / She's eighteen. — «Ему тридцать. / Ей восемнадцать.»",
         },
         {
           type: "table",
@@ -967,7 +967,7 @@ export const NUMBERS_TIME_LESSON: A0Lesson = {
             },
             {
               prompt: "Что означает 8 p.m.?",
-              options: ["8 часов утра", "8 часов вечера", "8 часов ночи после полуночи", "полночь"],
+              options: ["8 часов утра", "8 часов вечера", "8 часов дня", "полночь"],
               correct: 1,
             },
             {

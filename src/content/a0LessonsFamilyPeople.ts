@@ -24,7 +24,7 @@ export const FAMILY_PEOPLE_LESSON: A0Lesson = {
           headers: ["Слово", "Перевод", "Транскрипция", "Заметка"],
           rows: [
             { cells: ["mother", "мама, мать", "/ˈmʌðə/", "нейтрально, официально; th = звонкий /ð/"], audio: ["mother"] },
-            { cells: ["mum (BrE) / mom (AmE)", "мама", "/mʌm/ (BrE), /mɒm/ (AmE)", "как зовём маму дома"], audio: ["mum", "mom"] },
+            { cells: ["mum (BrE) / mom (AmE)", "мама", "/mʌm/ (BrE), /mɑːm/ (AmE)", "как зовём маму дома"], audio: ["mum", "mom"] },
             { cells: ["father", "папа, отец", "/ˈfɑːðə/", "нейтрально, официально; th = звонкий /ð/"], audio: ["father"] },
             { cells: ["dad", "папа", "/dæd/", "как зовём папу дома"], audio: ["dad"] },
             { cells: ["parents", "родители", "/ˈpeərənts/", "mum and dad — родители (мн. число)"], audio: ["parents"] },
@@ -177,7 +177,7 @@ export const FAMILY_PEOPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Артикль a / an. Перед названием одного человека ставим a: a sister, a brother, a mum? (о mum/dad обычно говорят my mum, my dad, а не «a mum»). Перед гласным звуком — an: an aunt /ɑːnt/, an uncle /ˈʌŋkl/. Произношение: have /hæv/, got /ɡɒt/ (BrE), I've /aɪv/, haven't /ˈhævnt/.",
+          text: "Артикль a / an. Перед названием одного человека ставим a: a sister, a brother, a friend. О mum и dad так обычно не говорят — используют my mum, my dad. Перед гласным звуком — an: an aunt /ɑːnt/, an uncle /ˈʌŋkl/. Произношение: have /hæv/, got /ɡɒt/ (BrE), I've /aɪv/, haven't /ˈhævnt/.",
         },
         {
           type: "quiz",
@@ -265,7 +265,7 @@ export const FAMILY_PEOPLE_LESSON: A0Lesson = {
       blocks: [
         {
           type: "paragraph",
-          text: "Чтобы спросить, есть ли у человека брат или сестра, говорят: Have you got a brother? /hæv juː ɡɒt ə ˈbrʌðə/ — «У тебя есть брат?». Краткие ответы: Yes, I have. / No, I haven't. — «Да, есть. / Нет, нет». Можно спросить обоих сразу: Have you got any brothers or sisters? — «У тебя есть братья или сёстры?»",
+          text: "Чтобы спросить, есть ли у человека брат или сестра, говорят: Have you got a brother? /hæv juː ɡɒt ə ˈbrʌðə/ — «У тебя есть брат?». Краткие ответы: Yes, I have. / No, I haven't. — «Да, есть. / Нет, нету». Можно спросить обоих сразу: Have you got any brothers or sisters? — «У тебя есть братья или сёстры?»",
         },
         {
           type: "table",

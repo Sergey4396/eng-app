@@ -51,7 +51,9 @@ function speakWord(text: string) {
   try {
     const synth = window.speechSynthesis;
     synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    // Одиночные заглавные буквы многие голоса читают как «capital A», поэтому отправляем их в нижнем регистре.
+    const spokenText = /^[A-Za-z]$/.test(text) ? text.toLowerCase() : text;
+    const utterance = new SpeechSynthesisUtterance(spokenText);
     utterance.lang = "en-US";
     utterance.rate = 0.85;
     const voices = synth.getVoices();

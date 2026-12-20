@@ -1,6 +1,9 @@
 // Уроки уровня A0: полноценные учебные материалы к темам чек-листа.
-// Готовые уроки: «Алфавит» (alphabet), «Правила чтения» (reading), «Звуки и транскрипция» (sounds).
+// Готовые уроки: «Алфавит» (alphabet), «Правила чтения» (reading), «Звуки и транскрипция» (sounds),
+// «Знакомство и приветствия» (introductions), «Простые фразы для общения» (phrases).
 
+import { INTRODUCTIONS_LESSON } from "./a0LessonsIntroductions";
+import { PHRASES_LESSON } from "./a0LessonsPhrases";
 import { READING_LESSON } from "./a0LessonsReading";
 import { SOUNDS_LESSON } from "./a0LessonsSounds";
 
@@ -1044,6 +1047,8 @@ export const A0_LESSONS: Record<string, A0Lesson> = {
   alphabet: ALPHABET_LESSON,
   reading: READING_LESSON,
   sounds: SOUNDS_LESSON,
+  introductions: INTRODUCTIONS_LESSON,
+  phrases: PHRASES_LESSON,
 };
 
 export function getA0Lesson(slug: string): A0Lesson | undefined {

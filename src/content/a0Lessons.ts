@@ -1,5 +1,8 @@
 // Уроки уровня A0: полноценные учебные материалы к темам чек-листа.
-// Пилот — тема «Алфавит» (slug: "alphabet", 6 разделов по пунктам чек-листа).
+// Готовые уроки: «Алфавит» (alphabet), «Правила чтения» (reading), «Звуки и транскрипция» (sounds).
+
+import { READING_LESSON } from "./a0LessonsReading";
+import { SOUNDS_LESSON } from "./a0LessonsSounds";
 
 export type AlphabetLetter = {
   upper: string;
@@ -1039,6 +1042,8 @@ const ALPHABET_LESSON: A0Lesson = {
 
 export const A0_LESSONS: Record<string, A0Lesson> = {
   alphabet: ALPHABET_LESSON,
+  reading: READING_LESSON,
+  sounds: SOUNDS_LESSON,
 };
 
 export function getA0Lesson(slug: string): A0Lesson | undefined {

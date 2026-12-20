@@ -3,6 +3,7 @@
 import Link from "next/link";
 import A0ProgressBar from "@/components/A0ProgressBar";
 import { A0_GROUPS, A0_TOTAL_ITEMS } from "@/content/a0";
+import { getA0Lesson } from "@/content/a0Lessons";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import { countMarks } from "@/lib/checklist";
 
@@ -91,9 +92,16 @@ export default function A0Hub() {
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground/5 text-xs font-semibold tabular-nums text-foreground/60">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-xs text-foreground/45">
-                      {group.items.length} пунктов
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {getA0Lesson(group.slug) && (
+                        <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-300">
+                          Урок
+                        </span>
+                      )}
+                      <span className="text-xs text-foreground/45">
+                        {group.items.length} пунктов
+                      </span>
+                    </div>
                   </div>
 
                   <h2 className="mt-3 text-lg font-semibold tracking-tight">{group.title}</h2>

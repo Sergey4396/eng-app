@@ -62,7 +62,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Произношение: live /lɪv/ — краткое /ɪ/ и звонкий /v/ в конце (не «лиф»); read /riːd/ — долгий /iː/; write /raɪt/ — w не читается; speak /spiːk/ — долгий /iː/; watch /wɒtʃ/; work /wɜːk/ — долгий /ɜː/; study /ˈstʌdi/; listen /ˈlɪsn/ — t не читается; get up /ɡet ˈʌp/ — слитно; go /ɡəʊ/.",
+          text: "Произношение: live /lɪv/ — краткое /ɪ/ и звонкий /v/ в конце (не «лиф»); read /riːd/ — долгий /iː/; write /raɪt/ — w не читается; speak /spiːk/ — долгий /iː/; watch /wɒtʃ/; work /wɜːk/ — долгий /ɜː/; study /ˈstʌdi/; listen /ˈlɪsn/ — t не читается; get up /ɡet ˈʌp/ — ударение на up; go /ɡəʊ/.",
         },
         {
           type: "note",
@@ -169,7 +169,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Порядок слов: подлежащее + глагол + остальное: I live in Moscow. We like tea. They speak English. В утверждении НЕ нужны do / does: нельзя «I do live in Moscow» или «He does live here» — do и does появляются только в вопросах и отрицаниях (разделы 4–5).",
+          text: "Порядок слов: подлежащее + глагол + остальное: I live in Moscow. We like tea. They speak English. В обычном утверждении do / does не нужны: I live in Moscow. He lives here. (Не «I do live in Moscow».) Вопросы и отрицания строятся с do / does (разделы 4–5).",
         },
         {
           type: "note",
@@ -198,7 +198,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
             },
             {
               prompt: "Как сказать «Мы любим чай»?",
-              options: ["We likes tea.", "We do like tea.", "We like tea.", "Like we tea."],
+              options: ["We likes tea.", "We are like tea.", "We like tea.", "Like we tea."],
               correct: 2,
             },
             {
@@ -207,13 +207,13 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
               correct: 1,
             },
             {
-              prompt: "Какое предложение правильное?",
+              prompt: "Как сказать «Я хожу в школу»?",
               options: ["I go in school.", "I go school.", "I go to school.", "I going to school."],
               correct: 2,
               explain: "go to school — «ходить в школу» (to + место).",
             },
             {
-              prompt: "Какое предложение правильное?",
+              prompt: "Как сказать «Мы живём в России»?",
               options: ["We lives in Russia.", "We live Russia.", "We are live in Russia.", "We live in Russia."],
               correct: 3,
             },
@@ -452,7 +452,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
               correct: 1,
             },
             {
-              prompt: "Какое предложение правильное?",
+              prompt: "Как сказать «Они не говорят по-русски»?",
               options: ["They don't speak Russian.", "They don't speaks Russian.", "They doesn't speak Russian.", "They not speak Russian."],
               correct: 0,
             },
@@ -543,7 +543,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Do и Does не переводятся отдельным словом — они только помогают построить вопрос. Сравни: Do you like tea? — «Ты любишь чай?» (в русском вопросе никакого «do» нет). В утверждении do / does не нужны: You like tea. (не «You do like tea»).",
+          text: "Do и Does не переводятся отдельным словом — они только помогают построить вопрос. Сравни: Do you like tea? — «Ты любишь чай?» (в русском вопросе никакого «do» нет). В обычном утверждении do / does не нужны: You like tea. (не «You do like tea»).",
         },
         {
           type: "note",
@@ -568,7 +568,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
               correct: 0,
             },
             {
-              prompt: "Какое предложение правильное?",
+              prompt: "Как спросить «Он любит кофе?»",
               options: ["Does he likes coffee?", "Does he like coffee?", "Do he like coffee?", "Is he like coffee?"],
               correct: 1,
             },
@@ -666,7 +666,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "В утвердительном кратком ответе глагол не сокращают: Yes, I do. (не «Yes, I'm do»), Yes, she does. (не «Yes, she's»). В отрицательном ответе сокращение обычно: No, I don't. / No, she doesn't. Полные формы No, I do not. тоже правильны, но звучат более официально.",
+          text: "В утвердительном кратком ответе глагол не сокращают: Yes, I do. (не «Yes, I'm»), Yes, she does. (не «Yes, she's»). В отрицательном ответе сокращение обычно: No, I don't. / No, she doesn't. Полные формы No, I do not. / No, she does not. тоже правильны, но звучат более официально.",
         },
         {
           type: "note",
@@ -799,7 +799,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Произношение: what /wɒt/ — w губы трубочкой; where /weə/; who /huː/ — w не читается; does /dʌz/; do you /də jə/ (в беглой речи). Вопрос произносят с интонацией вверх.",
+          text: "Произношение: what /wɒt/ — w губы трубочкой; where /weə/; who /huː/ — w не читается; does /dʌz/; do you /də jə/ (в беглой речи). В специальных вопросах голос к концу идёт вниз — в отличие от общих вопросов с do / does, где голос идёт вверх.",
         },
         {
           type: "quiz",
@@ -826,9 +826,9 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
               correct: 1,
             },
             {
-              prompt: "Вставь слово: Where ___ you from?",
-              options: ["do", "does", "is", "are"],
-              correct: 3,
+              prompt: "Какое предложение правильное?",
+              options: ["Where you from?", "Where do you from?", "Where are you from?", "Where is you from?"],
+              correct: 2,
               explain: "С be: Where are you from? (do / does не нужны).",
             },
           ],
@@ -899,7 +899,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
             { cells: ["sometimes", "иногда", "He sometimes plays football."], audio: ["sometimes", "He sometimes plays football."] },
             { cells: ["never", "никогда", "I never drink coffee."], audio: ["never", "I never drink coffee."] },
             { cells: ["every day", "каждый день", "I go to school every day."], audio: ["every day", "I go to school every day."] },
-            { cells: ["every morning", "каждое утро", "I read every morning."], audio: ["every morning"] },
+            { cells: ["every morning", "каждое утро", "I read every morning."], audio: ["every morning", "I read every morning."] },
             { cells: ["after school", "после школы", "We play football after school."], audio: ["after school", "We play football after school."] },
             { cells: ["on Sundays", "по воскресеньям", "They go to the park on Sundays."], audio: ["on Sundays", "They go to the park on Sundays."] },
           ],
@@ -980,8 +980,8 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
           title: "Выбери правильное предложение",
           kind: "check",
           duration: "~3 мин",
-          body: "В каждом пункте выбери правильное предложение и проверь себя по ответу.\n1. (a) I always drink tea.  (b) I drink always tea.)\n2. (a) She usually gets up at seven.  (b) She gets up usually at seven.)\n3. (a) I never drink coffee.  (b) I don't never drink coffee.)\n4. (a) We often watch TV in the evening.  (b) We watch often TV in the evening.)\n5. (a) He sometimes plays football.  (b) He sometimes play football.)\n6. (a) I go to school every day.  (b) I go to school every days.)",
-          answer: "1. a — I always drink tea.\n2. a — She usually gets up at seven.\n3. a — I never drink coffee.\n4. a — We often watch TV in the evening.\n5. a — He sometimes plays football.\n6. a — I go to school every day.",
+          body: "В каждом пункте выбери правильное предложение и проверь себя по ответу.\n1. (a) I drink always tea.  (b) I always drink tea.)\n2. (a) She usually gets up at seven.  (b) She gets up usually at seven.)\n3. (a) I don't never drink coffee.  (b) I never drink coffee.)\n4. (a) We often watch TV in the evening.  (b) We watch often TV in the evening.)\n5. (a) He sometimes play football.  (b) He sometimes plays football.)\n6. (a) I go to school every day.  (b) I go to school every days.)",
+          answer: "1. b — I always drink tea.\n2. a — She usually gets up at seven.\n3. b — I never drink coffee.\n4. a — We often watch TV in the evening.\n5. b — He sometimes plays football.\n6. a — I go to school every day.",
         },
         {
           id: "speak-1",
@@ -1063,8 +1063,8 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
               correct: 2,
             },
             {
-              prompt: "Как спросить «Кто это?»",
-              options: ["What is this?", "Who is this?", "Where is this?", "How is this?"],
+              prompt: "Вставь слово: ___ is this? — It's my friend Tom.",
+              options: ["What", "Who", "Where", "How"],
               correct: 1,
             },
             {
@@ -1152,7 +1152,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Краткий ответ или полное предложение? В разговоре чаще кратко: Do you like tea? — Yes, I do. / No, I don't. Но можно ответить и полным предложением: Yes, I like tea. / No, I don't like tea. (В полном отрицании глагол без -s: He doesn't like coffee.)",
+          text: "Краткий ответ или полное предложение? В разговоре чаще кратко: Do you like tea? — Yes, I do. / No, I don't. Но можно ответить и полным предложением: I like tea. / I don't like tea. (И помни: после doesn't глагол без -s: He doesn't like coffee.)",
         },
         {
           type: "note",
@@ -1164,7 +1164,7 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Мини-диалог-образец: — Hi! What's your name? — I'm Anna. — Where are you from? — I'm from Russia, from Moscow. — How old are you? — I'm twenty-five. — What do you do? — I'm a student. — What do you like? — I like tea and apples. — Do you speak English? — Yes, a little. — Great!",
+          text: "Мини-диалог-образец: — Hi! What's your name? — I'm Anna. — Where are you from? — I'm from Russia. I live in Moscow. — How old are you? — I'm twenty-five. — What do you do? — I'm a student. — What do you like? — I like tea and apples. — Do you speak English? — Yes, a little. — Great!",
         },
         {
           type: "note",
@@ -1218,15 +1218,15 @@ export const PRESENT_SIMPLE_LESSON: A0Lesson = {
           kind: "write",
           duration: "~5 мин",
           body: "Напиши в тетради полные ответы на вопросы:\n1. What's your name?\n2. Where are you from?\n3. How old are you?\n4. Where do you live?\n5. What do you do?\n6. What do you like?\n7. What time do you get up?\n8. Do you speak English?\nЗатем прочитай ответы вслух.",
-          answer: "Пример: I'm Sergey. I'm from Russia. I'm twenty-five. I live in Moscow. I'm a student. I like tea and apples. I get up at seven o'clock. Yes, a little.\n\nПодставь свои имя, страну, город, возраст, профессию и любимые вещи.",
+          answer: "Пример: I'm Anna. I'm from Russia. I'm twenty-five. I live in Moscow. I'm a student. I like tea and apples. I get up at seven o'clock. Yes, a little.\n\nПодставь свои имя, страну, город, возраст, профессию и любимые вещи.",
         },
         {
           id: "check-1",
           title: "Выбери правильный ответ на вопрос",
           kind: "check",
           duration: "~3 мин",
-          body: "Выбери правильный ответ и проверь себя по ответу.\n1. Where are you from? (a) I'm from Russia.  (b) I live in Russia.  (c) I'm twenty-five.)\n2. How old are you? (a) I'm from Moscow.  (b) I'm twenty-five.  (c) I'm a student.)\n3. What do you do? (a) I'm a student.  (b) I'm fine.  (c) I'm from Russia.)\n4. Do you like coffee? (a) Yes, I do.  (b) Yes, I am.  (c) Yes, I like.)\n5. What time do you get up? (a) I get up at seven o'clock.  (b) I get up in seven o'clock.  (c) I get up to seven o'clock.)\n6. What do you like? (a) I like tea.  (b) I like a tea.  (c) I'm tea.)\n7. Where do you live? (a) I live in Moscow.  (b) I live Moscow.  (c) I'm live in Moscow.)",
-          answer: "1. a — I'm from Russia.\n2. b — I'm twenty-five.\n3. a — I'm a student.\n4. a — Yes, I do.\n5. a — I get up at seven o'clock.\n6. a — I like tea.\n7. a — I live in Moscow.",
+          body: "Выбери правильный ответ и проверь себя по ответу.\n1. Where are you from? (a) I live in Russia.  (b) I'm from Russia.  (c) I'm twenty-five.)\n2. How old are you? (a) I'm from Moscow.  (b) I'm a student.  (c) I'm twenty-five.)\n3. What do you do? (a) I'm a student.  (b) I'm fine.  (c) I'm from Russia.)\n4. Do you like coffee? (a) Yes, I am.  (b) Yes, I do.  (c) Yes, I like.)\n5. What time do you get up? (a) I get up in seven o'clock.  (b) I get up to seven o'clock.  (c) I get up at seven o'clock.)\n6. What do you like? (a) I'm tea.  (b) I like tea.  (c) I like a tea.)\n7. Where do you live? (a) I live Moscow.  (b) I'm live in Moscow.  (c) I live in Moscow.)",
+          answer: "1. b — I'm from Russia.\n2. c — I'm twenty-five.\n3. a — I'm a student.\n4. b — Yes, I do.\n5. c — I get up at seven o'clock.\n6. b — I like tea.\n7. c — I live in Moscow.",
         },
         {
           id: "speak-1",

@@ -246,7 +246,9 @@ function LessonQuiz({
                 <p className="mt-2 text-xs leading-relaxed text-foreground/60">
                   {chosenCorrect
                     ? "Верно!"
-                    : `Правильный ответ: ${question.options[question.correct]}.`}
+                    : `Правильный ответ: ${question.options[question.correct]}${
+                        /[.!?…)]$/.test(question.options[question.correct]) ? "" : "."
+                      }`}
                   {question.explain ? ` ${question.explain}` : ""}
                 </p>
               )}

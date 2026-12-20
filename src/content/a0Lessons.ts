@@ -1,8 +1,11 @@
 // Уроки уровня A0: полноценные учебные материалы к темам чек-листа.
 // Готовые уроки: «Алфавит» (alphabet), «Правила чтения» (reading), «Звуки и транскрипция» (sounds),
 // «Знакомство и приветствия» (introductions), «Простые фразы для общения» (phrases),
-// «Числа, время и календарь» (numbers-time), «Семья и люди» (family-people).
+// «Числа, время и календарь» (numbers-time), «Семья и люди» (family-people),
+// «Цвета и простые описания» (colours-descriptions), «Предметы и еда» (everyday-words).
 
+import { COLOURS_DESCRIPTIONS_LESSON } from "./a0LessonsColoursDescriptions";
+import { EVERYDAY_WORDS_LESSON } from "./a0LessonsEverydayWords";
 import { FAMILY_PEOPLE_LESSON } from "./a0LessonsFamilyPeople";
 import { INTRODUCTIONS_LESSON } from "./a0LessonsIntroductions";
 import { NUMBERS_TIME_LESSON } from "./a0LessonsNumbersTime";
@@ -1054,6 +1057,8 @@ export const A0_LESSONS: Record<string, A0Lesson> = {
   phrases: PHRASES_LESSON,
   "numbers-time": NUMBERS_TIME_LESSON,
   "family-people": FAMILY_PEOPLE_LESSON,
+  "colours-descriptions": COLOURS_DESCRIPTIONS_LESSON,
+  "everyday-words": EVERYDAY_WORDS_LESSON,
 };
 
 export function getA0Lesson(slug: string): A0Lesson | undefined {

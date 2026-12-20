@@ -666,9 +666,10 @@ export const TO_BE_LESSON: A0Lesson = {
               correct: 1,
             },
             {
-              prompt: "Как правильно ответить «Да» на Is she a doctor?",
-              options: ["Yes, she's.", "Yes, she is.", "Yes, she are.", "Yes, she do."],
+              prompt: "Как правильно ответить «Да» на Is it a book?",
+              options: ["Yes, it's.", "Yes, it is.", "Yes, it are.", "Yes, it do."],
               correct: 1,
+              explain: "В утвердительном кратком ответе не сокращают: Yes, it is.",
             },
             {
               prompt: "Как правильно ответить «Нет» на Are they from Russia?",
@@ -763,7 +764,7 @@ export const TO_BE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Апостроф — обязателен. I'm, you're, he's, she's, it's, we're, they're, isn't, aren't — во всех сокращениях есть апостроф ('). Без него получаются другие слова: im, youre, hes, shes, its, were, theyre — так писать нельзя. Особенно следи за were / we're: were — это форма прошедшего времени (мы были), а we're = we are (мы есть).",
+          text: "Апостроф — обязателен. I'm, you're, he's, she's, it's, we're, they're, isn't, aren't — во всех сокращениях есть апостроф ('). Без апострофа получаются либо ошибки (im, youre, hes, shes, theyre), либо другие слова: its — «его, её» (о предмете или животном), were — «были» (прошедшее время от be). Особенно следи за парой were / we're: were — «были», а we're = we are — «мы есть».",
         },
         {
           type: "note",
@@ -909,7 +910,7 @@ export const TO_BE_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Образец мини-рассказа (6 предложений): I'm Anna. I'm twenty-five. I'm from Russia. I'm from Moscow. I'm Russian. I'm a student. I'm fine. — Прочитай его вслух 2–3 раза, а потом замени детали на свои.",
+          text: "Образец мини-рассказа (7 предложений): I'm Anna. I'm twenty-five. I'm from Russia. I'm from Moscow. I'm Russian. I'm a student. I'm fine. — Прочитай его вслух 2–3 раза, а потом замени детали на свои.",
         },
         {
           type: "note",

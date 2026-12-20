@@ -470,8 +470,9 @@ export const PHRASES_LESSON: A0Lesson = {
             },
             {
               prompt: "Какое предложение записано правильно?",
-              options: ["I not understand.", "I don't understand.", "I don't knows.", "I doesn't understand."],
-              correct: 1,
+              options: ["I'm not sure.", "I not sure.", "I'm not sure's.", "I amn't sure."],
+              correct: 0,
+              explain: "I'm not sure. — «Я не уверен(а)»: I'm = I am, без артикля и без лишних окончаний.",
             },
             {
               prompt: "В каком слове первая буква не читается?",

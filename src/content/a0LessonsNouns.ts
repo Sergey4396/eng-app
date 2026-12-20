@@ -45,7 +45,7 @@ export const NOUNS_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Когда a НЕ нужен: 1) с множественным числом: books, cats (нельзя «a books»); 2) с неисчисляемыми: water, milk, bread (нельзя «a water»); 3) с именами и городами: Anna, Tom, Moscow (раздел 3). Вместо a с неисчисляемыми и множественным числом говорят some: some water, some books.",
+          text: "Когда a НЕ нужен: 1) с множественным числом: books, cats (нельзя «a books»); 2) с неисчисляемыми: water, milk, bread (нельзя «a water»); 3) с именами и городами: Anna, Tom, Moscow (раздел 3). С неисчисляемыми словами и во множественном числе артикля a нет; если нужно сказать «немного» или «несколько», используют some: some water, some books.",
         },
         {
           type: "note",
@@ -80,10 +80,10 @@ export const NOUNS_LESSON: A0Lesson = {
               correct: 0,
             },
             {
-              prompt: "Как правильно?",
-              options: ["a books", "a book", "books a", "book a"],
-              correct: 1,
-              explain: "a — только с единственным числом: a book; во множественном числе артикль a не нужен: books.",
+              prompt: "В каком варианте есть ошибка?",
+              options: ["a books", "a cat", "a table", "a pen"],
+              correct: 0,
+              explain: "С множественным числом артикль a не ставят: books, cats (не «a books»).",
             },
           ],
         },
@@ -442,9 +442,10 @@ export const NOUNS_LESSON: A0Lesson = {
               explain: "После звонкого /ɡ/ окончание -s читается /z/: dogs /dɒɡz/.",
             },
             {
-              prompt: "Какое слово стоит во множественном числе?",
-              options: ["book", "books", "a book", "one book"],
-              correct: 1,
+              prompt: "В каком варианте есть ошибка?",
+              options: ["a books", "two books", "my books", "some books"],
+              correct: 0,
+              explain: "С множественным числом артикль a не ставят: books, two books, my books, some books.",
             },
           ],
         },
@@ -531,7 +532,7 @@ export const NOUNS_LESSON: A0Lesson = {
         },
         {
           type: "note",
-          text: "Произношение: bus /bʌs/ → buses /ˈbʌsɪz/; box /bɒks/ → boxes /ˈbɒksɪz/; watch /wɒtʃ/ → watches /ˈwɒtʃɪz/; dish /dɪʃ/ → dishes /ˈdɪʃɪz/; class /klɑːs/ → classes /ˈklɑːsɪz/; fox /fɒks/ → foxes /ˈfɒksɪz/; sandwich /ˈsænwɪtʃ/ (или /ˈsænwɪdʒ/) → sandwiches /ˈsænwɪtʃɪz/.",
+          text: "Произношение: bus /bʌs/ → buses /ˈbʌsɪz/; box /bɒks/ → boxes /ˈbɒksɪz/; watch /wɒtʃ/ → watches /ˈwɒtʃɪz/; dish /dɪʃ/ → dishes /ˈdɪʃɪz/; class /klɑːs/ → classes /ˈklɑːsɪz/; fox /fɒks/ → foxes /ˈfɒksɪz/; sandwich /ˈsænwɪtʃ/ → sandwiches /ˈsænwɪtʃɪz/.",
         },
         {
           type: "quiz",

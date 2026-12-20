@@ -3,7 +3,8 @@
 // «Знакомство и приветствия» (introductions), «Простые фразы для общения» (phrases),
 // «Числа, время и календарь» (numbers-time), «Семья и люди» (family-people),
 // «Цвета и простые описания» (colours-descriptions), «Предметы и еда» (everyday-words),
-// «Глагол be, местоимения и this / that» (to-be), «Артикли и множественное число» (nouns).
+// «Глагол be, местоимения и this / that» (to-be), «Артикли и множественное число» (nouns),
+// «Present Simple и простые вопросы» (present-simple) — последняя тема чек-листа A0.
 
 import { COLOURS_DESCRIPTIONS_LESSON } from "./a0LessonsColoursDescriptions";
 import { EVERYDAY_WORDS_LESSON } from "./a0LessonsEverydayWords";
@@ -11,6 +12,7 @@ import { FAMILY_PEOPLE_LESSON } from "./a0LessonsFamilyPeople";
 import { INTRODUCTIONS_LESSON } from "./a0LessonsIntroductions";
 import { NOUNS_LESSON } from "./a0LessonsNouns";
 import { NUMBERS_TIME_LESSON } from "./a0LessonsNumbersTime";
+import { PRESENT_SIMPLE_LESSON } from "./a0LessonsPresentSimple";
 import { PHRASES_LESSON } from "./a0LessonsPhrases";
 import { READING_LESSON } from "./a0LessonsReading";
 import { SOUNDS_LESSON } from "./a0LessonsSounds";
@@ -1064,6 +1066,7 @@ export const A0_LESSONS: Record<string, A0Lesson> = {
   "everyday-words": EVERYDAY_WORDS_LESSON,
   "to-be": TO_BE_LESSON,
   nouns: NOUNS_LESSON,
+  "present-simple": PRESENT_SIMPLE_LESSON,
 };
 
 export function getA0Lesson(slug: string): A0Lesson | undefined {

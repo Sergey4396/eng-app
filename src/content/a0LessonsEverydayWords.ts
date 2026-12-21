@@ -144,7 +144,7 @@ export const EVERYDAY_WORDS_LESSON: A0Lesson = {
           headers: ["Слово", "Перевод", "Транскрипция", "Заметка"],
           rows: [
             { cells: ["house", "дом (отдельный)", "/haʊs/", "мн. число houses /ˈhaʊzɪz/"], audio: ["house"] },
-            { cells: ["flat (BrE) / apartment (AmE)", "квартира", "/flæt/ (BrE), /əˈpɑːtmənt/ (AmE)", "в Британии flat, в США apartment"], audio: ["flat", "apartment"] },
+            { cells: ["flat (BrE) / apartment (AmE)", "квартира", "/flæt/ (BrE), /əˈpɑːrtmənt/ (AmE)", "в Британии flat, в США apartment"], audio: ["flat", "apartment"] },
             { cells: ["door", "дверь", "/dɔː/", "долгий /ɔː/, r не читается"], audio: ["door"] },
             { cells: ["window", "окно", "/ˈwɪndəʊ/", "w — губы трубочкой"], audio: ["window"] },
             { cells: ["car", "машина, автомобиль", "/kɑː/", "долгий /ɑː/ (BrE)"], audio: ["car"] },

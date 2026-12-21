@@ -76,8 +76,8 @@ export const NOUNS_LESSON: A0Lesson = {
             },
             {
               prompt: "Вставь артикль: It's ___ table.",
-              options: ["a", "an", "—", "some"],
-              correct: 0,
+              options: ["an table", "a table", "table", "some table"],
+              correct: 1,
             },
             {
               prompt: "В каком варианте есть ошибка?",
@@ -178,18 +178,18 @@ export const NOUNS_LESSON: A0Lesson = {
           title: "Проверь себя: артикль an",
           questions: [
             {
-              prompt: "Какой артикль нужен: ___ apple?",
-              options: ["a", "an", "—", "some"],
+              prompt: "Выбери правильный вариант с артиклем:",
+              options: ["a apple", "an apple", "apple", "an apples"],
               correct: 1,
             },
             {
-              prompt: "Какой артикль нужен: ___ egg?",
-              options: ["a", "an", "—", "some"],
+              prompt: "Как сказать «яйцо» (одно, какое-то)?",
+              options: ["a egg", "an egg", "egg", "an eggs"],
               correct: 1,
             },
             {
-              prompt: "Какой артикль нужен: ___ old house?",
-              options: ["a", "an", "—", "some"],
+              prompt: "Как сказать «старый дом» (один, какой-то)?",
+              options: ["a old house", "an old house", "old house", "old houses"],
               correct: 1,
               explain: "old начинается с гласного звука /əʊ/ → an old house.",
             },
@@ -200,8 +200,8 @@ export const NOUNS_LESSON: A0Lesson = {
               explain: "yellow начинается с согласного звука /j/ («й»), поэтому a yellow bag.",
             },
             {
-              prompt: "Какой артикль нужен: ___ engineer?",
-              options: ["a", "an", "—", "some"],
+              prompt: "Как сказать «инженер» (один, какой-то)?",
+              options: ["a engineer", "an engineer", "engineer", "engineers"],
               correct: 1,
             },
           ],
@@ -301,22 +301,22 @@ export const NOUNS_LESSON: A0Lesson = {
           title: "Проверь себя: без артикля",
           questions: [
             {
-              prompt: "Как правильно?",
+              prompt: "Как правильно сказать «Он Том»?",
               options: ["He is Tom.", "He is a Tom.", "He is an Tom.", "He Tom is."],
               correct: 0,
             },
             {
-              prompt: "Как правильно?",
+              prompt: "Как правильно сказать «Я из Москвы»?",
               options: ["I am from Moscow.", "I am from a Moscow.", "I am from the Moscow.", "I am from an Moscow."],
               correct: 0,
             },
             {
-              prompt: "Как правильно?",
+              prompt: "Как правильно сказать «Она врач»?",
               options: ["She is a doctor.", "She is doctor.", "She is an doctor.", "She a doctor."],
               correct: 0,
             },
             {
-              prompt: "Как правильно?",
+              prompt: "Как правильно сказать «Это Рекс»?",
               options: ["It's Rex.", "It's a Rex.", "It's an Rex.", "Rex is a."],
               correct: 0,
             },
@@ -442,7 +442,7 @@ export const NOUNS_LESSON: A0Lesson = {
               explain: "После звонкого /ɡ/ окончание -s читается /z/: dogs /dɒɡz/.",
             },
             {
-              prompt: "В каком варианте есть ошибка?",
+              prompt: "Какой вариант неправильный?",
               options: ["a books", "two books", "my books", "some books"],
               correct: 0,
               explain: "С множественным числом артикль a не ставят: books, two books, my books, some books.",

@@ -471,7 +471,7 @@ export const READING_LESSON: A0Lesson = {
               correct: 0,
             },
             {
-              prompt: "Какое слово читается не по правилу?",
+              prompt: "Какое слово с буквой I читается не по правилу?",
               options: ["pig", "fish", "child", "sit"],
               correct: 2,
               explain: "child /tʃaɪld/: перед ld буква I читается /aɪ/.",
@@ -593,7 +593,7 @@ export const READING_LESSON: A0Lesson = {
               correct: 0,
             },
             {
-              prompt: "Какое слово читается не по правилу?",
+              prompt: "Какое слово с буквой O читается не по правилу?",
               options: ["box", "hot", "love", "clock"],
               correct: 2,
               explain: "love /lʌv/: O читается /ʌ/, как в come, some, mother.",
@@ -709,7 +709,7 @@ export const READING_LESSON: A0Lesson = {
               explain: "После l, r, j звук /j/ не произносится: blue /bluː/, rule /ruːl/, June /dʒuːn/.",
             },
             {
-              prompt: "Какое слово читается не по правилу?",
+              prompt: "Какое слово с буквой U читается не по правилу?",
               options: ["bus", "sun", "put", "mum"],
               correct: 2,
               explain: "put /pʊt/ — исключение; так же pull, push.",
@@ -1386,7 +1386,7 @@ export const READING_LESSON: A0Lesson = {
           title: "Проверь себя: немая e",
           questions: [
             {
-              prompt: "Почему в слове name A читается /eɪ/?",
+              prompt: "Почему в слове cake A читается /eɪ/?",
               options: ["В конце слова немая e, слог открытый", "A стоит в начале слова", "После A идут две согласные", "Это исключение"],
               correct: 0,
             },

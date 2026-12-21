@@ -265,7 +265,7 @@ export default function A0DictionaryView() {
           </Link>
         </header>
 
-        <div className="py-8 sm:py-10">
+        <div className="pt-8 sm:pt-10">
           <span className="inline-flex items-center rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
             Уровень A0 · Словарь · {DICTIONARY_TOTAL_WORDS} слов
           </span>
@@ -276,61 +276,9 @@ export default function A0DictionaryView() {
             пример с переводом и озвучка.
           </p>
 
-          <section className="mt-6 rounded-2xl border border-foreground/10 bg-background/80 p-4 backdrop-blur sm:p-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 className="text-sm font-semibold">
-                Знаю твёрдо: <span className="tabular-nums">{stats.solid}</span> из{" "}
-                {DICTIONARY_TOTAL_WORDS}
-              </h2>
-              <span className="text-xs tabular-nums text-foreground/55">{solidPercent}%</span>
-            </div>
-            <div
-              className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-foreground/10"
-              role="img"
-              aria-label={`Знаю твёрдо: ${stats.solid}, знаю, но не твёрдо: ${stats.soft}, не знаю: ${stats.unknown}, без отметки: ${stats.unmarked} из ${DICTIONARY_TOTAL_WORDS}`}
-            >
-              <span
-                className={`h-full bg-emerald-500 transition-all ${loaded ? "" : "opacity-50"}`}
-                style={{ width: `${(stats.solid / DICTIONARY_TOTAL_WORDS) * 100}%` }}
-              />
-              <span
-                className="h-full bg-amber-400 transition-all"
-                style={{ width: `${(stats.soft / DICTIONARY_TOTAL_WORDS) * 100}%` }}
-              />
-              <span
-                className="h-full bg-rose-400 transition-all"
-                style={{ width: `${(stats.unknown / DICTIONARY_TOTAL_WORDS) * 100}%` }}
-              />
-            </div>
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground/60">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Знаю твёрдо: {stats.solid}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
-                Знаю, но не твёрдо: {stats.soft}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-rose-400" />
-                Не знаю: {stats.unknown}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-foreground/20" />
-                Без отметки: {stats.unmarked}
-              </span>
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-foreground/50">
-              Нажми 🔊 рядом со словом или примером, чтобы услышать произношение. Отмечай «Знаю
-              твёрдо», «Знаю, но не твёрдо» или «Не знаю»: если слово узнаёшь, но сомневаешься в
-              написании или произношении, выбирай «Знаю, но не твёрдо». Слова с отметками «Не знаю»
-              и «Знаю, но не твёрдо» удобно повторять через фильтр. Нажми на выбранную отметку ещё
-              раз, чтобы её снять.
-            </p>
-          </section>
         </div>
 
-        <div className="sticky top-0 z-20 -mx-5 border-y border-foreground/10 bg-background/90 px-5 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="sticky top-0 z-20 -mx-5 mt-6 border-y border-foreground/10 bg-background/90 px-5 py-3 backdrop-blur sm:-mx-6 sm:mt-7 sm:px-6">
           <div className="flex flex-col gap-2.5">
             <div className="relative">
               <label htmlFor="dictionary-search" className="sr-only">
@@ -392,6 +340,59 @@ export default function A0DictionaryView() {
             </div>
           </div>
         </div>
+
+        <section className="mt-5 rounded-2xl border border-foreground/10 bg-background/80 p-4 backdrop-blur sm:p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 className="text-sm font-semibold">
+              Знаю твёрдо: <span className="tabular-nums">{stats.solid}</span> из{" "}
+              {DICTIONARY_TOTAL_WORDS}
+            </h2>
+            <span className="text-xs tabular-nums text-foreground/55">{solidPercent}%</span>
+          </div>
+          <div
+            className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-foreground/10"
+            role="img"
+            aria-label={`Знаю твёрдо: ${stats.solid}, знаю, но не твёрдо: ${stats.soft}, не знаю: ${stats.unknown}, без отметки: ${stats.unmarked} из ${DICTIONARY_TOTAL_WORDS}`}
+          >
+            <span
+              className={`h-full bg-emerald-500 transition-all ${loaded ? "" : "opacity-50"}`}
+              style={{ width: `${(stats.solid / DICTIONARY_TOTAL_WORDS) * 100}%` }}
+            />
+            <span
+              className="h-full bg-amber-400 transition-all"
+              style={{ width: `${(stats.soft / DICTIONARY_TOTAL_WORDS) * 100}%` }}
+            />
+            <span
+              className="h-full bg-rose-400 transition-all"
+              style={{ width: `${(stats.unknown / DICTIONARY_TOTAL_WORDS) * 100}%` }}
+            />
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground/60">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              Знаю твёрдо: {stats.solid}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-amber-400" />
+              Знаю, но не твёрдо: {stats.soft}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-rose-400" />
+              Не знаю: {stats.unknown}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-foreground/20" />
+              Без отметки: {stats.unmarked}
+            </span>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-foreground/50">
+            Нажми 🔊 рядом со словом или примером, чтобы услышать произношение. Отмечай «Знаю
+            твёрдо», «Знаю, но не твёрдо» или «Не знаю»: если слово узнаёшь, но сомневаешься в
+            написании или произношении, выбирай «Знаю, но не твёрдо». Слова с отметками «Не знаю»
+            и «Знаю, но не твёрдо» удобно повторять через фильтр. Нажми на выбранную отметку ещё
+            раз, чтобы её снять.
+          </p>
+        </section>
 
         {visibleTopics.length > 0 && (
           <nav aria-label="Темы словаря" className="mt-4 flex flex-wrap gap-2">

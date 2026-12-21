@@ -931,8 +931,8 @@ export const TO_BE_LESSON: A0Lesson = {
               correct: 0,
             },
             {
-              prompt: "Как сказать «Я студент»?",
-              options: ["I'm student.", "I'm a student.", "I student.", "I'm a students."],
+              prompt: "Как сказать «Я учитель»?",
+              options: ["I teacher.", "I'm a teacher.", "I'm teacher.", "I'm a teachers."],
               correct: 1,
             },
             {

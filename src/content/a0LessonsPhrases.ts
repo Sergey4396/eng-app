@@ -993,8 +993,8 @@ export const PHRASES_LESSON: A0Lesson = {
           title: "Проверь себя: вежливые просьбы",
           questions: [
             {
-              prompt: "Как вежливо попросить воды?",
-              options: ["Can I have some water, please?", "I have some water.", "Give me some water.", "You have water?"],
+              prompt: "Как вежливо попросить чашку чая?",
+              options: ["Can I have a cup of tea, please?", "I have a cup of tea.", "Give me a cup of tea.", "You have a cup of tea?"],
               correct: 0,
             },
             {

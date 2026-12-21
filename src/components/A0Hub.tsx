@@ -6,21 +6,20 @@ import { A0_GROUPS, A0_TOTAL_ITEMS } from "@/content/a0";
 import { DICTIONARY_TOPICS, DICTIONARY_TOTAL_WORDS } from "@/content/a0Dictionary";
 import { getA0Lesson } from "@/content/a0Lessons";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
+import { useLearningProgress } from "@/hooks/useLearningProgress";
+import { getA0ContinueTarget, getA0CourseProgress } from "@/lib/a0CourseProgress";
+import { A0_FINAL_TEST_LENGTH } from "@/lib/a0FinalTest";
 import { countMarks } from "@/lib/checklist";
-
-const ALL_ITEM_IDS = A0_GROUPS.flatMap((group) => group.items.map((item) => item.id));
 
 export default function A0Hub() {
   const { marks, loaded } = useChecklistProgress();
-  const totals = countMarks(marks, ALL_ITEM_IDS);
-  const dictionarySolid = DICTIONARY_TOPICS.reduce(
-    (sum, topic) => sum + topic.words.filter((word) => marks[word.id] === 3).length,
-    0,
-  );
-  const dictionarySoft = DICTIONARY_TOPICS.reduce(
-    (sum, topic) => sum + topic.words.filter((word) => marks[word.id] === 2).length,
-    0,
-  );
+  const { marks: learnMarks, loaded: learnLoaded } = useLearningProgress();
+  const progress = getA0CourseProgress(marks, learnMarks);
+  const continueTarget = getA0ContinueTarget(marks, learnMarks, progress);
+  const lessonsPercent =
+    progress.lessons.totalTasks > 0
+      ? (progress.lessons.doneTasks / progress.lessons.totalTasks) * 100
+      : 0;
 
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
@@ -56,63 +55,188 @@ export default function A0Hub() {
 
           <section className="mt-7 rounded-3xl border border-foreground/10 bg-background/80 p-5 shadow-xl shadow-foreground/[0.04] backdrop-blur sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 className="text-base font-semibold">Общий прогресс</h2>
-              <span className="text-sm text-foreground/60">
-                Твёрдо знаю: <span className="font-semibold text-foreground">{totals.solid}</span> из{" "}
-                {A0_TOTAL_ITEMS}
-              </span>
+              <h2 className="text-base font-semibold">Общий прогресс курса</h2>
+              <span className="text-xs text-foreground/50">чек-лист · уроки · словарь</span>
             </div>
 
-            <A0ProgressBar counts={totals} className={`mt-3 ${loaded ? "" : "opacity-50"}`} />
+            <div className="mt-5 flex flex-col gap-5">
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                  <h3 className="text-sm font-medium">Чек-лист</h3>
+                  <span className="text-sm text-foreground/60">
+                    Твёрдо знаю:{" "}
+                    <span className="font-semibold text-foreground">
+                      {progress.checklist.solid}
+                    </span>{" "}
+                    из {progress.checklist.total}
+                  </span>
+                </div>
+                <A0ProgressBar
+                  counts={progress.checklist}
+                  className={`mt-2 h-1.5 ${loaded ? "" : "opacity-50"}`}
+                />
+                <p className="mt-1.5 text-xs tabular-nums text-foreground/50">
+                  Знаю, но не твёрдо: {progress.checklist.soft} · не знаю:{" "}
+                  {progress.checklist.unknown} · без отметки: {progress.checklist.unmarked}
+                </p>
+              </div>
 
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground/60">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Знаю твёрдо: {totals.solid}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
-                Знаю, но не твёрдо: {totals.soft}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-rose-400" />
-                Не знаю: {totals.unknown}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-foreground/20" />
-                Без отметки: {totals.unmarked}
-              </span>
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                  <h3 className="text-sm font-medium">Уроки</h3>
+                  <span className="text-sm text-foreground/60">
+                    Выполнено:{" "}
+                    <span className="font-semibold text-foreground">
+                      {progress.lessons.doneTasks}
+                    </span>{" "}
+                    из {progress.lessons.totalTasks} заданий
+                  </span>
+                </div>
+                <div
+                  className={`mt-2 h-1.5 w-full overflow-hidden rounded-full bg-foreground/10 ${
+                    learnLoaded ? "" : "opacity-50"
+                  }`}
+                  role="img"
+                  aria-label={`Выполнено заданий уроков: ${progress.lessons.doneTasks} из ${progress.lessons.totalTasks}`}
+                >
+                  <span
+                    className="block h-full rounded-full bg-sky-500 transition-all"
+                    style={{ width: `${lessonsPercent}%` }}
+                  />
+                </div>
+                <p className="mt-1.5 text-xs tabular-nums text-foreground/50">
+                  {progress.lessons.lessonsCount} уроков · {progress.lessons.sectionsCount}{" "}
+                  разделов
+                  {progress.lessons.skippedSections > 0
+                    ? ` · не изучаю разделов: ${progress.lessons.skippedSections}`
+                    : ""}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                  <h3 className="text-sm font-medium">Словарь</h3>
+                  <span className="text-sm text-foreground/60">
+                    Знаю твёрдо:{" "}
+                    <span className="font-semibold text-foreground">
+                      {progress.dictionary.solid}
+                    </span>{" "}
+                    из {progress.dictionary.total}
+                  </span>
+                </div>
+                <div
+                  className="mt-2 flex h-1.5 w-full overflow-hidden rounded-full bg-foreground/10"
+                  role="img"
+                  aria-label={`Словарь: знаю твёрдо ${progress.dictionary.solid}, знаю, но не твёрдо ${progress.dictionary.soft}, не знаю ${progress.dictionary.unknown}, без отметки ${progress.dictionary.unmarked} из ${progress.dictionary.total}`}
+                >
+                  <span
+                    className={`h-full bg-emerald-500 transition-all ${loaded ? "" : "opacity-50"}`}
+                    style={{
+                      width: `${(progress.dictionary.solid / progress.dictionary.total) * 100}%`,
+                    }}
+                  />
+                  <span
+                    className="h-full bg-amber-400 transition-all"
+                    style={{
+                      width: `${(progress.dictionary.soft / progress.dictionary.total) * 100}%`,
+                    }}
+                  />
+                  <span
+                    className="h-full bg-rose-400 transition-all"
+                    style={{
+                      width: `${(progress.dictionary.unknown / progress.dictionary.total) * 100}%`,
+                    }}
+                  />
+                </div>
+                <p className="mt-1.5 text-xs tabular-nums text-foreground/50">
+                  Знаю, но не твёрдо: {progress.dictionary.soft} · не знаю:{" "}
+                  {progress.dictionary.unknown} · без отметки: {progress.dictionary.unmarked}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 border-t border-foreground/10 pt-4">
+              {continueTarget ? (
+                <Link
+                  href={continueTarget.href}
+                  className="group flex flex-col gap-3 rounded-2xl bg-foreground px-4 py-3.5 text-background transition-opacity hover:opacity-90 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-[11px] font-medium uppercase tracking-wider text-background/60">
+                      {continueTarget.eyebrow}
+                    </span>
+                    <span className="mt-0.5 block text-sm font-semibold leading-snug sm:text-base">
+                      {continueTarget.title}
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-background/70">
+                      {continueTarget.subtitle}
+                    </span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium">
+                    Продолжить{" "}
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </span>
+                </Link>
+              ) : (
+                <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.07] px-4 py-3.5 text-sm font-medium text-emerald-800 dark:text-emerald-200">
+                  Курс A0 пройден: все уроки, словарь и чек-лист — на твёрдую. Отличная работа!
+                </div>
+              )}
             </div>
           </section>
 
-          <Link
-            href="/a0/dictionary"
-            className="group mt-6 flex flex-col gap-4 rounded-2xl border border-sky-500/25 bg-sky-500/[0.06] p-5 transition-colors hover:border-sky-500/45 hover:bg-sky-500/[0.09] sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <Link
+              href="/a0/test"
+              className="group flex flex-col rounded-2xl border border-violet-500/25 bg-violet-500/[0.06] p-5 transition-colors hover:border-violet-500/45 hover:bg-violet-500/[0.09]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-semibold">Итоговый тест A0</h2>
+                <span className="rounded-full border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[10px] font-medium text-violet-700 dark:text-violet-300">
+                  {A0_FINAL_TEST_LENGTH} вопросов
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/60">
+                Случайные вопросы из всех {A0_GROUPS.length} уроков: результат по темам и разбор
+                ошибок. Вопросы и варианты каждый раз новые.
+              </p>
+              <span className="mt-auto pt-4 text-sm font-medium text-foreground/70 transition-transform group-hover:translate-x-0.5">
+                Пройти тест →
+              </span>
+            </Link>
+
+            <Link
+              href="/a0/dictionary"
+              className="group flex flex-col rounded-2xl border border-sky-500/25 bg-sky-500/[0.06] p-5 transition-colors hover:border-sky-500/45 hover:bg-sky-500/[0.09]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-semibold">Словарь A0</h2>
                 <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-300">
                   {DICTIONARY_TOTAL_WORDS} слов · {DICTIONARY_TOPICS.length} тем
                 </span>
               </div>
-              <p className="mt-1 text-sm leading-relaxed text-foreground/60">
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/60">
                 Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю твёрдо», «Знаю, но не
-                твёрдо» или «Не знаю» — и повторяй то, в чём ещё не уверен(а).
+                твёрдо» или «Не знаю» и повторяй то, в чём ещё не уверен(а).
               </p>
-              <p className="mt-2 text-xs tabular-nums text-foreground/50">
-                Знаю твёрдо:{" "}
-                <span className="font-semibold text-foreground/75">{dictionarySolid}</span> из{" "}
-                {DICTIONARY_TOTAL_WORDS} · знаю, но не твёрдо:{" "}
-                <span className="font-semibold text-foreground/75">{dictionarySoft}</span>
-              </p>
-            </div>
-            <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity group-hover:opacity-85">
-              Открыть словарь <span aria-hidden="true">→</span>
-            </span>
-          </Link>
+              <span className="mt-auto pt-4 text-sm font-medium text-foreground/70 transition-transform group-hover:translate-x-0.5">
+                Открыть словарь →
+              </span>
+            </Link>
+          </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-8 flex items-baseline justify-between gap-3">
+            <h2 className="text-base font-semibold">Темы курса</h2>
+            <span className="text-xs text-foreground/50">
+              {A0_GROUPS.length} тем · {A0_TOTAL_ITEMS} пунктов
+            </span>
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {A0_GROUPS.map((group, index) => {
               const counts = countMarks(
                 marks,
@@ -140,7 +264,7 @@ export default function A0Hub() {
                     </div>
                   </div>
 
-                  <h2 className="mt-3 text-lg font-semibold tracking-tight">{group.title}</h2>
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight">{group.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-foreground/60">
                     {group.description}
                   </p>
@@ -164,9 +288,10 @@ export default function A0Hub() {
           </div>
 
           <p className="mt-6 text-xs leading-relaxed text-foreground/45">
-            Отметки сохраняются автоматически: у гостей — в этом браузере, а если вы вошли в
-            аккаунт — в профиле, и тогда прогресс виден на всех устройствах. Нажмите на выбранный
-            вариант ещё раз, чтобы снять отметку.
+            Отметки чек-листа и словаря, а также выполненные задания уроков сохраняются
+            автоматически: у гостей — в этом браузере, а если вы вошли в аккаунт — в профиле, и
+            тогда прогресс виден на всех устройствах. Нажмите на выбранный вариант ещё раз, чтобы
+            снять отметку.
           </p>
         </div>
       </div>

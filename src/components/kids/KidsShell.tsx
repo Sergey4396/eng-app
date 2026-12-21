@@ -6,7 +6,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { KIDS_IMAGE_MAP } from "@/lib/kidsAssets";
 import { KIDS_PUPIL_LEVELS } from "@/lib/kidsData";
-import { useKidsStore, kidsSetLevel } from "@/lib/kidsStore";
+import { useKidsStore, kidsSetLevel, kidsAdjustCarrots } from "@/lib/kidsStore";
+import { useAuth } from "@/components/AuthProvider";
 
 export const KIDS_CARROT_ICON = KIDS_IMAGE_MAP["moleCarrot"];
 
@@ -42,6 +43,39 @@ export function CarrotBadge({ className = "" }: { className?: string }) {
       <CarrotIcon size={24} />
       <span data-testid="carrots-count">{carrots}</span>
       <span className="font-medium opacity-70">{carrotsLabel(carrots)}</span>
+    </span>
+  );
+}
+
+/**
+ * Кнопки «−10 / +10 морковок» для тестирования. Видны только вошедшим пользователям
+ * (существующим аккаунтам), гостям не показываются.
+ */
+export function CarrotAdminButtons() {
+  const { user, loading } = useAuth();
+  if (loading || !user) return null;
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-foreground/15 bg-white/70 p-1 shadow-sm dark:bg-white/5" role="group" aria-label="Изменить морковки на 10" data-testid="carrots-admin">
+      <button
+        type="button"
+        aria-label="Убавить 10 морковок"
+        title="Убавить 10 морковок"
+        data-testid="carrots-minus-10"
+        onClick={() => kidsAdjustCarrots(-10)}
+        className="flex h-8 min-w-9 items-center justify-center rounded-full px-2 text-sm font-bold text-foreground/70 transition-colors hover:bg-foreground/10 hover:text-foreground active:scale-95"
+      >
+        −10
+      </button>
+      <button
+        type="button"
+        aria-label="Прибавить 10 морковок"
+        title="Прибавить 10 морковок"
+        data-testid="carrots-plus-10"
+        onClick={() => kidsAdjustCarrots(10)}
+        className="flex h-8 min-w-9 items-center justify-center rounded-full px-2 text-sm font-bold text-amber-900 transition-colors hover:bg-amber-200 active:scale-95 dark:text-amber-200 dark:hover:bg-amber-400/20"
+      >
+        +10
+      </button>
     </span>
   );
 }
@@ -167,8 +201,9 @@ export function KidsShell({
             )}
             {active && <div className="hidden sm:block"><KidsSectionNav active={active} /></div>}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             {right}
+            <CarrotAdminButtons />
             <CarrotBadge />
           </div>
         </header>

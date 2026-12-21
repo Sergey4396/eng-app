@@ -162,6 +162,9 @@ export default function HomeScreen() {
         <Link href="/kids" className={secondaryButtonClass}>
           Английский для детей
         </Link>
+        <Link href="/paint" className={secondaryButtonClass}>
+          Раскраски
+        </Link>
         <Link href="/level-test" className={secondaryButtonClass}>
           Тест на уровень
         </Link>

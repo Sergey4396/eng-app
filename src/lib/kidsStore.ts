@@ -113,6 +113,16 @@ export function kidsSpendCarrots(price: number): boolean {
   return true;
 }
 
+/** Изменить количество морковок на delta (например, ±10) с ограничением ≥ 0. */
+export function kidsAdjustCarrots(delta: number): void {
+  load();
+  const d = Math.trunc(Number.isFinite(delta) ? delta : 0);
+  if (d === 0) return;
+  state = { ...state, carrots: clampCarrots(state.carrots + d) };
+  persist();
+  emit();
+}
+
 export function kidsSetLevel(level: number): void {
   load();
   const next = Math.min(6, Math.max(0, Math.floor(level)));

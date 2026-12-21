@@ -98,6 +98,13 @@ export default function PoemsHub() {
               </button>
             ))}
           </div>
+
+          <Link
+            href="/english-poems"
+            className="poem-more mt-8 inline-flex items-center gap-2 rounded-full border border-foreground/15 px-4 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground"
+          >
+            Второй сборник — English Poems <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
       <RotateDeviceOverlay />

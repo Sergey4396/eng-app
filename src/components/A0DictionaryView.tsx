@@ -14,23 +14,28 @@ import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import type { ChecklistMarks, Confidence } from "@/lib/checklist";
 import { speakWord } from "@/lib/speak";
 
-type Filter = "all" | "known" | "unknown" | "unmarked";
+// Три уровня уверенности, как в чек-листе: 3 — знаю твёрдо, 2 — знаю, но не твёрдо, 1 — не знаю.
+type Filter = "all" | "solid" | "soft" | "unknown" | "unmarked";
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "Все" },
-  { value: "known", label: "Знаю" },
+  { value: "solid", label: "Знаю твёрдо" },
+  { value: "soft", label: "Знаю, но не твёрдо" },
   { value: "unknown", label: "Не знаю" },
   { value: "unmarked", label: "Без отметки" },
 ];
 
-type WordStatus = "known" | "unknown" | "unmarked";
+type WordStatus = "solid" | "soft" | "unknown" | "unmarked";
 
 function getWordStatus(marks: ChecklistMarks, id: string): WordStatus {
   const value = marks[id];
   if (value === 3) {
-    return "known";
+    return "solid";
   }
-  if (value === 1 || value === 2) {
+  if (value === 2) {
+    return "soft";
+  }
+  if (value === 1) {
     return "unknown";
   }
   return "unmarked";
@@ -41,17 +46,20 @@ function normalize(text: string): string {
 }
 
 function countTopic(topic: DictionaryTopic, marks: ChecklistMarks) {
-  let known = 0;
+  let solid = 0;
+  let soft = 0;
   let unknown = 0;
   for (const item of topic.words) {
     const status = getWordStatus(marks, item.id);
-    if (status === "known") {
-      known += 1;
+    if (status === "solid") {
+      solid += 1;
+    } else if (status === "soft") {
+      soft += 1;
     } else if (status === "unknown") {
       unknown += 1;
     }
   }
-  return { known, unknown, total: topic.words.length };
+  return { solid, soft, unknown, total: topic.words.length };
 }
 
 function WordCard({
@@ -63,13 +71,16 @@ function WordCard({
   status: WordStatus;
   onMark: (value: Confidence | null) => void;
 }) {
-  const known = status === "known";
+  const solid = status === "solid";
+  const soft = status === "soft";
   const unknown = status === "unknown";
-  const tone = known
+  const tone = solid
     ? "border-emerald-500/30 bg-emerald-500/[0.04]"
-    : unknown
-      ? "border-rose-500/30 bg-rose-500/[0.04]"
-      : "border-foreground/10 bg-background/70";
+    : soft
+      ? "border-amber-500/35 bg-amber-400/[0.05]"
+      : unknown
+        ? "border-rose-500/30 bg-rose-500/[0.04]"
+        : "border-foreground/10 bg-background/70";
 
   return (
     <li className={`rounded-xl border p-3.5 transition-colors ${tone}`}>
@@ -97,22 +108,35 @@ function WordCard({
         </div>
 
         <div
-          className="flex shrink-0 items-center gap-1.5"
+          className="flex max-w-full flex-wrap items-center gap-1.5"
           role="group"
           aria-label={`Отметка для слова «${word.word}»`}
         >
           <button
             type="button"
-            aria-pressed={known}
-            aria-label={`${word.word}: знаю`}
-            onClick={() => onMark(known ? null : 3)}
+            aria-pressed={solid}
+            aria-label={`${word.word}: знаю твёрдо`}
+            onClick={() => onMark(solid ? null : 3)}
             className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-              known
+              solid
                 ? "border-transparent bg-emerald-600 text-white shadow-sm"
                 : "border-foreground/15 text-foreground/70 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300"
             }`}
           >
-            {known ? "✓ " : ""}Знаю
+            {solid ? "✓ " : ""}Знаю твёрдо
+          </button>
+          <button
+            type="button"
+            aria-pressed={soft}
+            aria-label={`${word.word}: знаю, но не твёрдо`}
+            onClick={() => onMark(soft ? null : 2)}
+            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+              soft
+                ? "border-transparent bg-amber-500 text-white shadow-sm"
+                : "border-foreground/15 text-foreground/70 hover:border-amber-500/60 hover:bg-amber-400/10 hover:text-amber-700 dark:hover:text-amber-300"
+            }`}
+          >
+            {soft ? "✓ " : ""}Знаю, но не твёрдо
           </button>
           <button
             type="button"
@@ -156,19 +180,27 @@ export default function A0DictionaryView() {
   const [filter, setFilter] = useState<Filter>("all");
 
   const stats = useMemo(() => {
-    let known = 0;
+    let solid = 0;
+    let soft = 0;
     let unknown = 0;
     for (const topic of DICTIONARY_TOPICS) {
       for (const item of topic.words) {
         const status = getWordStatus(marks, item.id);
-        if (status === "known") {
-          known += 1;
+        if (status === "solid") {
+          solid += 1;
+        } else if (status === "soft") {
+          soft += 1;
         } else if (status === "unknown") {
           unknown += 1;
         }
       }
     }
-    return { known, unknown, unmarked: DICTIONARY_TOTAL_WORDS - known - unknown };
+    return {
+      solid,
+      soft,
+      unknown,
+      unmarked: DICTIONARY_TOTAL_WORDS - solid - soft - unknown,
+    };
   }, [marks]);
 
   const normalizedQuery = normalize(query.trim());
@@ -197,10 +229,11 @@ export default function A0DictionaryView() {
 
   const visibleCount = visibleTopics.reduce((sum, item) => sum + item.words.length, 0);
   const hasActiveFilter = filter !== "all" || normalizedQuery.length > 0;
-  const knownPercent = Math.round((stats.known / DICTIONARY_TOTAL_WORDS) * 100);
+  const solidPercent = Math.round((stats.solid / DICTIONARY_TOTAL_WORDS) * 100);
   const filterCounts: Record<Filter, number> = {
     all: DICTIONARY_TOTAL_WORDS,
-    known: stats.known,
+    solid: stats.solid,
+    soft: stats.soft,
     unknown: stats.unknown,
     unmarked: stats.unmarked,
   };
@@ -246,19 +279,23 @@ export default function A0DictionaryView() {
           <section className="mt-6 rounded-2xl border border-foreground/10 bg-background/80 p-4 backdrop-blur sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2 className="text-sm font-semibold">
-                Знаю слов: <span className="tabular-nums">{stats.known}</span> из{" "}
+                Знаю твёрдо: <span className="tabular-nums">{stats.solid}</span> из{" "}
                 {DICTIONARY_TOTAL_WORDS}
               </h2>
-              <span className="text-xs tabular-nums text-foreground/55">{knownPercent}%</span>
+              <span className="text-xs tabular-nums text-foreground/55">{solidPercent}%</span>
             </div>
             <div
               className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-foreground/10"
               role="img"
-              aria-label={`Знаю: ${stats.known}, не знаю: ${stats.unknown}, без отметки: ${stats.unmarked} из ${DICTIONARY_TOTAL_WORDS}`}
+              aria-label={`Знаю твёрдо: ${stats.solid}, знаю, но не твёрдо: ${stats.soft}, не знаю: ${stats.unknown}, без отметки: ${stats.unmarked} из ${DICTIONARY_TOTAL_WORDS}`}
             >
               <span
                 className={`h-full bg-emerald-500 transition-all ${loaded ? "" : "opacity-50"}`}
-                style={{ width: `${(stats.known / DICTIONARY_TOTAL_WORDS) * 100}%` }}
+                style={{ width: `${(stats.solid / DICTIONARY_TOTAL_WORDS) * 100}%` }}
+              />
+              <span
+                className="h-full bg-amber-400 transition-all"
+                style={{ width: `${(stats.soft / DICTIONARY_TOTAL_WORDS) * 100}%` }}
               />
               <span
                 className="h-full bg-rose-400 transition-all"
@@ -268,7 +305,11 @@ export default function A0DictionaryView() {
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground/60">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Знаю: {stats.known}
+                Знаю твёрдо: {stats.solid}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-amber-400" />
+                Знаю, но не твёрдо: {stats.soft}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-rose-400" />
@@ -280,9 +321,11 @@ export default function A0DictionaryView() {
               </span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-foreground/50">
-              Нажми 🔊 рядом со словом или примером, чтобы услышать произношение. Отмечай «Знаю»
-              или «Не знаю»: слова с отметкой «Не знаю» удобно повторять через фильтр. Нажми на
-              выбранную отметку ещё раз, чтобы её снять.
+              Нажми 🔊 рядом со словом или примером, чтобы услышать произношение. Отмечай «Знаю
+              твёрдо», «Знаю, но не твёрдо» или «Не знаю»: если слово узнаёшь, но сомневаешься в
+              написании или произношении, выбирай «Знаю, но не твёрдо». Слова с отметками «Не знаю»
+              и «Знаю, но не твёрдо» удобно повторять через фильтр. Нажми на выбранную отметку ещё
+              раз, чтобы её снять.
             </p>
           </section>
         </div>
@@ -375,10 +418,16 @@ export default function A0DictionaryView() {
                 Слов с отметкой «Не знаю» пока нет. Отмечай так слова, которые ещё не запомнил(а),
                 — они появятся здесь для повторения.
               </>
-            ) : filter === "known" && !normalizedQuery && stats.known === 0 ? (
+            ) : filter === "soft" && !normalizedQuery && stats.soft === 0 ? (
               <>
-                Слов с отметкой «Знаю» пока нет. Отмечай так слова, которые уже запомнил(а), —
-                они появятся здесь.
+                Слов с отметкой «Знаю, но не твёрдо» пока нет. Отмечай так слова, которые узнаёшь,
+                но пока не уверен(а) в переводе, написании или произношении, — они появятся здесь
+                для повторения.
+              </>
+            ) : filter === "solid" && !normalizedQuery && stats.solid === 0 ? (
+              <>
+                Слов с отметкой «Знаю твёрдо» пока нет. Отмечай так слова, которые знаешь уверенно —
+                и в переводе, и в написании, и в произношении.
               </>
             ) : filter === "unmarked" && !normalizedQuery && stats.unmarked === 0 ? (
               <>У всех слов уже есть отметка — без отметки ничего не осталось.</>
@@ -404,12 +453,12 @@ export default function A0DictionaryView() {
             {visibleTopics.map(({ topic, words }) => {
               const topicIndex = DICTIONARY_TOPICS.findIndex((item) => item.slug === topic.slug);
               const topicCounts = countTopic(topic, marks);
-              const allKnown = topicCounts.known === topicCounts.total;
+              const allSolid = topicCounts.solid === topicCounts.total;
               return (
                 <section
                   key={topic.slug}
                   id={`topic-${topic.slug}`}
-                  className="scroll-mt-48 rounded-3xl border border-foreground/10 bg-background/80 p-4 shadow-lg shadow-foreground/[0.03] backdrop-blur sm:scroll-mt-40 sm:p-6"
+                  className="scroll-mt-56 rounded-3xl border border-foreground/10 bg-background/80 p-4 shadow-lg shadow-foreground/[0.03] backdrop-blur sm:scroll-mt-48 sm:p-6 lg:scroll-mt-40"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -422,12 +471,12 @@ export default function A0DictionaryView() {
                     </div>
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium tabular-nums ${
-                        allKnown
+                        allSolid
                           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                           : "bg-foreground/5 text-foreground/55"
                       }`}
                     >
-                      Знаю: {topicCounts.known}/{topicCounts.total}
+                      Твёрдо: {topicCounts.solid}/{topicCounts.total}
                     </span>
                   </div>
 

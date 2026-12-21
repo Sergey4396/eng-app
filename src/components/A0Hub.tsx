@@ -13,8 +13,12 @@ const ALL_ITEM_IDS = A0_GROUPS.flatMap((group) => group.items.map((item) => item
 export default function A0Hub() {
   const { marks, loaded } = useChecklistProgress();
   const totals = countMarks(marks, ALL_ITEM_IDS);
-  const dictionaryKnown = DICTIONARY_TOPICS.reduce(
+  const dictionarySolid = DICTIONARY_TOPICS.reduce(
     (sum, topic) => sum + topic.words.filter((word) => marks[word.id] === 3).length,
+    0,
+  );
+  const dictionarySoft = DICTIONARY_TOPICS.reduce(
+    (sum, topic) => sum + topic.words.filter((word) => marks[word.id] === 2).length,
     0,
   );
 
@@ -93,13 +97,14 @@ export default function A0Hub() {
                 </span>
               </div>
               <p className="mt-1 text-sm leading-relaxed text-foreground/60">
-                Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю» / «Не знаю» и
-                повторяй только то, что ещё не запомнил(а).
+                Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю твёрдо», «Знаю, но не
+                твёрдо» или «Не знаю» — и повторяй то, в чём ещё не уверен(а).
               </p>
               <p className="mt-2 text-xs tabular-nums text-foreground/50">
-                Знаю слов:{" "}
-                <span className="font-semibold text-foreground/75">{dictionaryKnown}</span> из{" "}
-                {DICTIONARY_TOTAL_WORDS}
+                Знаю твёрдо:{" "}
+                <span className="font-semibold text-foreground/75">{dictionarySolid}</span> из{" "}
+                {DICTIONARY_TOTAL_WORDS} · знаю, но не твёрдо:{" "}
+                <span className="font-semibold text-foreground/75">{dictionarySoft}</span>
               </p>
             </div>
             <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity group-hover:opacity-85">

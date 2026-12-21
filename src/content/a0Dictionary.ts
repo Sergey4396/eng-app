@@ -1,6 +1,6 @@
 // «Словарь A0»: все слова курса по темам.
 // Каждое слово — это слово/фраза, британская транскрипция, перевод, пример с переводом и заметка.
-// id слов (dict-<тема>-<ключ>) используются для отметок «знаю / не знаю» в checklist_progress.
+// id слов (dict-<тема>-<ключ>) используются для отметок «знаю твёрдо / знаю, но не твёрдо / не знаю» в checklist_progress.
 
 import { buildDictionaryTopic, type DictionaryTopic } from "./a0DictionaryShared";
 import { GREETINGS_TOPIC } from "./a0DictionaryGreetings";

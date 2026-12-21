@@ -18,7 +18,7 @@ export type DictionaryWordData = {
 };
 
 export type DictionaryWord = Omit<DictionaryWordData, "key"> & {
-  /** id для отметок «знаю / не знаю»: dict-<тема>-<ключ>. */
+  /** id для отметок «знаю твёрдо / знаю, но не твёрдо / не знаю»: dict-<тема>-<ключ>. */
   id: string;
 };
 

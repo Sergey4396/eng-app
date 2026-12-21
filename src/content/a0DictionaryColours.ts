@@ -8,7 +8,7 @@ export const COLOURS_TOPIC: DictionaryTopicData = {
   description:
     "10 основных цветов, ещё несколько оттенков и слова, чтобы спросить и назвать цвет.",
   words: [
-    word("colour", "colour", "/ˈkʌlə/", "цвет", "What's your favourite colour?", "Какой твой любимый цвет?", "BrE; в AmE — color /ˈkʌlə/"),
+    word("colour", "colour", "/ˈkʌlə/", "цвет", "What's your favourite colour?", "Какой твой любимый цвет?", "BrE; в AmE пишется color"),
     word("red", "red", "/red/", "красный", "The apple is red.", "Яблоко красное."),
     word("blue", "blue", "/bluː/", "синий; голубой", "The sky is blue.", "Небо голубое."),
     word("green", "green", "/ɡriːn/", "зелёный", "The tree is green.", "Дерево зелёное."),

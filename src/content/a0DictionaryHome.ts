@@ -10,7 +10,7 @@ export const HOME_TOPIC: DictionaryTopicData = {
   words: [
     word("house", "house", "/haʊs/", "дом (отдельный)", "My house is big.", "Мой дом большой.", "мн. ч. — houses /ˈhaʊzɪz/"),
     word("home", "home", "/həʊm/", "дом (родной)", "I'm at home.", "Я дома.", "at home — дома"),
-    word("flat", "flat", "/flæt/", "квартира", "I live in a flat.", "Я живу в квартире.", "BrE; в AmE — apartment /əˈpɑːtmənt/"),
+    word("flat", "flat", "/flæt/", "квартира", "I live in a flat.", "Я живу в квартире.", "BrE; в AmE — apartment /əˈpɑːrtmənt/"),
     word("room", "room", "/ruːm/", "комната", "My room is small.", "Моя комната маленькая."),
     word("kitchen", "kitchen", "/ˈkɪtʃɪn/", "кухня", "The kitchen is big.", "Кухня большая."),
     word("bathroom", "bathroom", "/ˈbɑːθruːm/", "ванная комната", "The bathroom is clean.", "Ванная комната чистая."),

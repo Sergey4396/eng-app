@@ -10,7 +10,7 @@ export const PLACES_TOPIC: DictionaryTopicData = {
   words: [
     word("street", "street", "/striːt/", "улица", "This street is long.", "Эта улица длинная."),
     word("park", "park", "/pɑːk/", "парк", "We go to the park on Sundays.", "Мы ходим в парк по воскресеньям."),
-    word("shop", "shop", "/ʃɒp/", "магазин", "The shop is closed.", "Магазин закрыт.", "BrE; в AmE чаще store /stɔː/"),
+    word("shop", "shop", "/ʃɒp/", "магазин", "The shop is closed.", "Магазин закрыт.", "BrE; в AmE чаще store /stɔːr/"),
     word("school", "school", "/skuːl/", "школа", "I go to school every day.", "Я хожу в школу каждый день.", "go to school — без артикля"),
     word("bank", "bank", "/bæŋk/", "банк", "She works in a bank.", "Она работает в банке."),
     word("hospital", "hospital", "/ˈhɒspɪtl/", "больница", "The hospital is near the park.", "Больница рядом с парком."),

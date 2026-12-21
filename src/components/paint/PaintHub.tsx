@@ -62,8 +62,9 @@ function Catalog({ onOpen }: { onOpen: (id: string) => void }) {
         <div className="mt-6">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Раскраски</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/60 sm:text-base">
-            {PAINT_PAINTINGS.length} раскрасок по английским словам: животные, техника, прилагательные и глаголы. Выберите цвет или узорную краску,
-            нажмите на кусочек картинки — и он закрасится. Работает мышкой и пальцем, а готовую картинку можно скачать.
+            {PAINT_PAINTINGS.length} раскрасок по английским словам: животные, техника, прилагательные и глаголы. Выберите цвет, узорную краску и ширину
+            кисти, затем ведите мышкой или пальцем по картинке — краска ложится только туда, где вы провели, и не выходит за границы кусочка. Готовую
+            картинку можно скачать.
           </p>
         </div>
 
@@ -110,7 +111,7 @@ function Catalog({ onOpen }: { onOpen: (id: string) => void }) {
           {paintings.map((p) => {
             const done = Boolean(progress.completed[p.id]);
             const work = progress.works[p.id];
-            const started = work && Object.keys(work.fills ?? {}).length > 0;
+            const started = work && (work.strokes?.length ?? 0) > 0;
             return (
               <button
                 key={p.id}
@@ -142,8 +143,9 @@ function Catalog({ onOpen }: { onOpen: (id: string) => void }) {
         </div>
 
         <p className="mt-8 rounded-[24px] border border-black/5 bg-white/60 px-5 py-4 text-sm leading-relaxed text-foreground/60 dark:border-white/10 dark:bg-white/5">
-          Как это устроено: у каждой раскраски есть цветовая карта областей и отдельные слои-кусочки. При нажатии приложение определяет цвет под курсором,
-          находит нужный кусочек и закрашивает его выбранной краской — точно так же, как в оригинальном приложении. Прогресс сохраняется в этом браузере.
+          Как это устроено: у каждой раскраски есть цветовая карта областей и отдельные слои-кусочки. Когда вы начинаете вести кисть внутри кусочка,
+          приложение определяет его по цветовой карте, а след кисти обрезает границами этого кусочка — точно так же, как в оригинальном приложении.
+          Прогресс сохраняется в этом браузере.
         </p>
       </div>
     </main>

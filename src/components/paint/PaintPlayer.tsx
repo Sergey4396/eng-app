@@ -7,17 +7,28 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PaintPainting } from "@/lib/paintData";
 import { PAINT_BG_OPTIONS, PAINT_SOLID_COLORS, PAINT_TILE_COLORS } from "@/lib/paintPalette";
 import {
+  paintAddStroke,
   paintClearWork,
   paintMarkCompleted,
   paintSetBg,
-  paintSetFill,
-  samePaintStyle,
   usePaintProgress,
+  type PaintStroke,
   type PaintStyle,
 } from "@/lib/paintStore";
 
 const CW = 750;
 const CH = 500;
+/** Доля закрашенной площади картины, после которой раскраска считается готовой. */
+const COMPLETE_COVERAGE = 0.9;
+
+/** Ширины кисти в пикселях холста 750×500 (пропорции оригинала: 4 толщины). */
+const BRUSHES: Array<{ w: number; label: string }> = [
+  { w: 14, label: "Тонкая" },
+  { w: 40, label: "Средняя" },
+  { w: 80, label: "Широкая" },
+  { w: 130, label: "Очень широкая" },
+];
+const DEFAULT_BRUSH = 1;
 
 const TILE_URLS: Record<string, string> = Object.fromEntries(PAINT_TILE_COLORS.map((t) => [t.name, t.url]));
 
@@ -30,7 +41,18 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
+function makeCanvas(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = CW;
+  c.height = CH;
+  return c;
+}
+
 type PaletteTab = "colors" | "tiles" | "backs";
+
+type Buffers = { stroke: HTMLCanvasElement; shape: HTMLCanvasElement; color: HTMLCanvasElement };
+
+type DragState = { active: boolean; pointerId: number; stroke: PaintStroke | null };
 
 export default function PaintPlayer({
   painting,
@@ -40,37 +62,42 @@ export default function PaintPlayer({
   onBack: () => void;
 }) {
   const progress = usePaintProgress();
-  const progressRef = useRef(progress);
-  progressRef.current = progress;
 
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const linesImgRef = useRef<HTMLImageElement>(null);
-  const tmpCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const buffersRef = useRef<Buffers | null>(null);
   const specialRef = useRef<{ w: number; h: number; data: Uint8ClampedArray } | null>(null);
   const layerImgsRef = useRef<Map<number, HTMLImageElement>>(new Map());
+  const paintableRef = useRef<{ mask: Uint8Array; total: number } | null>(null);
   const tileImgsRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const tilePromisesRef = useRef<Map<string, Promise<HTMLImageElement | null>>>(new Map());
-  const lastPaintedRef = useRef(-1);
-  const dragRef = useRef(false);
+  const dragRef = useRef<DragState>({ active: false, pointerId: -1, stroke: null });
 
+  const initialWork = progress.works[painting.id];
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Компонент монтируется заново для каждой раскраски (key={painting.id}), поэтому
-  // сохранённые заливки и фон можно взять из хранилища прямо в начальном состоянии.
-  const [fills, setFills] = useState<Record<string, PaintStyle>>(() => ({
-    ...(progress.works[painting.id]?.fills ?? {}),
-  }));
-  const [bg, setBg] = useState(() => progress.works[painting.id]?.bg ?? "");
-  const fillsRef = useRef(fills);
+  const strokesRef = useRef<PaintStroke[]>(initialWork?.strokes ?? []);
+  const [bg, setBg] = useState(() => initialWork?.bg ?? "");
   const bgRef = useRef(bg);
+  const [coverage, setCoverage] = useState(0);
   const [tab, setTab] = useState<PaletteTab>("colors");
   const [selected, setSelected] = useState<PaintStyle>({ t: "solid", c: "#0000ff" });
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
   const [selectedTileUrl, setSelectedTileUrl] = useState("");
+  const [brushIdx, setBrushIdx] = useState(DEFAULT_BRUSH);
+  const brushRef = useRef(BRUSHES[DEFAULT_BRUSH].w);
   const [showCongrats, setShowCongrats] = useState(false);
   const [downloading, setDownloading] = useState(false);
+
+  const getBuffers = () => {
+    if (!buffersRef.current) {
+      buffersRef.current = { stroke: makeCanvas(), shape: makeCanvas(), color: makeCanvas() };
+    }
+    return buffersRef.current;
+  };
 
   /** Загрузить узор (картинку-плитку) один раз. */
   const ensureTile = useCallback((name: string): Promise<HTMLImageElement | null> => {
@@ -90,16 +117,6 @@ export default function PaintPlayer({
     return p;
   }, []);
 
-  const getTmpCanvas = () => {
-    if (!tmpCanvasRef.current) {
-      const c = document.createElement("canvas");
-      c.width = CW;
-      c.height = CH;
-      tmpCanvasRef.current = c;
-    }
-    return tmpCanvasRef.current;
-  };
-
   const styleFor = (ctx: CanvasRenderingContext2D, style: PaintStyle): string | CanvasPattern => {
     if (style.t === "solid") return style.c;
     const img = tileImgsRef.current.get(style.n);
@@ -107,8 +124,8 @@ export default function PaintPlayer({
     const pattern = ctx.createPattern(img, "repeat");
     if (pattern) {
       try {
-        // Узорная краска: плитка 56×56 на холсте 750×500.
-        pattern.setTransform(new DOMMatrix([0.5, 0, 0, 0.5, 0, 0]));
+        // Узорная краска: плитка 112 px × 0.6 ≈ 67 px на холсте 750×500.
+        pattern.setTransform(new DOMMatrix([0.6, 0, 0, 0.6, 0, 0]));
       } catch {
         // старые браузеры — без масштабирования узора
       }
@@ -117,37 +134,92 @@ export default function PaintPlayer({
     return "#0000ff";
   };
 
-  /** Закрасить область layerIndex выбранным стилем (цвет или узор) на холсте. */
-  const applyFill = useCallback((layerIndex: number, style: PaintStyle) => {
-    const canvas = canvasRef.current;
-    const layer = layerImgsRef.current.get(layerIndex);
-    if (!canvas || !layer) return;
-    const ctx = canvas.getContext("2d");
-    const tmp = getTmpCanvas();
-    const tctx = tmp.getContext("2d");
-    if (!ctx || !tctx) return;
-    tctx.globalCompositeOperation = "source-over";
-    tctx.clearRect(0, 0, CW, CH);
-    tctx.drawImage(layer, 0, 0, CW, CH);
-    tctx.globalCompositeOperation = "source-in";
-    tctx.fillStyle = styleFor(tctx, style);
-    tctx.fillRect(0, 0, CW, CH);
-    // Сначала стираем прежнюю заливку этой области, затем кладём новую.
+  /**
+   * Нарисовать штрих кисти на основном холсте.
+   * Кисть оставляет след только там, где прошёл указатель, и обрезается маской области (слоя):
+   * выйти за пределы кусочка, в котором начат штрих, нельзя.
+   */
+  const renderStroke = useCallback((ctx: CanvasRenderingContext2D, stroke: PaintStroke, layer: HTMLImageElement) => {
+    const { stroke: strokeCanvas, shape: shapeCanvas, color: colorCanvas } = getBuffers();
+    const sctx = strokeCanvas.getContext("2d");
+    const shctx = shapeCanvas.getContext("2d");
+    const cctx = colorCanvas.getContext("2d");
+    if (!sctx || !shctx || !cctx) return;
+
+    const pts = stroke.pts;
+    const count = Math.floor(pts.length / 2);
+    if (count < 1) return;
+    const radius = stroke.w / 2;
+    const px = (i: number) => pts[i * 2] * CW;
+    const py = (i: number) => pts[i * 2 + 1] * CH;
+
+    // 1) След кисти: круглая клякса в точке нажатия и линия с круглым концом по пути указателя.
+    sctx.globalCompositeOperation = "source-over";
+    sctx.clearRect(0, 0, CW, CH);
+    sctx.fillStyle = "#000";
+    sctx.strokeStyle = "#000";
+    sctx.lineCap = "round";
+    sctx.lineJoin = "round";
+    sctx.lineWidth = stroke.w;
+    sctx.beginPath();
+    sctx.arc(px(0), py(0), radius, 0, Math.PI * 2);
+    sctx.fill();
+    if (count > 1) {
+      sctx.beginPath();
+      sctx.moveTo(px(0), py(0));
+      for (let i = 1; i < count; i += 1) sctx.lineTo(px(i), py(i));
+      sctx.stroke();
+      sctx.beginPath();
+      sctx.arc(px(count - 1), py(count - 1), radius, 0, Math.PI * 2);
+      sctx.fill();
+    }
+
+    // 2) Пересечение следа с маской области: за пределы своей области краска не выходит.
+    shctx.globalCompositeOperation = "source-over";
+    shctx.clearRect(0, 0, CW, CH);
+    shctx.drawImage(strokeCanvas, 0, 0);
+    shctx.globalCompositeOperation = "destination-in";
+    shctx.drawImage(layer, 0, 0, CW, CH);
+    shctx.globalCompositeOperation = "source-over";
+
+    // 3) Стираем старую краску под новым штрихом (перекрашивание) и кладём новый цвет/узор.
     ctx.save();
     ctx.globalCompositeOperation = "destination-out";
-    ctx.drawImage(layer, 0, 0, CW, CH);
-    ctx.globalCompositeOperation = "source-over";
-    ctx.drawImage(tmp, 0, 0);
+    ctx.drawImage(shapeCanvas, 0, 0);
     ctx.restore();
+
+    cctx.globalCompositeOperation = "source-over";
+    cctx.clearRect(0, 0, CW, CH);
+    cctx.drawImage(shapeCanvas, 0, 0);
+    cctx.globalCompositeOperation = "source-in";
+    cctx.fillStyle = styleFor(cctx, stroke.style);
+    cctx.fillRect(0, 0, CW, CH);
+    cctx.globalCompositeOperation = "source-over";
+
+    ctx.drawImage(colorCanvas, 0, 0);
   }, []);
 
-  // Загрузка раскраски: карта областей (special), контуры и слои.
+  /** Доля закрашенных пикселей среди всех «раскрашиваемых» (внутри областей). */
+  const computeCoverage = useCallback((): number => {
+    const canvas = canvasRef.current;
+    const paintable = paintableRef.current;
+    if (!canvas || !paintable || paintable.total === 0) return 0;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return 0;
+    const data = ctx.getImageData(0, 0, CW, CH).data;
+    const mask = paintable.mask;
+    let painted = 0;
+    for (let i = 0; i < mask.length; i += 1) {
+      if (mask[i] && data[i * 4 + 3] > 127) painted += 1;
+    }
+    return painted / paintable.total;
+  }, []);
+
+  // Загрузка раскраски: карта областей (special), контуры, слои и восстановление штрихов.
   useEffect(() => {
     let cancelled = false;
-    dragRef.current = false;
-    lastPaintedRef.current = -1;
-    const initialFills = fillsRef.current;
-
+    dragRef.current = { active: false, pointerId: -1, stroke: null };
+    const savedStrokes = strokesRef.current;
     const layerNumbers = Object.keys(painting.layers)
       .map(Number)
       .sort((a, b) => a - b);
@@ -164,7 +236,7 @@ export default function PaintPlayer({
         sctx.drawImage(specialImg, 0, 0);
         const imgData = sctx.getImageData(0, 0, painting.spW, painting.spH);
 
-        // 2) Слои-области и контуры.
+        // 2) Слои-области.
         const layerEntries = await Promise.all(
           layerNumbers.map(async (n) => {
             try {
@@ -175,12 +247,11 @@ export default function PaintPlayer({
             }
           }),
         );
-        const linesImg = linesImgRef.current ?? (await loadImage(painting.lines).catch(() => null));
 
-        // 3) Узорные краски, которые уже использованы в сохранённых заливках.
+        // 3) Узорные краски, которые уже использованы в сохранённых штрихах.
         const usedTiles = new Set<string>();
-        for (const st of Object.values(initialFills)) {
-          if (st.t === "tile") usedTiles.add(st.n);
+        for (const st of savedStrokes) {
+          if (st.style.t === "tile") usedTiles.add(st.style.n);
         }
         await Promise.all(Array.from(usedTiles).map((n) => ensureTile(n)));
 
@@ -192,16 +263,42 @@ export default function PaintPlayer({
           if (entry) map.set(entry[0], entry[1]);
         }
         layerImgsRef.current = map;
-        void linesImg;
 
+        // 4) Маска «раскрашиваемых» пикселей: объединение всех слоёв (непрозрачные пиксели).
+        const { shape: unionCanvas } = getBuffers();
+        const uctx = unionCanvas.getContext("2d", { willReadFrequently: true });
+        if (uctx) {
+          uctx.globalCompositeOperation = "source-over";
+          uctx.clearRect(0, 0, CW, CH);
+          for (const n of layerNumbers) {
+            const img = map.get(n);
+            if (img) uctx.drawImage(img, 0, 0, CW, CH);
+          }
+          const union = uctx.getImageData(0, 0, CW, CH).data;
+          const mask = new Uint8Array(CW * CH);
+          let total = 0;
+          for (let i = 0; i < mask.length; i += 1) {
+            if (union[i * 4 + 3] >= 250) {
+              mask[i] = 1;
+              total += 1;
+            }
+          }
+          paintableRef.current = { mask, total };
+          uctx.clearRect(0, 0, CW, CH);
+        }
+
+        // 5) Восстанавливаем сохранённые штрихи по порядку.
         const canvas = canvasRef.current;
         const ctx = canvas?.getContext("2d");
         if (ctx) ctx.clearRect(0, 0, CW, CH);
-        // Восстанавливаем сохранённые заливки по порядку слоёв.
-        for (const n of layerNumbers) {
-          const st = initialFills[String(n)];
-          if (st) applyFill(n, st);
+        if (ctx) {
+          for (const stroke of savedStrokes) {
+            const layer = map.get(stroke.r);
+            if (layer) renderStroke(ctx, stroke, layer);
+          }
         }
+        if (cancelled) return;
+        setCoverage(computeCoverage());
         setReady(true);
       } catch (err) {
         if (!cancelled) {
@@ -214,7 +311,7 @@ export default function PaintPlayer({
     return () => {
       cancelled = true;
     };
-  }, [painting, applyFill, ensureTile]);
+  }, [painting, renderStroke, ensureTile, computeCoverage]);
 
   /** Номер области под точкой (нормированные координаты 0..1) или 0. */
   const regionAt = (nx: number, ny: number): number => {
@@ -225,83 +322,128 @@ export default function PaintPlayer({
     return special.data[(sy * special.w + sx) * 4];
   };
 
-  const checkCompletion = () => {
-    const layerNumbers = Object.keys(painting.layers);
-    let total = 0;
-    let filled = 0;
-    for (const n of layerNumbers) {
-      const area = painting.layers[n].area;
-      total += area;
-      if (fillsRef.current[n]) filled += area;
-    }
-    if (total > 0 && filled / total >= 0.985) {
+  const normPoint = (clientX: number, clientY: number) => {
+    const stage = stageRef.current;
+    if (!stage) return null;
+    const rect = stage.getBoundingClientRect();
+    if (rect.width < 5 || rect.height < 5) return null;
+    return { nx: (clientX - rect.left) / rect.width, ny: (clientY - rect.top) / rect.height };
+  };
+
+  const paintCurrentStroke = () => {
+    const drag = dragRef.current;
+    const stroke = drag.stroke;
+    const canvas = canvasRef.current;
+    if (!stroke || !canvas) return;
+    const layer = layerImgsRef.current.get(stroke.r);
+    const ctx = canvas.getContext("2d");
+    if (!layer || !ctx) return;
+    renderStroke(ctx, stroke, layer);
+  };
+
+  const finishStroke = () => {
+    const drag = dragRef.current;
+    const stroke = drag.stroke;
+    dragRef.current = { active: false, pointerId: -1, stroke: null };
+    if (!stroke || stroke.pts.length < 2) return;
+    paintCurrentStroke();
+    strokesRef.current = [...strokesRef.current, stroke];
+    paintAddStroke(painting.id, stroke);
+    const cov = computeCoverage();
+    setCoverage(cov);
+    if (cov >= COMPLETE_COVERAGE) {
       paintMarkCompleted(painting.id);
       setShowCongrats(true);
     }
   };
 
-  const paintAt = (clientX: number, clientY: number, isDown: boolean) => {
-    if (!ready) return;
-    const stage = stageRef.current;
-    if (!stage) return;
-    const rect = stage.getBoundingClientRect();
-    if (rect.width < 5 || rect.height < 5) return;
-    const nx = (clientX - rect.left) / rect.width;
-    const ny = (clientY - rect.top) / rect.height;
-    const idx = regionAt(nx, ny);
-    if (idx <= 0 || !painting.layers[String(idx)]) {
-      lastPaintedRef.current = -1;
-      return;
-    }
-    if (!isDown && lastPaintedRef.current === idx) return;
-    lastPaintedRef.current = idx;
-    const style = selectedRef.current;
-    if (samePaintStyle(fillsRef.current[String(idx)], style)) return;
-    fillsRef.current = { ...fillsRef.current, [String(idx)]: style };
-    setFills(fillsRef.current);
-    applyFill(idx, style);
-    paintSetFill(painting.id, idx, style);
-    checkCompletion();
+  const moveRing = (clientX: number, clientY: number) => {
+    const ring = ringRef.current;
+    const pt = normPoint(clientX, clientY);
+    if (!ring || !pt) return;
+    const inside = pt.nx >= 0 && pt.nx <= 1 && pt.ny >= 0 && pt.ny <= 1;
+    ring.style.opacity = inside ? "1" : "0";
+    ring.style.left = `${pt.nx * 100}%`;
+    ring.style.top = `${pt.ny * 100}%`;
+  };
+
+  const hideRing = () => {
+    const ring = ringRef.current;
+    if (ring) ring.style.opacity = "0";
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     if (!ready) return;
     e.preventDefault();
-    dragRef.current = true;
-    lastPaintedRef.current = -1;
+    const pt = normPoint(e.clientX, e.clientY);
+    if (!pt) return;
+    const idx = regionAt(pt.nx, pt.ny);
+    if (idx <= 0 || !layerImgsRef.current.has(idx)) return;
+    dragRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      stroke: {
+        r: idx,
+        style: selectedRef.current,
+        w: brushRef.current,
+        pts: [Number(pt.nx.toFixed(4)), Number(pt.ny.toFixed(4))],
+      },
+    };
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
       // ignore
     }
-    paintAt(e.clientX, e.clientY, true);
+    paintCurrentStroke();
+    if (e.pointerType === "mouse") moveRing(e.clientX, e.clientY);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current) return;
-    paintAt(e.clientX, e.clientY, false);
+    if (e.pointerType === "mouse") moveRing(e.clientX, e.clientY);
+    const drag = dragRef.current;
+    if (!drag.active || !drag.stroke || drag.pointerId !== e.pointerId) return;
+    const pt = normPoint(e.clientX, e.clientY);
+    if (!pt) return;
+    const nx = Number(pt.nx.toFixed(4));
+    const ny = Number(pt.ny.toFixed(4));
+    const pts = drag.stroke.pts;
+    const len = pts.length;
+    // Не добавляем точки, которые почти не сдвинулись (меньше 1.5 px холста).
+    const dx = (nx - pts[len - 2]) * CW;
+    const dy = (ny - pts[len - 1]) * CH;
+    if (dx * dx + dy * dy < 2.25) return;
+    drag.stroke = { ...drag.stroke, pts: [...pts, nx, ny] };
+    paintCurrentStroke();
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragRef.current = false;
+    const drag = dragRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
       // ignore
     }
+    finishStroke();
+  };
+
+  const onPointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+    finishStroke();
   };
 
   const clearAll = useCallback(() => {
     paintClearWork(painting.id);
-    fillsRef.current = {};
-    setFills({});
+    strokesRef.current = [];
     bgRef.current = "";
     setBg("");
+    setCoverage(0);
     const ctx = canvasRef.current?.getContext("2d");
     if (ctx) ctx.clearRect(0, 0, CW, CH);
     setShowCongrats(false);
-    lastPaintedRef.current = -1;
+    dragRef.current = { active: false, pointerId: -1, stroke: null };
   }, [painting.id]);
 
   const chooseBg = (url: string) => {
@@ -310,13 +452,18 @@ export default function PaintPlayer({
     paintSetBg(painting.id, url);
   };
 
+  const chooseBrush = (idx: number) => {
+    setBrushIdx(idx);
+    brushRef.current = BRUSHES[idx].w;
+  };
+
   const chooseTile = async (t: (typeof PAINT_TILE_COLORS)[number]) => {
     setSelectedTileUrl(t.url);
     await ensureTile(t.name);
     setSelected({ t: "tile", n: t.name });
   };
 
-  /** Собрать итоговую картинку (фон + заливки + контуры) и скачать PNG. */
+  /** Собрать итоговую картинку (фон + раскрашенные штрихи + контуры) и скачать PNG. */
   const download = async () => {
     if (!ready || downloading) return;
     setDownloading(true);
@@ -356,8 +503,6 @@ export default function PaintPlayer({
     }
   };
 
-  const filledCount = Object.keys(fills).length;
-  const totalCount = Object.keys(painting.layers).length;
   const selectedLabel = useMemo(() => {
     if (selected.t === "solid") {
       return PAINT_SOLID_COLORS.find((c) => c.color === selected.c)?.label ?? "Цвет";
@@ -366,6 +511,8 @@ export default function PaintPlayer({
   }, [selected]);
 
   const bgLabel = PAINT_BG_OPTIONS.find((b) => b.url === bg)?.label ?? "Белый фон";
+  const percent = coverage <= 0 ? 0 : Math.max(1, Math.round(coverage * 100));
+  const brush = BRUSHES[brushIdx];
 
   return (
     <main className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#fffaf2] text-foreground dark:bg-[#14110d]">
@@ -406,7 +553,13 @@ export default function PaintPlayer({
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
-              onPointerCancel={onPointerUp}
+              onPointerCancel={onPointerCancel}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "mouse") hideRing();
+              }}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") moveRing(e.clientX, e.clientY);
+              }}
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
             >
@@ -424,6 +577,18 @@ export default function PaintPlayer({
                 draggable={false}
                 data-testid="paint-lines"
                 className="pointer-events-none absolute inset-0 h-full w-full select-none"
+              />
+              {/* Кольцо-курсор, показывающее ширину кисти */}
+              <div
+                ref={ringRef}
+                aria-hidden="true"
+                data-testid="paint-ring"
+                className="pointer-events-none absolute z-20 rounded-full border-2 border-neutral-900/70 bg-neutral-900/5 opacity-0 shadow-[0_0_0_1px_rgba(255,255,255,0.7)]"
+                style={{
+                  width: `${(brush.w / CW) * 100}%`,
+                  aspectRatio: "1 / 1",
+                  transform: "translate(-50%, -50%)",
+                }}
               />
               {!ready && !error && (
                 <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80 text-sm text-neutral-500">
@@ -467,16 +632,56 @@ export default function PaintPlayer({
                 Очистить
               </button>
               <span className="ml-1 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-foreground/55" data-testid="paint-progress">
-                Закрашено {filledCount} из {totalCount}
+                Закрашено {percent}%
               </span>
             </div>
             <p className="mx-auto mt-2 max-w-xl text-center text-xs leading-relaxed text-foreground/50">
-              Выберите цвет справа и нажимайте на кусочек картинки — он закрасится. Можно вести мышкой или пальцем: всё, что встречается на пути, тоже раскрасится. Контуры и мелкие детали остаются чёрными.
+              Выберите цвет и ширину кисти, затем ведите мышкой или пальцем по картинке — краска ложится только туда, где вы провели, и не выходит за
+              границы кусочка, в котором начат штрих. Тонкая кисть — для мелких деталей, широкая — для больших областей.
             </p>
           </div>
 
           {/* Палитра */}
           <aside className="w-full shrink-0 rounded-[26px] border border-black/5 bg-white/85 p-4 shadow-[0_14px_40px_-18px_rgba(80,50,10,0.35)] lg:w-[320px] dark:border-white/10 dark:bg-white/5">
+            {/* Ширина кисти */}
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-foreground/45">Кисть</p>
+              <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-900" data-testid="paint-brush-label">
+                {brush.label}
+              </span>
+            </div>
+            <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-label="Ширина кисти" data-testid="paint-brushes">
+              {BRUSHES.map((b, i) => {
+                const active = brushIdx === i;
+                const dot = Math.max(4, Math.round((b.w / 130) * 24));
+                return (
+                  <button
+                    key={b.w}
+                    type="button"
+                    aria-label={`Кисть: ${b.label}`}
+                    aria-pressed={active}
+                    title={`${b.label} кисть`}
+                    data-testid={`paint-brush-${i}`}
+                    data-brush-width={b.w}
+                    onClick={() => chooseBrush(i)}
+                    className={`flex h-11 items-center justify-center rounded-2xl border-2 transition-all active:scale-95 ${
+                      active
+                        ? "border-sky-500 bg-sky-50 shadow-sm ring-2 ring-sky-200 dark:bg-sky-500/15 dark:ring-sky-500/30"
+                        : "border-black/5 bg-white hover:border-sky-300 dark:border-white/10 dark:bg-white/5"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block rounded-full ${active ? "bg-sky-600" : "bg-foreground/55"}`}
+                      style={{ width: dot, height: dot }}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="my-3 h-px bg-foreground/10" />
+
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-foreground/45">
                 {tab === "colors" ? "Краски" : tab === "tiles" ? "Узорные краски" : "Фон"}
@@ -588,8 +793,8 @@ export default function PaintPlayer({
             )}
 
             <div className="mt-4 rounded-2xl bg-white/70 p-3 text-xs leading-relaxed text-foreground/55 ring-1 ring-black/5 dark:bg-white/5">
-              {tab === "colors" && "27 красок, как в оригинальном приложении. Выбранный цвет применяется к каждому кусочку, на который вы нажимаете."}
-              {tab === "tiles" && "Узорные краски: область закрашивается повторяющимся рисунком (собака, кошка, яблоко, мяч и другие)."}
+              {tab === "colors" && "27 красок, как в оригинальном приложении. Выберите ширину кисти и ведите по кусочку — закрашивается только след кисти внутри этого кусочка."}
+              {tab === "tiles" && "Узорные краски: след кисти заполняется повторяющимся рисунком (собака, кошка, яблоко, мяч и другие)."}
               {tab === "backs" && "Фон раскраски: белый или один из 40 узорных фонов. Фон сохраняется вместе с раскраской."}
             </div>
           </aside>

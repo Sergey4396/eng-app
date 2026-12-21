@@ -327,3 +327,23 @@ body {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Английский для детей (EnglishForChildren): анимации игр.
+   ========================================================================== */
+
+@keyframes kids-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes kids-cloud {
+  from { transform: translateX(-80px); }
+  to { transform: translateX(540px); }
+}
+
+@keyframes kids-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

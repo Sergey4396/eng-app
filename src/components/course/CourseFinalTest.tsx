@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { formatTemplate, type CourseConfig } from "@/content/courseTypes";
+import { formatTemplate, type CourseId } from "@/content/courseTypes";
+import { getCourse } from "@/lib/courses";
 import {
   FINAL_TEST_LENGTH,
   buildFinalTestBank,
@@ -77,7 +78,8 @@ function formatDate(iso: string): string {
   return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export default function CourseFinalTest({ course }: { course: CourseConfig }) {
+export default function CourseFinalTest({ courseId }: { courseId: CourseId }) {
+  const course = getCourse(courseId);
   const base = `/${course.id}`;
   const storageKey = course.finalTest.storageKey;
   const levels = course.finalTest.levels;

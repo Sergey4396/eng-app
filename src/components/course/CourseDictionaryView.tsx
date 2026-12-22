@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import SpeakerIcon from "@/components/SpeakerIcon";
 import type {
-  CourseConfig,
+  CourseId,
   DictionaryTopic,
   DictionaryWord,
 } from "@/content/courseTypes";
+import { getCourse } from "@/lib/courses";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import type { ChecklistMarks, Confidence } from "@/lib/checklist";
 import { speakWord } from "@/lib/speak";
@@ -172,7 +173,8 @@ function WordCard({
   );
 }
 
-export default function CourseDictionaryView({ course }: { course: CourseConfig }) {
+export default function CourseDictionaryView({ courseId }: { courseId: CourseId }) {
+  const course = getCourse(courseId);
   const DICTIONARY_TOPICS = course.dictionaryTopics;
   const DICTIONARY_TOTAL_WORDS = course.dictionaryTotalWords;
   const base = `/${course.id}`;

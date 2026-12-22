@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function A1FinalTestPage() {
-  return <CourseFinalTest course={course} />;
+  return <CourseFinalTest courseId="a1" />;
 }

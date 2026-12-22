@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseLessonView from "@/components/course/CourseLessonView";
 import { A0_LESSONS, getA0Lesson } from "@/content/a0Lessons";
-import { getCourse } from "@/lib/courses";
 
 export const dynamicParams = false;
 
@@ -36,5 +35,5 @@ export default async function A0LessonPage({
   if (!lesson) {
     notFound();
   }
-  return <CourseLessonView course={getCourse("a0")} slug={lesson.slug} />;
+  return <CourseLessonView courseId="a0" slug={lesson.slug} />;
 }

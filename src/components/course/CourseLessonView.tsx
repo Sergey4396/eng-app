@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import SpeakerIcon from "@/components/SpeakerIcon";
 import type {
-  CourseConfig,
+  CourseId,
   LessonBlock,
   LessonQuizQuestion,
   LessonTableRow,
@@ -13,6 +13,7 @@ import type {
   LessonTaskKind,
 } from "@/content/courseTypes";
 import { getCourseLesson } from "@/lib/course";
+import { getCourse } from "@/lib/courses";
 import {
   SKIP_STEP_ID,
   progressKey,
@@ -373,7 +374,8 @@ function TaskCard({
   );
 }
 
-export default function CourseLessonView({ course, slug }: { course: CourseConfig; slug: string }) {
+export default function CourseLessonView({ courseId, slug }: { courseId: CourseId; slug: string }) {
+  const course = getCourse(courseId);
   const lesson = getCourseLesson(course, slug);
   const base = `/${course.id}`;
   const { user } = useAuth();

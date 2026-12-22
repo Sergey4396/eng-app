@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import ProgressBar from "@/components/course/ProgressBar";
-import { formatTemplate, type CourseConfig } from "@/content/courseTypes";
+import { formatTemplate, type CourseId } from "@/content/courseTypes";
+import { getCourse } from "@/lib/courses";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import { useLearningProgress } from "@/hooks/useLearningProgress";
 import {
@@ -12,7 +13,8 @@ import {
 } from "@/lib/course";
 import { countMarks } from "@/lib/checklist";
 
-export default function CourseHub({ course }: { course: CourseConfig }) {
+export default function CourseHub({ courseId }: { courseId: CourseId }) {
+  const course = getCourse(courseId);
   const { marks, loaded } = useChecklistProgress();
   const { marks: learnMarks, loaded: learnLoaded } = useLearningProgress();
   const progress = getCourseProgress(course, marks, learnMarks);

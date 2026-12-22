@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import CourseDictionaryView from "@/components/course/CourseDictionaryView";
 import { A1_DICTIONARY_TOTAL_WORDS, A1_DICTIONARY_TOPICS } from "@/content/a1Dictionary";
-import { getCourse } from "@/lib/courses";
 
 export const metadata: Metadata = {
   title: "Словарь A1 — English App",
@@ -9,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function A1DictionaryPage() {
-  return <CourseDictionaryView course={getCourse("a1")} />;
+  return <CourseDictionaryView courseId="a1" />;
 }

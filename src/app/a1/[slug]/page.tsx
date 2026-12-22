@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseGroupView from "@/components/course/CourseGroupView";
 import { A1_GROUPS, getA1Group } from "@/content/a1";
-import { getCourse } from "@/lib/courses";
 
 export const dynamicParams = false;
 
@@ -36,5 +35,5 @@ export default async function A1GroupPage({
   if (!group) {
     notFound();
   }
-  return <CourseGroupView course={getCourse("a1")} slug={group.slug} />;
+  return <CourseGroupView courseId="a1" slug={group.slug} />;
 }

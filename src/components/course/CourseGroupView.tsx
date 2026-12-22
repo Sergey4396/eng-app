@@ -3,8 +3,9 @@
 import Link from "next/link";
 import ProgressBar from "@/components/course/ProgressBar";
 import { useAuth } from "@/components/AuthProvider";
-import type { CourseConfig } from "@/content/courseTypes";
+import type { CourseId } from "@/content/courseTypes";
 import { getCourseGroup, getCourseLesson, getDictionaryTopicsForGroup } from "@/lib/course";
+import { getCourse } from "@/lib/courses";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import {
   SKIP_STEP_ID,
@@ -44,7 +45,8 @@ const CHOICES: Choice[] = [
   },
 ];
 
-export default function CourseGroupView({ course, slug }: { course: CourseConfig; slug: string }) {
+export default function CourseGroupView({ courseId, slug }: { courseId: CourseId; slug: string }) {
+  const course = getCourse(courseId);
   const { user } = useAuth();
   const { marks, loaded, setConfidence } = useChecklistProgress();
   const { marks: learnMarks, loaded: learnLoaded } = useLearningProgress();

@@ -18,7 +18,7 @@ export const YESTERDAY_PAST_TOPIC: DictionaryTopicData = {
     word("in-2020", "in 2020", "/ɪn ˌtwenti ˈtwenti/", "в 2020 году", "We lived in London in 2020.", "Мы жили в Лондоне в 2020 году.", "с годом — предлог in; читаем «twenty twenty»"),
     word("then", "then", "/ðen/", "потом, затем", "We played football. Then we went home.", "Мы играли в футбол. Потом мы пошли домой.", "then — потом; помогает связать предложения в рассказе"),
     word("after-that", "after that", "/ˌɑːftə ˈðæt/", "после этого", "We watched a film. After that we had dinner.", "Мы посмотрели фильм. После этого мы поужинали.", "ставится в начале предложения: After that we had dinner."),
-    word("stop", "stop", "/stɒp/", "останавливаться", "The bus stopped near the park.", "Автобус остановился около парка.", "Past Simple: stopped /stɒpt/ — конечная согласная удваивается"),
+    word("stopped", "stopped", "/stɒpt/", "остановился, остановилась", "The bus stopped near the park.", "Автобус остановился около парка.", "stop → stopped: конечная согласная удваивается"),
     word("went", "went", "/went/", "пошёл, поехал", "I went to school yesterday.", "Вчера я ходил в школу.", "неправильный глагол: go → went"),
     word("saw", "saw", "/sɔː/", "увидел, увидела", "I saw my friend in the park.", "Я увидел друга в парке.", "неправильный глагол: see → saw"),
     word("had", "had", "/hæd/", "имел(а), у меня был…", "We had a big dinner.", "У нас был большой ужин.", "неправильный глагол: have → had"),
@@ -37,7 +37,7 @@ export const YESTERDAY_PAST_TOPIC: DictionaryTopicData = {
     word("ran", "ran", "/ræn/", "побежал(а), бегал(а)", "He ran to the bus stop.", "Он побежал к автобусной остановке.", "неправильный глагол: run → ran"),
     word("swam", "swam", "/swæm/", "плавал(а)", "We swam in the river in summer.", "Летом мы плавали в реке.", "неправильный глагол: swim → swam"),
     word("sang", "sang", "/sæŋ/", "спел(а), пел(а)", "She sang a beautiful song.", "Она спела красивую песню.", "неправильный глагол: sing → sang"),
-    word("get", "get", "/ɡet/", "получать; добираться", "I got up at eight yesterday.", "Вчера я встал в восемь.", "неправильный: get → got /ɡɒt/; get up — вставать"),
-    word("tell", "tell", "/tel/", "рассказывать", "He told me a funny story.", "Он рассказал мне смешную историю.", "неправильный: tell → told /təʊld/"),
+    word("got", "got", "/ɡɒt/", "получил(а); добрался(ась)", "I got a new bike for my birthday.", "Я получил новый велосипед на день рождения.", "неправильный глагол: get → got"),
+    word("told", "told", "/təʊld/", "рассказал(а), сказал(а)", "She told me a funny story.", "Она рассказала мне смешную историю.", "неправильный глагол: tell → told"),
   ],
 };

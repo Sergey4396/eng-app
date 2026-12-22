@@ -13,6 +13,7 @@ export const VERBS_TOPIC: DictionaryTopicData = {
     word("live", "live", "/lɪv/", "жить", "I live in Moscow.", "Я живу в Москве.", "краткое /ɪ/ и звонкий /v/ в конце"),
     word("like", "like", "/laɪk/", "нравиться; любить", "I like tea.", "Я люблю чай.", "like → he likes; Do you like…? — Тебе нравится…?"),
     word("love", "love", "/lʌv/", "очень любить, обожать", "I love cats!", "Я обожаю кошек!"),
+    word("hate", "hate", "/heɪt/", "ненавидеть", "I hate getting up early.", "Я ненавижу рано вставать."),
     word("eat", "eat", "/iːt/", "есть, кушать", "They eat apples.", "Они едят яблоки."),
     word("drink", "drink", "/drɪŋk/", "пить", "I drink water.", "Я пью воду."),
     word("read", "read", "/riːd/", "читать", "I read books every day.", "Я читаю книги каждый день.", "долгий /iː/"),

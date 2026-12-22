@@ -6,7 +6,7 @@ export const PRONOUNS_TOPIC: DictionaryTopicData = {
   slug: "pronouns",
   title: "Местоимения и служебные слова",
   description:
-    "Личные и притяжательные местоимения, this / that, артикли, предлоги и союзы — маленькие слова, без которых не построить предложение.",
+    "Личные и притяжательные местоимения, глагол be, this / that, артикли, предлоги и союзы — слова, без которых не построить предложение.",
   words: [
     word("i", "I", "/aɪ/", "я", "I am from Russia.", "Я из России.", "всегда пишется с заглавной буквы"),
     word("you", "you", "/juː/", "ты; вы", "You are my friend.", "Ты мой друг.", "и «ты», и «вы» — одно слово"),
@@ -53,5 +53,6 @@ export const PRONOUNS_TOPIC: DictionaryTopicData = {
     word("too", "too", "/tuː/", "тоже; слишком", "I like tea too.", "Я тоже люблю чай.", "не путай с two — два"),
     word("also", "also", "/ˈɔːlsəʊ/", "также, тоже", "I also like coffee.", "Я также люблю кофе."),
     word("not", "not", "/nɒt/", "не", "I'm not a teacher.", "Я не учитель.", "сокращения: isn't, aren't, don't, doesn't"),
+    word("be", "be", "/biː/", "быть, находиться", "I am a student. She is my sister.", "Я ученик. Она моя сестра.", "формы: am, is, are; отрицания: isn't, aren't"),
   ],
 };

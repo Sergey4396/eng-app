@@ -42,8 +42,6 @@ export const DESCRIPTIONS_TOPIC: DictionaryTopicData = {
     word("funny", "funny", "/ˈfʌni/", "смешной; забавный", "The cat is funny.", "Кошка смешная."),
     word("right", "right", "/raɪt/", "правильный; верный", "— Is it London? — Yes, that's right!", "— Это Лондон? — Да, верно!"),
     word("wrong", "wrong", "/rɒŋ/", "неправильный; неверный", "Sorry, that's wrong.", "Извините, это неверно."),
-    word("expensive", "expensive", "/ɪkˈspensɪv/", "дорогой (о цене)", "The phone is expensive.", "Телефон дорогой."),
-    word("cheap", "cheap", "/tʃiːp/", "дешёвый", "The bag is cheap.", "Сумка дешёвая."),
     word("ready", "ready", "/ˈredi/", "готовый", "Are you ready?", "Ты готов(а)?"),
     word("busy", "busy", "/ˈbɪzi/", "занятой", "I'm busy now.", "Я сейчас занят(а)."),
     word("full", "full", "/fʊl/", "полный", "The bus is full.", "Автобус полный."),

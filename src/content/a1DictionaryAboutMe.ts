@@ -8,7 +8,6 @@ export const ABOUT_ME_TOPIC: DictionaryTopicData = {
   description: "Имя и возраст, характер и личные качества, умения и увлечения — слова для рассказа о себе.",
   words: [
     word("surname", "surname", "/ˈsɜːneɪm/", "фамилия", "My surname is Ivanova.", "Моя фамилия — Иванова.", "в Америке чаще говорят last name"),
-    word("be", "be", "/biː/", "быть, находиться", "I am a student. She is my sister.", "Я ученик. Она моя сестра.", "формы: am, is, are"),
     word("have-got", "have got", "/hæv ˈɡɒt/", "иметь, у меня есть", "I have got a bike. She has got a cat.", "У меня есть велосипед. У неё есть кошка.", "в вопросах и отрицаниях: Have you got…? I haven't got…"),
     word("can", "can", "/kæn/", "мочь, уметь", "I can swim. Can you draw?", "Я умею плавать. Ты умеешь рисовать?", "отрицание: can't /kɑːnt/"),
     word("age", "age", "/eɪdʒ/", "возраст", "We are the same age.", "Мы одного возраста."),
@@ -19,6 +18,7 @@ export const ABOUT_ME_TOPIC: DictionaryTopicData = {
     word("hometown", "hometown", "/ˈhəʊmtaʊn/", "родной город", "My hometown is a small town in Russia.", "Мой родной город — небольшой городок в России."),
     word("language", "language", "/ˈlæŋɡwɪdʒ/", "язык (речь)", "How many languages do you speak?", "На скольких языках ты говоришь?"),
     word("personality", "personality", "/ˌpɜːsəˈnæləti/", "личность, характер", "She has a very kind personality.", "У неё очень добрая натура."),
+    word("character", "character", "/ˈkærəktə/", "характер", "My brother and I have different characters.", "У нас с братом разные характеры.", "в значении «характер» — исчисляемое: a kind character"),
     word("friendly", "friendly", "/ˈfrendli/", "дружелюбный", "My friend is very friendly.", "Мой друг очень дружелюбный."),
     word("kind", "kind", "/kaɪnd/", "добрый", "My mum is kind and caring.", "Моя мама добрая и заботливая."),
     word("clever", "clever", "/ˈklevə/", "умный", "Tom is clever. He knows a lot.", "Том умный. Он много знает."),
@@ -38,6 +38,6 @@ export const ABOUT_ME_TOPIC: DictionaryTopicData = {
     word("sport", "sport", "/spɔːt/", "спорт", "I like sport.", "Я люблю спорт."),
     word("music", "music", "/ˈmjuːzɪk/", "музыка", "I listen to music every day.", "Я слушаю музыку каждый день."),
     word("reading", "reading", "/ˈriːdɪŋ/", "чтение", "Reading is my favourite hobby.", "Чтение — моё любимое хобби."),
-    word("hate", "hate", "/heɪt/", "ненавидеть", "I hate getting up early.", "Я ненавижу рано вставать."),
+    word("be-interested-in", "be interested in", "/bi ˈɪntrəstɪd ɪn/", "интересоваться, увлекаться", "I'm interested in drawing and music.", "Я увлекаюсь рисованием и музыкой.", "после in — существительное или глагол с -ing"),
   ],
 };

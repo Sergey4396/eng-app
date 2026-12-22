@@ -21,6 +21,8 @@ export const SHOPPING_MONEY_TOPIC: DictionaryTopicData = {
     word("shop-assistant", "shop assistant", "/ˈʃɒp əˌsɪstənt/", "продавец", "The shop assistant is very polite.", "Продавец очень вежливый."),
     word("customer", "customer", "/ˈkʌstəmə/", "покупатель", "The customer wants to buy a hat.", "Покупатель хочет купить шляпу."),
     word("price", "price", "/praɪs/", "цена", "What is the price of this dress?", "Какая цена у этого платья?"),
+    word("expensive", "expensive", "/ɪkˈspensɪv/", "дорогой (о цене)", "This jacket is too expensive.", "Эта куртка слишком дорогая.", "too expensive — слишком дорогой"),
+    word("cheap", "cheap", "/tʃiːp/", "дешёвый", "The bag is cheap.", "Сумка дешёвая.", "cheaper — дешевле"),
     word("pound", "pound", "/paʊnd/", "фунт (валюта)", "The book is five pounds.", "Книга стоит пять фунтов.", "обозначается £; 1 pound = 100 pence"),
     word("dollar", "dollar", "/ˈdɒlə/", "доллар", "It's twenty dollars.", "Это двадцать долларов.", "обозначается $"),
     word("penny", "penny", "/ˈpeni/", "пенни (1/100 фунта)", "It's fifty pence.", "Это пятьдесят пенсов.", "мн. ч. — pence /pens/"),

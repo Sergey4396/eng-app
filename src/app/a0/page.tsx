@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import A0Hub from "@/components/A0Hub";
+import CourseHub from "@/components/course/CourseHub";
+import { getCourse } from "@/lib/courses";
 
 export const metadata: Metadata = {
   title: "Английский с нуля (A0) — English App",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function A0Page() {
-  return <A0Hub />;
+  return <CourseHub course={getCourse("a0")} />;
 }

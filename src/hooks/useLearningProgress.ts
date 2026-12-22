@@ -2,21 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { SKIP_STEP_ID, progressKey, type LearningMarks } from "@/lib/learningMarks";
 import { supabase } from "@/lib/supabase";
 
 // Прогресс по шагам учебных материалов: ключ «itemId::stepId» → true (сделано).
 // Гостям — localStorage, вошедшим — таблица Supabase learning_progress.
-// Специальный шаг SKIP_STEP_ID означает «не изучаю — уже знаю».
 const STORAGE_KEY = "eng-app:a0-learn-progress";
 const TABLE = "learning_progress";
 
-export const SKIP_STEP_ID = "__skip";
-
-export type LearningMarks = Record<string, boolean>;
-
-export function progressKey(itemId: string, stepId: string): string {
-  return `${itemId}::${stepId}`;
-}
+export { SKIP_STEP_ID, progressKey };
+export type { LearningMarks };
 
 function readLocalMarks(): LearningMarks {
   try {

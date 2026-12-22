@@ -38,7 +38,7 @@ export const DICTIONARY_TOPICS: DictionaryTopic[] = [
   VERBS_TOPIC,
   PRONOUNS_TOPIC,
   QUESTIONS_TOPIC,
-].map(buildDictionaryTopic);
+].map((topic) => buildDictionaryTopic(topic));
 
 export const DICTIONARY_TOTAL_WORDS = DICTIONARY_TOPICS.reduce(
   (sum, topic) => sum + topic.words.length,

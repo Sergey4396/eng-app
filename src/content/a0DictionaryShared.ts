@@ -46,14 +46,16 @@ export function word(
   return { key, word, ipa, ru, example, exampleRu, ...(note ? { note } : {}) };
 }
 
-export function buildDictionaryTopic(data: DictionaryTopicData): DictionaryTopic {
+export function buildDictionaryTopic(data: DictionaryTopicData, idPrefix = ""): DictionaryTopic {
+  // idPrefix позволяет развести id слов разных уровней (например, «a1-»), не меняя slug темы.
+  const prefix = typeof idPrefix === "string" ? idPrefix : "";
   return {
     slug: data.slug,
     title: data.title,
     description: data.description,
     words: data.words.map(({ key, ...rest }) => ({
       ...rest,
-      id: `dict-${data.slug}-${key}`,
+      id: `dict-${prefix}${data.slug}-${key}`,
     })),
   };
 }

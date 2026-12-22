@@ -4,12 +4,11 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import SpeakerIcon from "@/components/SpeakerIcon";
-import {
-  DICTIONARY_TOPICS,
-  DICTIONARY_TOTAL_WORDS,
-  type DictionaryTopic,
-  type DictionaryWord,
-} from "@/content/a0Dictionary";
+import type {
+  CourseConfig,
+  DictionaryTopic,
+  DictionaryWord,
+} from "@/content/courseTypes";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import type { ChecklistMarks, Confidence } from "@/lib/checklist";
 import { speakWord } from "@/lib/speak";
@@ -173,7 +172,10 @@ function WordCard({
   );
 }
 
-export default function A0DictionaryView() {
+export default function CourseDictionaryView({ course }: { course: CourseConfig }) {
+  const DICTIONARY_TOPICS = course.dictionaryTopics;
+  const DICTIONARY_TOTAL_WORDS = course.dictionaryTotalWords;
+  const base = `/${course.id}`;
   const { user } = useAuth();
   const { marks, loaded, setConfidence } = useChecklistProgress();
   const [query, setQuery] = useState("");
@@ -201,7 +203,7 @@ export default function A0DictionaryView() {
       unknown,
       unmarked: DICTIONARY_TOTAL_WORDS - solid - soft - unknown,
     };
-  }, [marks]);
+  }, [marks, DICTIONARY_TOPICS, DICTIONARY_TOTAL_WORDS]);
 
   const normalizedQuery = normalize(query.trim());
 
@@ -225,7 +227,7 @@ export default function A0DictionaryView() {
       }
     }
     return result;
-  }, [filter, marks, normalizedQuery]);
+  }, [filter, marks, normalizedQuery, DICTIONARY_TOPICS]);
 
   const visibleCount = visibleTopics.reduce((sum, item) => sum + item.words.length, 0);
   const hasActiveFilter = filter !== "all" || normalizedQuery.length > 0;
@@ -252,10 +254,10 @@ export default function A0DictionaryView() {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-6 sm:px-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/a0"
+            href={base}
             className="inline-flex items-center gap-2 text-sm text-foreground/60 transition-colors hover:text-foreground"
           >
-            <span aria-hidden="true">←</span> Все темы A0
+            <span aria-hidden="true">←</span> Все темы {course.level}
           </Link>
           <Link
             href="/"
@@ -267,13 +269,11 @@ export default function A0DictionaryView() {
 
         <div className="pt-8 sm:pt-10">
           <span className="inline-flex items-center rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
-            Уровень A0 · Словарь · {DICTIONARY_TOTAL_WORDS} слов
+            Уровень {course.level} · Словарь · {DICTIONARY_TOTAL_WORDS} слов
           </span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Словарь A0</h1>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Словарь {course.level}</h1>
           <p className="mt-3 text-sm leading-relaxed text-foreground/65 sm:text-base">
-            Все слова курса A0 по темам: приветствия, числа и время, семья, дом и еда, цвета,
-            глаголы, местоимения и вопросительные слова. У каждого слова — транскрипция, перевод,
-            пример с переводом и озвучка.
+            {course.dictionary.intro}
           </p>
 
         </div>
@@ -516,10 +516,10 @@ export default function A0DictionaryView() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-5">
           <Link
-            href="/a0"
+            href={base}
             className="inline-flex items-center gap-2 text-sm text-foreground/65 transition-colors hover:text-foreground"
           >
-            <span aria-hidden="true">←</span> Все темы A0
+            <span aria-hidden="true">←</span> Все темы {course.level}
           </Link>
           <Link
             href="/"

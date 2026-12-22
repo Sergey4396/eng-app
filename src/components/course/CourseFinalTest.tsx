@@ -2,22 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { formatTemplate, type CourseConfig } from "@/content/courseTypes";
 import {
-  A0_FINAL_TEST_BANK_SIZE,
-  A0_FINAL_TEST_LENGTH,
-  A0_FINAL_TEST_LEVELS,
-  A0_FINAL_TEST_TOPICS,
-  createA0FinalTest,
-  summarizeA0FinalTest,
-  type A0FinalTestAnswer,
-  type A0FinalTestQuestion,
-  type A0FinalTestSummary,
-} from "@/lib/a0FinalTest";
+  FINAL_TEST_LENGTH,
+  buildFinalTestBank,
+  createFinalTest,
+  getFinalTestTopics,
+  summarizeFinalTest,
+  type FinalTestAnswer,
+  type FinalTestQuestion,
+  type FinalTestSummary,
+} from "@/lib/course";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 // Сколько показываем подсветку правильного/неправильного ответа перед следующим вопросом.
 const FEEDBACK_DELAY_MS = 900;
-const RESULT_STORAGE_KEY = "eng-app:a0-final-test-result";
+
 
 type SavedResult = {
   correctCount: number;
@@ -37,9 +37,9 @@ const secondaryButtonClass =
 const cardClass =
   "w-full rounded-3xl border border-foreground/10 bg-background/80 p-6 shadow-xl shadow-foreground/[0.04] backdrop-blur sm:p-10";
 
-function readSavedResult(): SavedResult | null {
+function readSavedResult(storageKey: string): SavedResult | null {
   try {
-    const raw = window.localStorage.getItem(RESULT_STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey);
     if (!raw) {
       return null;
     }
@@ -61,9 +61,9 @@ function readSavedResult(): SavedResult | null {
   }
 }
 
-function saveResult(result: SavedResult): void {
+function saveResult(storageKey: string, result: SavedResult): void {
   try {
-    window.localStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify(result));
+    window.localStorage.setItem(storageKey, JSON.stringify(result));
   } catch {
     // localStorage может быть недоступен — результат просто не запомнится.
   }
@@ -77,24 +77,29 @@ function formatDate(iso: string): string {
   return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export default function A0FinalTest() {
-  const [questions, setQuestions] = useState<A0FinalTestQuestion[] | null>(null);
-  const [answers, setAnswers] = useState<A0FinalTestAnswer[]>([]);
+export default function CourseFinalTest({ course }: { course: CourseConfig }) {
+  const base = `/${course.id}`;
+  const storageKey = course.finalTest.storageKey;
+  const levels = course.finalTest.levels;
+  const [bank] = useState<FinalTestQuestion[]>(() => buildFinalTestBank(course));
+  const [topics] = useState(() => getFinalTestTopics(course));
+  const [questions, setQuestions] = useState<FinalTestQuestion[] | null>(null);
+  const [answers, setAnswers] = useState<FinalTestAnswer[]>([]);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [summary, setSummary] = useState<A0FinalTestSummary | null>(null);
+  const [summary, setSummary] = useState<FinalTestSummary | null>(null);
   const [lastResult, setLastResult] = useState<SavedResult | null>(null);
   const nextTimeoutRef = useRef<number | null>(null);
 
   // Прошлый результат показываем на стартовом экране (только в этом браузере).
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const saved = readSavedResult();
+      const saved = readSavedResult(storageKey);
       if (saved) {
         setLastResult(saved);
       }
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [storageKey]);
 
   useEffect(() => {
     return () => {
@@ -109,7 +114,7 @@ export default function A0FinalTest() {
       window.clearTimeout(nextTimeoutRef.current);
       nextTimeoutRef.current = null;
     }
-    setQuestions(createA0FinalTest());
+    setQuestions(createFinalTest(course, bank));
     setAnswers([]);
     setSelectedIndex(null);
     setSummary(null);
@@ -129,7 +134,7 @@ export default function A0FinalTest() {
     nextTimeoutRef.current = window.setTimeout(() => {
       nextTimeoutRef.current = null;
 
-      const answer: A0FinalTestAnswer = {
+      const answer: FinalTestAnswer = {
         question,
         selectedIndex: optionIndex,
         correct: optionIndex === question.correctIndex,
@@ -139,13 +144,13 @@ export default function A0FinalTest() {
       setSelectedIndex(null);
 
       if (nextAnswers.length === questions.length) {
-        const result = summarizeA0FinalTest(questions, nextAnswers);
+        const result = summarizeFinalTest(course, questions, nextAnswers);
         const saved: SavedResult = {
           correctCount: result.correctCount,
           total: result.total,
           finishedAt: new Date().toISOString(),
         };
-        saveResult(saved);
+        saveResult(storageKey, saved);
         setLastResult(saved);
         setSummary(result);
       }
@@ -167,8 +172,8 @@ export default function A0FinalTest() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/a0" className={headerLinkClass}>
-            <span aria-hidden="true">←</span> Все темы A0
+          <Link href={base} className={headerLinkClass}>
+            <span aria-hidden="true">←</span> Все темы {course.level}
           </Link>
           <Link
             href="/"
@@ -183,21 +188,19 @@ export default function A0FinalTest() {
             // ===================== Стартовый экран =====================
             <div className={cardClass}>
               <span className="inline-flex items-center rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
-                Итоговый тест · {A0_FINAL_TEST_LENGTH} вопросов · {A0_FINAL_TEST_TOPICS.length} тем
+                Итоговый тест · {FINAL_TEST_LENGTH} вопросов · {topics.length} тем
               </span>
 
               <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Итоговый тест A0
+                {course.finalTest.title}
               </h1>
               <p className="mt-3 text-base leading-relaxed text-foreground/65">
-                Проверь, как усвоен весь курс A0: {A0_FINAL_TEST_LENGTH} случайных вопросов, по два
-                из каждой темы и ещё один из случайной темы. Варианты ответа каждый раз
-                перемешиваются. В конце — результат по темам и разбор ошибок со ссылками на уроки.
+                {formatTemplate(course.finalTest.intro, { length: FINAL_TEST_LENGTH, topics: topics.length })}
               </p>
 
               <p className="mt-4 text-xs leading-relaxed text-foreground/45">
-                Вопросы берутся из мини-тестов всех {A0_FINAL_TEST_TOPICS.length} уроков (всего —{" "}
-                {A0_FINAL_TEST_BANK_SIZE}): {A0_FINAL_TEST_TOPICS.map((topic) => topic.topicTitle).join(" · ")}.
+                Вопросы берутся из мини-тестов всех {topics.length} уроков (всего —{" "}
+                {course.finalTestBankSize}): {topics.map((topic) => topic.topicTitle).join(" · ")}.
               </p>
 
               {lastResult && (
@@ -214,8 +217,8 @@ export default function A0FinalTest() {
                 <button type="button" onClick={startTest} className={primaryButtonClass}>
                   {lastResult ? "Пройти ещё раз" : "Начать тест"}
                 </button>
-                <Link href="/a0" className={secondaryButtonClass}>
-                  К темам A0
+                <Link href={base} className={secondaryButtonClass}>
+                  К темам {course.level}
                 </Link>
               </div>
 
@@ -324,10 +327,10 @@ export default function A0FinalTest() {
                   {summary.percent}% правильных ответов
                 </p>
                 <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-                  {A0_FINAL_TEST_LEVELS[summary.level].title}
+                  {levels[summary.level].title}
                 </h1>
                 <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-foreground/65 sm:text-base">
-                  {A0_FINAL_TEST_LEVELS[summary.level].description}
+                  {levels[summary.level].description}
                 </p>
               </div>
 
@@ -357,7 +360,7 @@ export default function A0FinalTest() {
                           </span>
                         ) : (
                           <Link
-                            href={`/a0/${row.lessonSlug}/lesson/`}
+                            href={`${base}/${row.lessonSlug}/lesson/`}
                             className="shrink-0 text-xs font-medium text-sky-700 underline decoration-sky-500/30 underline-offset-2 transition-colors hover:text-sky-800 dark:text-sky-300 dark:hover:text-sky-200"
                           >
                             Повторить
@@ -422,8 +425,8 @@ export default function A0FinalTest() {
                 <button type="button" onClick={startTest} className={primaryButtonClass}>
                   Пройти ещё раз
                 </button>
-                <Link href="/a0" className={secondaryButtonClass}>
-                  К темам A0
+                <Link href={base} className={secondaryButtonClass}>
+                  К темам {course.level}
                 </Link>
               </div>
 

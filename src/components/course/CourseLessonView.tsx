@@ -4,14 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import SpeakerIcon from "@/components/SpeakerIcon";
-import {
-  getA0Lesson,
-  type LessonBlock,
-  type LessonQuizQuestion,
-  type LessonTableRow,
-  type LessonTask,
-  type LessonTaskKind,
-} from "@/content/a0Lessons";
+import type {
+  CourseConfig,
+  LessonBlock,
+  LessonQuizQuestion,
+  LessonTableRow,
+  LessonTask,
+  LessonTaskKind,
+} from "@/content/courseTypes";
+import { getCourseLesson } from "@/lib/course";
 import {
   SKIP_STEP_ID,
   progressKey,
@@ -372,8 +373,9 @@ function TaskCard({
   );
 }
 
-export default function A0LessonView({ slug }: { slug: string }) {
-  const lesson = getA0Lesson(slug);
+export default function CourseLessonView({ course, slug }: { course: CourseConfig; slug: string }) {
+  const lesson = getCourseLesson(course, slug);
+  const base = `/${course.id}`;
   const { user } = useAuth();
   const { marks, loaded, setStep } = useLearningProgress();
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -409,22 +411,22 @@ export default function A0LessonView({ slug }: { slug: string }) {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-6 sm:px-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href={`/a0/${lesson.slug}`}
+            href={`${base}/${lesson.slug}`}
             className="inline-flex items-center gap-2 text-sm text-foreground/60 transition-colors hover:text-foreground"
           >
             <span aria-hidden="true">←</span> Чек-лист темы
           </Link>
           <Link
-            href="/a0"
+            href={base}
             className="text-sm text-foreground/50 transition-colors hover:text-foreground"
           >
-            Все темы A0
+            Все темы {course.level}
           </Link>
         </header>
 
         <div className="py-8 sm:py-10">
           <span className="inline-flex items-center rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
-            Уровень A0 · Урок · {lesson.sections.length} разделов
+            Уровень {course.level} · Урок · {lesson.sections.length} разделов
           </span>
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{lesson.title}</h1>
           <p className="mt-3 text-sm leading-relaxed text-foreground/65 sm:text-base">
@@ -578,16 +580,16 @@ export default function A0LessonView({ slug }: { slug: string }) {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-5">
           <Link
-            href={`/a0/${lesson.slug}`}
+            href={`${base}/${lesson.slug}`}
             className="inline-flex items-center gap-2 text-sm text-foreground/65 transition-colors hover:text-foreground"
           >
             <span aria-hidden="true">←</span> Вернуться к чек-листу темы
           </Link>
           <Link
-            href="/a0"
+            href={base}
             className="inline-flex items-center gap-2 text-sm text-foreground/65 transition-colors hover:text-foreground"
           >
-            Все темы A0 <span aria-hidden="true">→</span>
+            Все темы {course.level} <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

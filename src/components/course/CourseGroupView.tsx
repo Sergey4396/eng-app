@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import A0ProgressBar from "@/components/A0ProgressBar";
+import ProgressBar from "@/components/course/ProgressBar";
 import { useAuth } from "@/components/AuthProvider";
-import { A0_GROUPS, getA0Group } from "@/content/a0";
-import { getDictionaryTopicsForA0Group } from "@/content/a0Dictionary";
-import { getA0Lesson } from "@/content/a0Lessons";
+import type { CourseConfig } from "@/content/courseTypes";
+import { getCourseGroup, getCourseLesson, getDictionaryTopicsForGroup } from "@/lib/course";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import {
   SKIP_STEP_ID,
@@ -45,19 +44,20 @@ const CHOICES: Choice[] = [
   },
 ];
 
-export default function A0GroupView({ slug }: { slug: string }) {
+export default function CourseGroupView({ course, slug }: { course: CourseConfig; slug: string }) {
   const { user } = useAuth();
   const { marks, loaded, setConfidence } = useChecklistProgress();
   const { marks: learnMarks, loaded: learnLoaded } = useLearningProgress();
-  const group = getA0Group(slug);
+  const group = getCourseGroup(course, slug);
+  const base = `/${course.id}`;
 
   if (!group) {
     return null;
   }
 
-  const groupIndex = A0_GROUPS.findIndex((item) => item.slug === group.slug);
-  const prev = A0_GROUPS[groupIndex - 1];
-  const next = A0_GROUPS[groupIndex + 1];
+  const groupIndex = course.groups.findIndex((item) => item.slug === group.slug);
+  const prev = course.groups[groupIndex - 1];
+  const next = course.groups[groupIndex + 1];
 
   const counts = countMarks(
     marks,
@@ -65,8 +65,8 @@ export default function A0GroupView({ slug }: { slug: string }) {
   );
 
   // Урок по теме (если уже готов) и прогресс по его практическим заданиям.
-  const lesson = getA0Lesson(group.slug);
-  const dictionaryTopics = getDictionaryTopicsForA0Group(group.slug);
+  const lesson = getCourseLesson(course, group.slug);
+  const dictionaryTopics = getDictionaryTopicsForGroup(course, group.slug);
   let materialTotal = 0;
   let materialDone = 0;
   let materialsSkipped = 0;
@@ -96,19 +96,19 @@ export default function A0GroupView({ slug }: { slug: string }) {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-6 sm:px-6">
         <header className="flex items-center justify-between gap-3">
           <Link
-            href="/a0"
+            href={base}
             className="inline-flex items-center gap-2 text-sm text-foreground/60 transition-colors hover:text-foreground"
           >
-            <span aria-hidden="true">←</span> Все темы A0
+            <span aria-hidden="true">←</span> Все темы {course.level}
           </Link>
           <span className="text-xs text-foreground/45">
-            Тема {groupIndex + 1} из {A0_GROUPS.length}
+            Тема {groupIndex + 1} из {course.groups.length}
           </span>
         </header>
 
         <div className="py-8 sm:py-10">
           <span className="inline-flex items-center rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
-            Уровень A0 · Тема {groupIndex + 1}
+            Уровень {course.level} · Тема {groupIndex + 1}
           </span>
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{group.title}</h1>
@@ -127,7 +127,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
                 </p>
               </div>
               <Link
-                href={`/a0/${group.slug}/lesson/`}
+                href={`${base}/${group.slug}/lesson/`}
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
               >
                 Начать урок <span aria-hidden="true">→</span>
@@ -144,7 +144,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
                 Твёрдо: {counts.solid} · Не твёрдо: {counts.soft} · Не знаю: {counts.unknown}
               </span>
             </div>
-            <A0ProgressBar counts={counts} className={`mt-3 ${loaded ? "" : "opacity-50"}`} />
+            <ProgressBar counts={counts} className={`mt-3 ${loaded ? "" : "opacity-50"}`} />
 
             {showMaterialsSummary && (
               <div className="mt-4 border-t border-foreground/10 pt-3">
@@ -171,7 +171,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
 
           {dictionaryTopics.length > 0 && (
             <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-foreground/55">
-              <span>Слова по теме в «Словаре A0»:</span>
+              <span>Слова по теме в «Словаре {course.level}»:</span>
               {dictionaryTopics.map((topic, index) => (
                 <span key={topic.slug} className="inline-flex items-center gap-2">
                   {index > 0 && (
@@ -180,7 +180,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
                     </span>
                   )}
                   <Link
-                    href={`/a0/dictionary/#topic-${topic.slug}`}
+                    href={`${base}/dictionary/#topic-${topic.slug}`}
                     className="font-medium text-sky-700 underline decoration-sky-500/30 underline-offset-2 transition-colors hover:text-sky-800 dark:text-sky-300 dark:hover:text-sky-200"
                   >
                     {topic.title}{" "}
@@ -249,7 +249,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
                       {lesson && (
                         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-foreground/10 pt-3">
                           <Link
-                            href={`/a0/${group.slug}/lesson/#${item.id}`}
+                            href={`${base}/${group.slug}/lesson/#${item.id}`}
                             className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/[0.03] px-3 py-1.5 text-xs font-medium text-foreground/75 transition-colors hover:border-foreground/30 hover:bg-foreground/[0.06]"
                           >
                             Как выучить <span aria-hidden="true">→</span>
@@ -288,7 +288,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
           <nav className="mt-7 flex flex-col gap-3 border-t border-foreground/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
             {prev ? (
               <Link
-                href={`/a0/${prev.slug}`}
+                href={`${base}/${prev.slug}`}
                 className="inline-flex items-center gap-2 text-sm text-foreground/65 transition-colors hover:text-foreground"
               >
                 <span aria-hidden="true">←</span> {prev.title}
@@ -298,7 +298,7 @@ export default function A0GroupView({ slug }: { slug: string }) {
             )}
             {next ? (
               <Link
-                href={`/a0/${next.slug}`}
+                href={`${base}/${next.slug}`}
                 className="inline-flex items-center gap-2 text-sm text-foreground/65 transition-colors hover:text-foreground sm:ml-auto"
               >
                 {next.title} <span aria-hidden="true">→</span>

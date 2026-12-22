@@ -1,6 +1,6 @@
 import type { ChecklistCounts } from "@/lib/checklist";
 
-export default function A0ProgressBar({
+export default function ProgressBar({
   counts,
   className = "",
 }: {

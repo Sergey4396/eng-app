@@ -1,25 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import A0ProgressBar from "@/components/A0ProgressBar";
-import { A0_GROUPS, A0_TOTAL_ITEMS } from "@/content/a0";
-import { DICTIONARY_TOPICS, DICTIONARY_TOTAL_WORDS } from "@/content/a0Dictionary";
-import { getA0Lesson } from "@/content/a0Lessons";
+import ProgressBar from "@/components/course/ProgressBar";
+import { formatTemplate, type CourseConfig } from "@/content/courseTypes";
 import { useChecklistProgress } from "@/hooks/useChecklistProgress";
 import { useLearningProgress } from "@/hooks/useLearningProgress";
-import { getA0ContinueTarget, getA0CourseProgress } from "@/lib/a0CourseProgress";
-import { A0_FINAL_TEST_LENGTH } from "@/lib/a0FinalTest";
+import {
+  FINAL_TEST_LENGTH,
+  getCourseContinueTarget,
+  getCourseProgress,
+} from "@/lib/course";
 import { countMarks } from "@/lib/checklist";
 
-export default function A0Hub() {
+export default function CourseHub({ course }: { course: CourseConfig }) {
   const { marks, loaded } = useChecklistProgress();
   const { marks: learnMarks, loaded: learnLoaded } = useLearningProgress();
-  const progress = getA0CourseProgress(marks, learnMarks);
-  const continueTarget = getA0ContinueTarget(marks, learnMarks, progress);
+  const progress = getCourseProgress(course, marks, learnMarks);
+  const continueTarget = getCourseContinueTarget(course, marks, learnMarks, progress);
   const lessonsPercent =
     progress.lessons.totalTasks > 0
       ? (progress.lessons.doneTasks / progress.lessons.totalTasks) * 100
       : 0;
+  const base = `/${course.id}`;
 
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
@@ -29,28 +31,31 @@ export default function A0Hub() {
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-6 sm:px-6">
-        <header>
+        <header className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-sm text-foreground/60 transition-colors hover:text-foreground"
           >
             <span aria-hidden="true">←</span> На главную
           </Link>
+          <Link
+            href={course.related.href}
+            className="text-sm text-foreground/50 transition-colors hover:text-foreground"
+          >
+            {course.related.label}
+          </Link>
         </header>
 
         <div className="py-8 sm:py-10">
           <span className="inline-flex items-center rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/60">
-            Уровень A0 · с нуля
+            {course.hub.eyebrow}
           </span>
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-            Английский с нуля: что нужно знать на уровне A0
+            {course.hub.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-foreground/65 sm:text-base">
-            A0 — старт с полного нуля: алфавит, чтение, первые слова и самые простые фразы.
-            Здесь {A0_GROUPS.length} тем и {A0_TOTAL_ITEMS} пунктов. Открывай тему и честно
-            отмечай каждый пункт: «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю». Возвращайся
-            к списку, когда что-то подтянется.
+            {formatTemplate(course.hub.intro, { groups: course.groups.length, items: course.totalItems })}
           </p>
 
           <section className="mt-7 rounded-3xl border border-foreground/10 bg-background/80 p-5 shadow-xl shadow-foreground/[0.04] backdrop-blur sm:p-6">
@@ -71,7 +76,7 @@ export default function A0Hub() {
                     из {progress.checklist.total}
                   </span>
                 </div>
-                <A0ProgressBar
+                <ProgressBar
                   counts={progress.checklist}
                   className={`mt-2 h-1.5 ${loaded ? "" : "opacity-50"}`}
                 />
@@ -184,7 +189,7 @@ export default function A0Hub() {
                 </Link>
               ) : (
                 <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.07] px-4 py-3.5 text-sm font-medium text-emerald-800 dark:text-emerald-200">
-                  Курс A0 пройден: все уроки, словарь и чек-лист — на твёрдую. Отличная работа!
+                  {course.hub.completeMessage}
                 </div>
               )}
             </div>
@@ -192,18 +197,17 @@ export default function A0Hub() {
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link
-              href="/a0/test"
+              href={`${base}/test`}
               className="group flex flex-col rounded-2xl border border-violet-500/25 bg-violet-500/[0.06] p-5 transition-colors hover:border-violet-500/45 hover:bg-violet-500/[0.09]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-semibold">Итоговый тест A0</h2>
+                <h2 className="text-base font-semibold">{course.finalTest.title}</h2>
                 <span className="rounded-full border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[10px] font-medium text-violet-700 dark:text-violet-300">
-                  {A0_FINAL_TEST_LENGTH} вопросов
+                  {FINAL_TEST_LENGTH} вопросов
                 </span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/60">
-                Случайные вопросы из всех {A0_GROUPS.length} уроков: результат по темам и разбор
-                ошибок. Вопросы и варианты каждый раз новые.
+                {formatTemplate(course.hub.finalTestCardText, { lessons: course.groups.length })}
               </p>
               <span className="mt-auto pt-4 text-sm font-medium text-foreground/70 transition-transform group-hover:translate-x-0.5">
                 Пройти тест →
@@ -211,18 +215,17 @@ export default function A0Hub() {
             </Link>
 
             <Link
-              href="/a0/dictionary"
+              href={`${base}/dictionary`}
               className="group flex flex-col rounded-2xl border border-sky-500/25 bg-sky-500/[0.06] p-5 transition-colors hover:border-sky-500/45 hover:bg-sky-500/[0.09]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-semibold">Словарь A0</h2>
+                <h2 className="text-base font-semibold">Словарь {course.level}</h2>
                 <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-300">
-                  {DICTIONARY_TOTAL_WORDS} слов · {DICTIONARY_TOPICS.length} тем
+                  {course.dictionaryTotalWords} слов · {course.dictionaryTopics.length} тем
                 </span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/60">
-                Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю твёрдо», «Знаю, но не
-                твёрдо» или «Не знаю» и повторяй то, в чём ещё не уверен(а).
+                {course.hub.dictionaryCardText}
               </p>
               <span className="mt-auto pt-4 text-sm font-medium text-foreground/70 transition-transform group-hover:translate-x-0.5">
                 Открыть словарь →
@@ -233,11 +236,11 @@ export default function A0Hub() {
           <div className="mt-8 flex items-baseline justify-between gap-3">
             <h2 className="text-base font-semibold">Темы курса</h2>
             <span className="text-xs text-foreground/50">
-              {A0_GROUPS.length} тем · {A0_TOTAL_ITEMS} пунктов
+              {course.groups.length} тем · {course.totalItems} пунктов
             </span>
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {A0_GROUPS.map((group, index) => {
+            {course.groups.map((group, index) => {
               const counts = countMarks(
                 marks,
                 group.items.map((item) => item.id),
@@ -245,7 +248,7 @@ export default function A0Hub() {
               return (
                 <Link
                   key={group.slug}
-                  href={`/a0/${group.slug}`}
+                  href={`${base}/${group.slug}`}
                   className="group flex flex-col rounded-2xl border border-foreground/10 bg-background/70 p-5 transition-colors hover:border-foreground/25 hover:bg-foreground/[0.03]"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -253,7 +256,7 @@ export default function A0Hub() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div className="flex items-center gap-1.5">
-                      {getA0Lesson(group.slug) && (
+                      {course.lessons[group.slug] && (
                         <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-300">
                           Урок
                         </span>
@@ -270,7 +273,7 @@ export default function A0Hub() {
                   </p>
 
                   <div className="mt-auto pt-4">
-                    <A0ProgressBar counts={counts} className="h-1.5" />
+                    <ProgressBar counts={counts} className="h-1.5" />
                     <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
                       <span className="text-foreground/50">
                         {counts.marked > 0

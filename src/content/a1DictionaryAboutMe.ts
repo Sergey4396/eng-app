@@ -7,7 +7,6 @@ export const ABOUT_ME_TOPIC: DictionaryTopicData = {
   title: "Обо мне",
   description: "Имя и возраст, характер и личные качества, умения и увлечения — слова для рассказа о себе.",
   words: [
-    word("surname", "surname", "/ˈsɜːneɪm/", "фамилия", "My surname is Ivanova.", "Моя фамилия — Иванова.", "в Америке чаще говорят last name"),
     word("have-got", "have got", "/hæv ˈɡɒt/", "иметь, у меня есть", "I have got a bike. She has got a cat.", "У меня есть велосипед. У неё есть кошка.", "в вопросах и отрицаниях: Have you got…? I haven't got…"),
     word("can", "can", "/kæn/", "мочь, уметь", "I can swim. Can you draw?", "Я умею плавать. Ты умеешь рисовать?", "отрицание: can't /kɑːnt/"),
     word("age", "age", "/eɪdʒ/", "возраст", "We are the same age.", "Мы одного возраста."),
@@ -31,6 +30,7 @@ export const ABOUT_ME_TOPIC: DictionaryTopicData = {
     word("cheerful", "cheerful", "/ˈtʃɪəfl/", "жизнерадостный, весёлый", "My sister is always cheerful.", "Моя сестра всегда жизнерадостная."),
     word("hard-working", "hard-working", "/ˌhɑːd ˈwɜːkɪŋ/", "трудолюбивый", "Tom is hard-working. He studies every day.", "Том трудолюбивый. Он учится каждый день."),
     word("quiet", "quiet", "/ˈkwaɪət/", "тихий, спокойный", "I'm a quiet person.", "Я тихий человек."),
+    word("easy-going", "easy-going", "/ˌiːzi ˈɡəʊɪŋ/", "лёгкий на подъём, покладистый", "My uncle is easy-going. He never gets angry.", "Мой дядя покладистый. Он никогда не сердится."),
     word("serious", "serious", "/ˈsɪəriəs/", "серьёзный", "My brother is serious and calm.", "Мой брат серьёзный и спокойный."),
     word("creative", "creative", "/kriˈeɪtɪv/", "творческий, креативный", "My friend is creative. She draws and writes stories.", "Моя подруга творческая. Она рисует и пишет рассказы."),
     word("confident", "confident", "/ˈkɒnfɪdənt/", "уверенный в себе", "She is confident when she speaks English.", "Она уверена в себе, когда говорит по-английски."),

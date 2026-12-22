@@ -11,6 +11,7 @@ export const ABOUT_ME_TOPIC: DictionaryTopicData = {
     word("name", "name", "/neɪm/", "имя", "My name is Anna.", "Меня зовут Анна.", "«меня зовут» — my name is… или I'm…"),
     word("first-name", "first name", "/ˈfɜːst neɪm/", "имя (личное)", "My first name is Anna.", "Моё имя — Анна."),
     word("last-name", "last name", "/ˈlɑːst neɪm/", "фамилия", "Her last name is Brown.", "Её фамилия — Браун.", "BrE: surname /ˈsɜːneɪm/"),
+    word("surname", "surname", "/ˈsɜːneɪm/", "фамилия (BrE)", "My surname is Ivanova.", "Моя фамилия — Иванова.", "то же, что last name; в America чаще говорят last name"),
     word("full-name", "full name", "/fʊl ˈneɪm/", "полное имя (имя и фамилия)", "My full name is Anna Brown.", "Моё полное имя — Анна Браун."),
     word("whats-your-name", "What's your name?", "/wɒts jɔː ˈneɪm/", "Как тебя/вас зовут?", "— What's your name? — I'm Tom.", "— Как тебя зовут? — Я Том."),
     word("my-name-is", "My name is…", "/maɪ ˈneɪm ɪz/", "Меня зовут…", "My name is Anna. I'm from Moscow.", "Меня зовут Анна. Я из Москвы.", "вместо имени можно просто сказать I'm Anna."),

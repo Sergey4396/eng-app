@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Условия: if…».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const IF_CONDITIONS_TOPIC: DictionaryTopicData = {
+  slug: "if-conditions",
+  title: "Условия: if…",
+  description: "Слова и фразы об условиях и последствиях: if, heat, melt, miss the bus, warn, that's why и другие.",
+  words: [
+    word("if", "if", "/ɪf/", "если", "If it rains, I will take an umbrella.", "Если пойдёт дождь, я возьму зонт.", "после if в условии — Present Simple, без will: If it rains… (не If it will rain…)"),
+    word("conditional", "conditional", "/kənˈdɪʃənl/", "условное предложение", "This is a first conditional: If you study, you will pass the test.", "Это первое условное предложение: если будешь учиться, сдашь тест.", "zero conditional — о том, что верно всегда; first conditional — о будущем"),
+    word("condition", "condition", "/kənˈdɪʃn/", "условие", "One condition: you must be home by nine.", "Одно условие: ты должен быть дома к девяти."),
+    word("result", "result", "/rɪˈzʌlt/", "результат", "If you heat ice, the result is water.", "Если нагреть лёд, результат — вода."),
+    word("cause", "cause", "/kɔːz/", "причина", "What is the cause of the problem?", "В чём причина проблемы?"),
+    word("heat", "heat", "/hiːt/", "нагревать", "If you heat water, it boils.", "Если нагреть воду, она закипает.", "heat — нагревать (глагол); hot — горячий (прилагательное)"),
+    word("melt", "melt", "/melt/", "таять, плавиться", "The snow melts in spring.", "Снег тает весной."),
+    word("freeze", "freeze", "/friːz/", "замерзать, замораживать", "Water freezes at zero degrees.", "Вода замерзает при нуле градусов.", "три формы: freeze — froze — frozen"),
+    word("ice", "ice", "/aɪs/", "лёд", "Ice melts when it is warm.", "Лёд тает, когда тепло.", "неисчисляемое: some ice, a piece of ice"),
+    word("steam", "steam", "/stiːm/", "пар", "When water boils, it turns into steam.", "Когда вода кипит, она превращается в пар."),
+    word("miss-the-bus", "miss the bus", "/ˌmɪs ðə ˈbʌs/", "опоздать на автобус, пропустить автобус", "If you don't hurry, you will miss the bus.", "Если не поторопишься, ты опоздаешь на автобус."),
+    word("pass-the-test", "pass the test", "/ˌpɑːs ðə ˈtest/", "сдать тест", "If you study, you will pass the test.", "Если будешь учиться, ты сдашь тест.", "антоним: fail the test — провалить тест"),
+    word("fail", "fail", "/feɪl/", "провалить, не сдать", "If you don't study, you will fail the test.", "Если не будешь учиться, ты провалишь тест.", "fail — не сдать, провалить; pass — сдать"),
+    word("warn", "warn", "/wɔːn/", "предупреждать", "I warn you: if you are late, I will go without you.", "Я предупреждаю тебя: если опоздаешь, я уйду без тебя.", "warn somebody about something — предупреждать кого-то о чём-то"),
+    word("warning", "warning", "/ˈwɔːnɪŋ/", "предупреждение", "He didn't listen to my warning and got wet.", "Он не послушал моего предупреждения и промок."),
+    word("thats-why", "that's why", "/ˌðæts ˈwaɪ/", "вот почему", "It's raining. That's why I have an umbrella.", "Идёт дождь. Вот почему у меня зонт.", "that's why = that is why — связывает причину и результат"),
+    word("so", "so", "/səʊ/", "поэтому, так что", "It was raining, so we stayed at home.", "Шёл дождь, поэтому мы остались дома.", "перед so обычно ставится запятая"),
+    word("what-if", "what if", "/ˌwɒt ˈɪf/", "а что если", "What if it rains tomorrow?", "А что, если завтра пойдёт дождь?", "после what if — Present Simple, без will"),
+    word("if-you-like", "if you like", "/ɪf ju ˈlaɪk/", "если хочешь", "If you like, I will help you with your homework.", "Если хочешь, я помогу тебе с домашним заданием."),
+    word("it-depends", "it depends", "/ɪt dɪˈpendz/", "зависит (от обстоятельств)", "— Are you coming? — It depends on the weather.", "— Ты идёшь? — Зависит от погоды."),
+    word("depend-on", "depend on", "/dɪˈpend ɒn/", "зависеть от", "Our plans depend on the weather.", "Наши планы зависят от погоды.", "после on — существительное или глагол с -ing"),
+    word("hurry", "hurry", "/ˈhʌri/", "торопиться, спешить", "Hurry up! The film starts in five minutes.", "Поторопись! Фильм начинается через пять минут.", "hurry up — торопиться, спешить"),
+    word("get-wet", "get wet", "/ˌɡet ˈwet/", "промокнуть", "If you don't take an umbrella, you will get wet.", "Если не возьмёшь зонт, ты промокнешь.", "wet — мокрый; get wet — становиться мокрым"),
+    word("cancel", "cancel", "/ˈkænsl/", "отменять", "If it rains, they will cancel the match.", "Если пойдёт дождь, они отменят матч.", "BrE: cancelled, cancelling (удвоение l)"),
+    word("match", "match", "/mætʃ/", "матч, соревнование", "The football match starts at five.", "Футбольный матч начинается в пять.", "множественное число: matches"),
+    word("prepare", "prepare", "/prɪˈpeə/", "готовиться, подготавливать", "If you prepare for the test, you will pass it.", "Если подготовишься к тесту, ты его сдашь.", "prepare for something — готовиться к чему-то"),
+    word("revise", "revise", "/rɪˈvaɪz/", "повторять (изученное)", "If you revise every day, you will remember more.", "Если будешь повторять каждый день, запомнишь больше.", "BrE: revise — повторять; AmE: review"),
+    word("get-hurt", "get hurt", "/ɡet ˈhɜːt/", "пострадать, получить травму", "If you jump from that wall, you will get hurt.", "Если прыгнешь с той стены, ты ушибёшься.", "hurt — hurt — hurt (форма не меняется)"),
+    word("burn", "burn", "/bɜːn/", "обжигать, обжигаться", "Be careful! Hot water can burn your hand.", "Осторожно! Кипяток может обжечь руку.", "BrE: burn — burnt — burnt"),
+    word("in-case", "in case", "/ɪn ˈkeɪs/", "на случай если", "Take an umbrella in case it rains.", "Возьми зонт на случай, если пойдёт дождь.", "после in case — Present Simple, без will"),
+  ],
+};

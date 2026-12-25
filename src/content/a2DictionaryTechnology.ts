@@ -1,0 +1,43 @@
+// Словарь A2 · Тема «Технологии в жизни».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const TECHNOLOGY_TOPIC: DictionaryTopicData = {
+  slug: "technology",
+  title: "Технологии в жизни",
+  description: "Гаджеты и устройства, интернет и соцсети, действия онлайн и вежливые просьбы о помощи с техникой.",
+  words: [
+    word("smartphone", "smartphone", "/ˈsmɑːtfəʊn/", "смартфон", "I use my smartphone to read messages.", "Я пользуюсь смартфоном, чтобы читать сообщения.", "smart — умный, phone — телефон"),
+    word("laptop", "laptop", "/ˈlæptɒp/", "ноутбук", "My laptop is on my desk.", "Мой ноутбук на письменном столе.", "lap — колени, top — верх"),
+    word("tablet", "tablet", "/ˈtæblət/", "планшет", "We draw pictures on the tablet.", "Мы рисуем картинки на планшете."),
+    word("smartwatch", "smartwatch", "/ˈsmɑːtwɒtʃ/", "умные часы", "My smartwatch shows the time and messages.", "Мои умные часы показывают время и сообщения."),
+    word("headphones", "headphones", "/ˈhedfəʊnz/", "наушники", "I listen to music with my headphones.", "Я слушаю музыку в наушниках.", "всегда во множественном числе: a pair of headphones"),
+    word("charger", "charger", "/ˈtʃɑːdʒə/", "зарядное устройство", "Where is my charger? The battery is low.", "Где моё зарядное устройство? Батарея почти пустая.", "charge — заряжать"),
+    word("screen", "screen", "/skriːn/", "экран", "Don't watch the screen for a long time.", "Не смотри в экран долго."),
+    word("keyboard", "keyboard", "/ˈkiːbɔːd/", "клавиатура", "I type my homework on the keyboard.", "Я печатаю домашнюю работу на клавиатуре.", "key — клавиша; board — доска"),
+    word("battery", "battery", "/ˈbætəri/", "батарея, аккумулятор", "My phone's battery is low.", "У телефона садится батарея.", "мн. ч.: batteries /ˈbætəriz/"),
+    word("device", "device", "/dɪˈvaɪs/", "устройство, прибор", "A tablet is a device for work and games.", "Планшет — это устройство для работы и игр."),
+    word("wifi", "wifi", "/ˈwaɪ faɪ/", "Wi-Fi, беспроводной интернет", "The wifi at school is fast.", "В школе быстрый Wi-Fi.", "пишется также Wi-Fi; неисчисляемое: The wifi is slow."),
+    word("internet", "internet", "/ˈɪntənet/", "интернет", "I search for information on the internet.", "Я ищу информацию в интернете.", "без артикля: on the internet"),
+    word("online", "online", "/ˌɒnˈlaɪn/", "онлайн, в сети", "We have lessons online on Mondays.", "По понедельникам у нас уроки онлайн.", "go online — выходить в сеть"),
+    word("website", "website", "/ˈwebsaɪt/", "сайт", "This website has free games for children.", "На этом сайте есть бесплатные игры для детей."),
+    word("app", "app", "/æp/", "приложение", "This app helps me learn English.", "Это приложение помогает мне учить английский.", "сокращение от application /ˌæplɪˈkeɪʃn/; an app"),
+    word("password", "password", "/ˈpɑːswɜːd/", "пароль", "Never tell anyone your password.", "Никогда никому не говори свой пароль."),
+    word("message", "message", "/ˈmesɪdʒ/", "сообщение", "I got a message from my friend.", "Я получил сообщение от друга.", "send a message — отправить сообщение"),
+    word("video", "video", "/ˈvɪdiəʊ/", "видео", "We watched a funny video about cats.", "Мы посмотрели смешное видео о кошках.", "мн. ч.: videos /ˈvɪdiəʊz/"),
+    word("social-media", "social media", "/ˌsəʊʃl ˈmiːdiə/", "социальные сети", "My sister spends a lot of time on social media.", "Моя сестра проводит много времени в социальных сетях.", "неисчисляемое: on social media (без a)"),
+    word("stranger", "stranger", "/ˈstreɪndʒə/", "незнакомец", "Don't send photos to strangers online.", "Не отправляй фотографии незнакомцам в интернете."),
+    word("download", "download", "/ˌdaʊnˈləʊd/", "скачивать", "I download music to my phone.", "Я скачиваю музыку в телефон.", "download something from a website"),
+    word("upload", "upload", "/ˌʌpˈləʊd/", "загружать, выкладывать", "She uploads her drawings to the website.", "Она выкладывает свои рисунки на сайт."),
+    word("search", "search", "/sɜːtʃ/", "искать (в интернете)", "I search for recipes on the internet.", "Я ищу рецепты в интернете.", "search for — искать что-то"),
+    word("text", "text", "/tekst/", "писать сообщение, переписываться", "I text my friends every evening.", "Я переписываюсь с друзьями каждый вечер.", "text someone — написать кому-то: Text me later."),
+    word("delete", "delete", "/dɪˈliːt/", "удалять", "Please delete this photo.", "Пожалуйста, удали это фото."),
+    word("click", "click", "/klɪk/", "кликать, нажимать", "Click the link and open the video.", "Нажми на ссылку и открой видео.", "click on something — кликнуть по чему-то"),
+    word("log-in", "log in", "/ˌlɒɡ ˈɪn/", "входить (в аккаунт)", "Log in with your password, please.", "Войди, пожалуйста, со своим паролем.", "антоним: log out — выходить из аккаунта"),
+    word("plug-in", "plug in", "/ˌplʌɡ ˈɪn/", "включать в розетку", "Plug in the charger, please.", "Включи зарядку в розетку, пожалуйста.", "plug — вилка, розетка-штекер"),
+    word("turn-on", "turn on", "/ˌtɜːn ˈɒn/", "включать (прибор)", "Turn on the laptop, please.", "Включи ноутбук, пожалуйста.", "turn on the TV / the lights; местоимение в середине: turn it on"),
+    word("turn-off", "turn off", "/ˌtɜːn ˈɒf/", "выключать", "Turn off your phone in class.", "Выключай телефон на уроке.", "turn it off (не turn off it)"),
+    word("could-you", "Could you…?", "/kʊd juː/", "Не могли бы вы…?", "Could you send me the link, please?", "Не могли бы вы прислать мне ссылку?", "вежливее, чем Can you…? После Could you — глагол без to"),
+    word("can-you-help-me-with", "Can you help me with…?", "/kən juː ˈhelp miː wɪð/", "Ты можешь помочь мне с…?", "Can you help me with my new tablet?", "Ты можешь помочь мне с моим новым планшетом?", "help me with + существительное: help me with the wifi"),
+  ],
+};

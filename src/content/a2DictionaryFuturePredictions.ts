@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Предсказания и обещания» (future-predictions).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const FUTURE_PREDICTIONS_TOPIC: DictionaryTopicData = {
+  slug: "future-predictions",
+  title: "Предсказания и обещания",
+  description: "Говорим о будущем: предсказываем, обещаем и предлагаем помощь с will / won't, а также слова о жизни через 20 лет.",
+  words: [
+    word("will", "will", "/wɪl/", "вспомогательный глагол будущего времени", "I will help you with your homework.", "Я помогу тебе с уроками.", "will + начальная форма глагола; сокращение 'll: I'll, she'll"),
+    word("wont", "won't", "/wəʊnt/", "не буду; не будет", "She won't be late.", "Она не опоздает.", "won't = will not"),
+    word("ill", "I'll", "/aɪl/", "я буду; я (сделаю)", "I'll call you tonight.", "Я позвоню тебе вечером.", "I'll = I will; подходит для обещаний и решений в момент речи"),
+    word("probably", "probably", "/ˈprɒbəbli/", "вероятно, наверное", "It will probably rain tomorrow.", "Завтра, наверное, будет дождь.", "с will ставится после will: will probably"),
+    word("definitely", "definitely", "/ˈdefɪnətli/", "определённо, точно", "I'll definitely come to your party.", "Я точно приду на твою вечеринку."),
+    word("certainly", "certainly", "/ˈsɜːtnli/", "конечно, несомненно", "She will certainly pass the test.", "Она несомненно сдаст тест."),
+    word("perhaps", "perhaps", "/pəˈhæps/", "возможно, может быть", "Perhaps it will snow tomorrow.", "Возможно, завтра пойдёт снег.", "обычно ставится в начале предложения"),
+    word("promise", "promise", "/ˈprɒmɪs/", "обещать; обещание", "I promise I'll call you.", "Обещаю, я позвоню тебе."),
+    word("offer", "offer", "/ˈɒfə/", "предлагать; предложение помощи", "He offered to carry my bag.", "Он предложил донести мою сумку."),
+    word("decision", "decision", "/dɪˈsɪʒn/", "решение", "It was a difficult decision.", "Это было трудное решение."),
+    word("predict", "predict", "/prɪˈdɪkt/", "предсказывать", "Can you predict the future?", "Ты можешь предсказать будущее?"),
+    word("prediction", "prediction", "/prɪˈdɪkʃn/", "предсказание, прогноз", "My prediction is that cars will fly.", "Моё предсказание — машины будут летать."),
+    word("robot", "robot", "/ˈrəʊbɒt/", "робот", "Robots will help us at home.", "Роботы будут помогать нам дома."),
+    word("space", "space", "/speɪs/", "космос", "People will travel to space more often.", "Люди будут чаще летать в космос."),
+    word("spaceship", "spaceship", "/ˈspeɪsʃɪp/", "космический корабль", "In 2050, spaceships will take tourists to the Moon.", "В 2050 году космические корабли будут возить туристов на Луну."),
+    word("in-20-years", "in 20 years", "/ɪn ˈtwenti jɪəz/", "через 20 лет", "In 20 years, schools will be online.", "Через 20 лет школы будут онлайн."),
+    word("i-think", "I think…", "/aɪ ˈθɪŋk/", "Я думаю, (что)…", "I think people will live longer.", "Я думаю, люди будут жить дольше."),
+    word("i-dont-think", "I don't think…", "/aɪ ˈdəʊnt θɪŋk/", "Я не думаю, что…", "I don't think he'll win.", "Я не думаю, что он выиграет.", "после I don't think глагол с will стоит в утвердительной форме: I don't think he will win"),
+    word("dont-worry", "Don't worry", "/ˌdəʊnt ˈwʌri/", "Не волнуйся", "Don't worry, I'll help you.", "Не волнуйся, я тебе помогу."),
+    word("ill-help-you", "I'll help you", "/aɪl ˈhelp ju/", "Я тебе помогу", "Don't worry, I'll help you with the bags.", "Не волнуйся, я помогу тебе с сумками."),
+    word("ill-answer-it", "I'll answer it", "/aɪl ˈɑːnsər ɪt/", "Я отвечу (на звонок)", "— The phone is ringing! — I'll answer it.", "— Телефон звонит! — Я отвечу."),
+    word("ill-carry-it", "I'll carry it", "/aɪl ˈkæri ɪt/", "Я донесу это", "— This box is heavy. — I'll carry it.", "— Эта коробка тяжёлая. — Я донесу её."),
+    word("flying-car", "flying car", "/ˌflaɪɪŋ ˈkɑː/", "летающий автомобиль", "In the future, people will drive flying cars.", "В будущем люди будут ездить на летающих автомобилях."),
+    word("online-school", "online school", "/ˌɒnlaɪn ˈskuːl/", "онлайн-школа", "Online schools will be very popular.", "Онлайн-школы будут очень популярны."),
+    word("it-will-rain", "it will rain", "/ɪt wɪl ˈreɪn/", "будет дождь, пойдёт дождь", "I think it will rain tomorrow.", "Я думаю, завтра будет дождь.", "о погоде: it will rain / it will snow / it will be cold"),
+    word("wont-be-late", "won't be late", "/ˌwəʊnt bi ˈleɪt/", "не опоздает", "Dad won't be late today.", "Папа сегодня не опоздает."),
+    word("yes-i-will", "Yes, I will.", "/ˌjes aɪ ˈwɪl/", "Да, буду; да, сделаю", "— Will you come to my party? — Yes, I will.", "— Ты придёшь на мою вечеринку? — Да, приду.", "краткий ответ на вопрос с will"),
+    word("no-i-wont", "No, I won't.", "/ˌnəʊ aɪ ˈwəʊnt/", "Нет, не буду; нет, не сделаю", "— Will you help me? — No, I won't. I'm busy.", "— Ты мне поможешь? — Нет, не помогу. Я занят."),
+    word("will-you", "Will you…?", "/ˈwɪl ju/", "Ты …? (вопрос о будущем)", "Will you come to my party?", "Ты придёшь на мою вечеринку?", "в вопросе will ставится перед подлежащим"),
+    word("one-day", "one day", "/ˌwʌn ˈdeɪ/", "однажды, когда-нибудь", "One day, I will visit Japan.", "Когда-нибудь я поеду в Японию."),
+  ],
+};

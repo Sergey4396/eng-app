@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Сравниваем вещи».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const COMPARE_THINGS_TOPIC: DictionaryTopicData = {
+  slug: "compare-things",
+  title: "Сравниваем вещи",
+  description: "Слова и фразы для сравнения людей, предметов и городов: than, more, better, a bit, much, as…as и другие.",
+  words: [
+    word("comparative", "comparative", "/kəmˈpærətɪv/", "сравнительная степень", "The comparative of 'fast' is 'faster'.", "Сравнительная степень слова fast — faster.", "-er для коротких прилагательных, more — для длинных"),
+    word("than", "than", "/ðæn/", "чем (при сравнении)", "My brother is taller than me.", "Мой брат выше меня.", "после than — me, him, her, us, them"),
+    word("more", "more", "/mɔː/", "более (для длинных прилагательных)", "This book is more interesting than the film.", "Книга интереснее фильма.", "more + длинное прилагательное: more expensive, more beautiful"),
+    word("less", "less", "/les/", "менее", "This test is less difficult than the last one.", "Этот тест менее сложный, чем прошлый.", "антоним: more"),
+    word("better", "better", "/ˈbetə/", "лучше", "This film is better than that one.", "Этот фильм лучше того.", "сравнительная степень от good и well"),
+    word("worse", "worse", "/wɜːs/", "хуже", "The weather is worse today than yesterday.", "Погода сегодня хуже, чем вчера.", "сравнительная степень от bad; не путать с the worst"),
+    word("farther", "farther", "/ˈfɑːðə/", "дальше (о расстоянии)", "My friend lives farther from school than me.", "Мой друг живёт дальше от школы, чем я.", "farther — о расстоянии; further — дальше или «дополнительный»"),
+    word("further", "further", "/ˈfɜːðə/", "дальнейший, дополнительный", "If you have further questions, ask me.", "Если у тебя есть ещё вопросы, спрашивай.", "further information — дополнительная информация"),
+    word("a-bit", "a bit", "/ə ˈbɪt/", "немного", "This test is a bit easier than the last one.", "Этот тест немного легче прошлого.", "ставится перед сравнительной степенью: a bit bigger"),
+    word("a-lot", "a lot", "/ə ˈlɒt/", "намного, гораздо", "London is a lot bigger than my city.", "Лондон намного больше моего города.", "разговорный вариант much перед сравнительной степенью"),
+    word("much", "much", "/mʌtʃ/", "намного, гораздо", "This bag is much more expensive than that one.", "Эта сумка намного дороже той.", "much + сравнительная степень: much bigger"),
+    word("as-as", "as … as", "/əz … əz/", "такой же … как", "My room is as big as yours.", "Моя комната такая же большая, как твоя.", "между as и as — прилагательное в обычной форме: as big as"),
+    word("not-as-as", "not as … as", "/nɒt əz … əz/", "не такой … как", "This book isn't as interesting as the film.", "Книга не такая интересная, как фильм.", "= less … than: less interesting than the film"),
+    word("the-same-as", "the same as", "/ðə ˈseɪm əz/", "такой же, как", "My bag is the same size as yours.", "Моя сумка такого же размера, как твоя.", "после same всегда as, не than"),
+    word("compare", "compare", "/kəmˈpeə/", "сравнивать", "Compare these two photos and find five differences.", "Сравни эти две фотографии и найди пять различий.", "compare A with / to B — сравнивать A с B"),
+    word("comparison", "comparison", "/kəmˈpærɪsn/", "сравнение", "We use -er and more to make a comparison.", "Мы используем -er и more, чтобы образовать сравнение.", "in comparison with — по сравнению с"),
+    word("difference", "difference", "/ˈdɪfrəns/", "разница, различие", "What's the difference between these two bags?", "В чём разница между этими двумя сумками?", "difference between A and B; different from"),
+    word("heavy", "heavy", "/ˈhevi/", "тяжёлый", "This box is heavier than that one.", "Эта коробка тяжелее той.", "heavy → heavier (y → i + er)"),
+    word("wide", "wide", "/waɪd/", "широкий", "This road is wider than that one.", "Эта дорога шире той.", "антоним: narrow — узкий"),
+    word("narrow", "narrow", "/ˈnærəʊ/", "узкий", "The streets in the old town are narrow.", "Улицы в старом городе узкие.", "антоним: wide — широкий"),
+    word("deep", "deep", "/diːp/", "глубокий", "The sea is deeper here than near the beach.", "Море здесь глубже, чем у пляжа.", "антоним: shallow — мелкий"),
+    word("thick", "thick", "/θɪk/", "толстый", "This book is thicker than my dictionary.", "Эта книга толще моего словаря.", "антоним: thin — тонкий"),
+    word("thin", "thin", "/θɪn/", "тонкий, худой", "My old phone is thinner than this one.", "Мой старый телефон тоньше этого.", "thin → thinner (удвоение n)"),
+    word("soft", "soft", "/sɒft/", "мягкий", "This pillow is softer than that one.", "Эта подушка мягче той.", "антоним: hard — твёрдый"),
+    word("old-fashioned", "old-fashioned", "/ˌəʊld ˈfæʃnd/", "старомодный", "My coat is old-fashioned, but it's warmer than a new one.", "Моё пальто старомодное, но оно теплее нового.", "антоним: modern — современный"),
+    word("popular", "popular", "/ˈpɒpjələ/", "популярный", "Football is more popular than tennis in my school.", "Футбол популярнее тенниса в моей школе.", "popular → more popular"),
+    word("relaxing", "relaxing", "/rɪˈlæksɪŋ/", "расслабляющий, спокойный", "Reading is more relaxing than playing computer games.", "Чтение расслабляет больше, чем компьютерные игры.", "relax — расслабляться"),
+    word("useful", "useful", "/ˈjuːsfl/", "полезный", "This app is more useful than that one.", "Это приложение полезнее того.", "useful → more useful"),
+    word("safe", "safe", "/seɪf/", "безопасный", "This road is safer than that one.", "Эта дорога безопаснее той.", "safe → safer; safety — безопасность"),
+    word("similar", "similar", "/ˈsɪmələ/", "похожий", "My bike is similar to yours.", "Мой велосипед похож на твой.", "similar to — похожий на; антоним: different from"),
+  ],
+};

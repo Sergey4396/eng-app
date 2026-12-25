@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Опыт и достижения» (experiences).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const EXPERIENCES_TOPIC: DictionaryTopicData = {
+  slug: "experiences",
+  title: "Опыт и достижения",
+  description: "Слова для рассказа о жизненном опыте и успехах: Present Perfect, наречия ever, just, already, yet и лексика достижений.",
+  words: [
+    word("ever", "ever", "/ˈevə/", "когда-либо", "Have you ever been to London?", "Ты когда-нибудь бывал в Лондоне?", "в вопросах о жизненном опыте; стоит перед третьей формой глагола"),
+    word("just", "just", "/dʒʌst/", "только что", "I've just finished my lunch.", "Я только что закончил обедать.", "ставится между have / has и глаголом"),
+    word("already", "already", "/ɔːlˈredi/", "уже", "She has already done her homework.", "Она уже сделала уроки."),
+    word("yet", "yet", "/jet/", "уже (в вопросе); ещё (в отрицании)", "Have you seen this film yet?", "Ты уже видел этот фильм?", "ставится в конце вопроса или отрицания"),
+    word("not-yet", "not yet", "/ˌnɒt ˈjet/", "ещё нет, пока нет", "— Have you eaten? — Not yet.", "— Ты уже поел? — Ещё нет."),
+    word("abroad", "abroad", "/əˈbrɔːd/", "за границей, за рубеж", "My family has never been abroad.", "Моя семья никогда не была за границей.", "без артикля: go abroad, be abroad"),
+    word("foreign", "foreign", "/ˈfɒrən/", "иностранный", "I want to learn a foreign language.", "Я хочу выучить иностранный язык.", "g не читается: /ˈfɒrən/"),
+    word("experience", "experience", "/ɪkˈspɪəriəns/", "опыт", "Travel is a great experience.", "Путешествия — это замечательный опыт.", "опыт — неисчисляемое; a great experience — один яркий случай"),
+    word("achievement", "achievement", "/əˈtʃiːvmənt/", "достижение", "Winning the contest was a big achievement.", "Победа в конкурсе была большим достижением."),
+    word("success", "success", "/səkˈses/", "успех", "Her first concert was a success.", "Её первый концерт имел успех."),
+    word("successful", "successful", "/səkˈsesfl/", "успешный", "He is a successful young writer.", "Он успешный молодой писатель."),
+    word("try", "try", "/traɪ/", "пробовать", "Have you ever tried sushi?", "Ты когда-нибудь пробовал суши?"),
+    word("dream", "dream", "/driːm/", "мечта", "My dream is to visit Japan.", "Моя мечта — побывать в Японии."),
+    word("goal", "goal", "/ɡəʊl/", "цель", "My goal is to speak English well.", "Моя цель — хорошо говорить по-английски."),
+    word("win", "win", "/wɪn/", "выигрывать, побеждать", "Our team has won three games.", "Наша команда выиграла три игры.", "win — won — won"),
+    word("lose", "lose", "/luːz/", "проигрывать; терять", "I've lost my keys!", "Я потерял ключи!", "lose — lost — lost"),
+    word("so-far", "so far", "/ˌsəʊ ˈfɑː/", "пока, на данный момент", "So far, I've read five books this year.", "Пока что я прочитал пять книг в этом году."),
+    word("its-my-first-time", "it's my first time", "/ɪts maɪ ˈfɜːst taɪm/", "я делаю это впервые", "It's my first time on a plane.", "Я впервые лечу на самолёте."),
+    word("have-you-ever", "Have you ever…?", "/hæv ju ˈevə/", "Ты когда-нибудь…?", "Have you ever ridden a horse?", "Ты когда-нибудь катался на лошади?", "Have / Has + подлежащее + ever + третья форма глагола"),
+    word("ive-never", "I've never…", "/aɪv ˈnevə/", "Я никогда не…", "I've never eaten Thai food.", "Я никогда не ел тайскую еду.", "never ставится перед третьей формой глагола"),
+    word("ive-just", "I've just…", "/aɪv ˈdʒʌst/", "Я только что…", "I've just come home.", "Я только что пришёл домой."),
+    word("ive-already", "I've already…", "/aɪv ɔːlˈredi/", "Я уже…", "I've already packed my bag.", "Я уже собрал сумку."),
+    word("i-havent-yet", "I haven't… yet", "/aɪ ˈhævnt … jet/", "Я ещё не…", "I haven't finished my homework yet.", "Я ещё не закончил уроки."),
+    word("be-proud-of", "be proud of", "/bi ˈpraʊd əv/", "гордиться", "My parents are proud of me.", "Мои родители гордятся мной.", "proud of + кем / чем"),
+    word("take-part-in", "take part in", "/ˌteɪk ˈpɑːt ɪn/", "участвовать в", "I took part in a school competition.", "Я участвовал в школьном конкурсе."),
+    word("competition", "competition", "/ˌkɒmpəˈtɪʃn/", "соревнование, конкурс", "She won a drawing competition.", "Она победила в конкурсе рисунков."),
+    word("past-participle", "past participle", "/ˌpɑːst ˈpɑːtɪsɪpl/", "причастие прошедшего времени (третья форма)", "The past participle of 'write' is 'written'.", "Третья форма глагола write — written.", "V1 — V2 — V3: go — went — gone"),
+    word("been-to", "been to", "/ˈbiːn tə/", "побывать, съездить (и вернуться)", "I have been to Italy twice.", "Я дважды бывал в Италии.", "человек уже вернулся домой"),
+    word("gone-to", "gone to", "/ˈɡɒn tə/", "уехать (и ещё не вернуться)", "Tom has gone to Italy.", "Том уехал в Италию.", "его нет здесь — он ещё там"),
+    word("make-progress", "make progress", "/meɪk ˈprəʊɡres/", "делать успехи, продвигаться", "You are making great progress in English.", "Ты делаешь большие успехи в английском."),
+  ],
+};

@@ -84,7 +84,7 @@ export function task(
 
 // ---------- Описание курса для универсальных компонентов ----------
 
-export type CourseId = "a0" | "a1";
+export type CourseId = "a0" | "a1" | "a2";
 
 export type CourseItem = {
   id: string;
@@ -130,8 +130,8 @@ export type CourseConfig = {
     intro: string;
     levels: Record<FinalTestLevel, FinalTestLevelCopy>;
   };
-  /** Ссылка на соседний уровень (A0 ↔ A1). */
-  related: { href: string; label: string };
+  /** Ссылки на соседние уровни (A1 → A2, A2 → A1 и т. п.). */
+  related: Array<{ href: string; label: string }>;
   groups: CourseGroup[];
   totalItems: number;
   lessons: Record<string, CourseLesson>;

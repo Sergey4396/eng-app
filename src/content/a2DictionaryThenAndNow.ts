@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Раньше и теперь» (then-and-now).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const THEN_AND_NOW_TOPIC: DictionaryTopicData = {
+  slug: "then-and-now",
+  title: "Раньше и теперь",
+  description: "Рассказываем о прошлых привычках и детстве и сравниваем прошлое с настоящим: used to, воспоминания и перемены.",
+  words: [
+    word("used-to", "used to", "/ˈjuːst tə/", "раньше (регулярно делал), имел обыкновение", "I used to play with toy cars.", "Раньше я играл в машинки.", "после used to — начальная форма глагола; в отрицании и вопросе — use to без d"),
+    word("didnt-use-to", "didn't use to", "/ˌdɪdnt ˈjuːs tə/", "раньше не (делал)", "I didn't use to like vegetables.", "Раньше я не любил овощи.", "в отрицании пишем use to, без -d"),
+    word("did-you-use-to", "Did you use to…?", "/ˌdɪd ju ˈjuːs tə/", "Ты раньше…?", "Did you use to go to the seaside in summer?", "Ты раньше ездил летом на море?", "ответ: Yes, I did. / No, I didn't."),
+    word("used-to-be", "used to be", "/ˈjuːst tə biː/", "раньше был (о состоянии)", "I used to be afraid of dogs.", "Раньше я боялся собак."),
+    word("used-to-have", "used to have", "/ˈjuːst tə hæv/", "раньше был, имелся (об обладании)", "My dad used to have a motorbike.", "У папы раньше был мотоцикл."),
+    word("not-any-more", "not … any more", "/nɒt … ˈeni mɔː/", "больше не", "I used to be shy, but I'm not shy any more.", "Раньше я стеснялся, но теперь я не стеснительный.", "any more — в конце предложения, пишется раздельно"),
+    word("nowadays", "nowadays", "/ˈnaʊədeɪz/", "в наше время, сейчас", "Nowadays, I get up early.", "Сейчас я встаю рано."),
+    word("in-those-days", "in those days", "/ɪn ˈðəʊz deɪz/", "в те дни, в то время", "In those days, there was no internet.", "В те времена не было интернета."),
+    word("back-then", "back then", "/bæk ˈðen/", "тогда, в те времена", "Back then, I lived in a small village.", "Тогда я жил в маленькой деревне."),
+    word("when-i-was-little", "when I was little", "/wen aɪ wəz ˈlɪtl/", "когда я был маленьким", "When I was little, I loved cartoons.", "Когда я был маленьким, я любил мультики."),
+    word("when-i-was-five", "when I was five", "/wen aɪ wəz ˈfaɪv/", "когда мне было пять", "When I was five, I learned to swim.", "Когда мне было пять, я научился плавать.", "возраст в прошлом: I was five, не I had five"),
+    word("as-a-child", "as a child", "/əz ə ˈtʃaɪld/", "в детстве, ребёнком", "As a child, I played in the yard all day.", "В детстве я целыми днями играл во дворе."),
+    word("primary-school", "primary school", "/ˈpraɪməri skuːl/", "начальная школа", "I went to primary school in my village.", "Я ходил в начальную школу в своей деревне."),
+    word("remember", "remember", "/rɪˈmembə/", "помнить", "I remember my first teacher.", "Я помню свою первую учительницу."),
+    word("forget", "forget", "/fəˈɡet/", "забывать", "I'll never forget that day.", "Я никогда не забуду тот день.", "forget — forgot — forgotten"),
+    word("memory", "memory", "/ˈmeməri/", "воспоминание; память", "I have a happy memory of my childhood.", "У меня счастливое воспоминание о детстве.", "множественное число: memories"),
+    word("habit", "habit", "/ˈhæbɪt/", "привычка", "Reading before bed is a good habit.", "Чтение перед сном — хорошая привычка."),
+    word("tradition", "tradition", "/trəˈdɪʃn/", "традиция", "Tea with cake is a family tradition.", "Чай с пирогом — семейная традиция."),
+    word("generation", "generation", "/ˌdʒenəˈreɪʃn/", "поколение", "My grandparents are from a different generation.", "Мои бабушка и дедушка из другого поколения."),
+    word("grow", "grow", "/ɡrəʊ/", "расти; становиться", "Children grow very fast.", "Дети растут очень быстро.", "grow — grew — grown"),
+    word("in-the-past", "in the past", "/ɪn ðə ˈpɑːst/", "в прошлом, раньше", "In the past, people wrote letters.", "В прошлом люди писали письма."),
+    word("make-a-decision", "make a decision", "/meɪk ə dɪˈsɪʒn/", "принимать решение", "It was hard to make a decision.", "Было трудно принять решение."),
+    word("used-to-live", "used to live", "/ˈjuːst tə lɪv/", "раньше жил", "We used to live in a small flat.", "Раньше мы жили в маленькой квартире."),
+    word("move", "move", "/muːv/", "переезжать; двигаться", "We moved to a big city last year.", "В прошлом году мы переехали в большой город."),
+    word("move-to", "move to", "/ˈmuːv tə/", "переехать в", "My family moved to Moscow when I was seven.", "Моя семья переехала в Москву, когда мне было семь."),
+    word("these-days", "these days", "/ðiːz ˈdeɪz/", "в наши дни, сейчас", "These days, I don't play computer games much.", "Сейчас я не так много играю в компьютерные игры."),
+    word("there-used-to-be", "there used to be", "/ðeər ˈjuːst tə biː/", "раньше был, было", "There used to be a small shop here.", "Раньше здесь был маленький магазин.", "используем be для единственного и множественного числа"),
+    word("be-afraid-of", "be afraid of", "/bi əˈfreɪd əv/", "бояться", "I used to be afraid of the dark.", "Раньше я боялся темноты."),
+    word("take-care-of", "take care of", "/ˌteɪk ˈkeər əv/", "заботиться о", "My sister used to take care of me.", "Раньше сестра заботилась обо мне."),
+    word("favourite-toy", "favourite toy", "/ˌfeɪvərɪt ˈtɔɪ/", "любимая игрушка", "My favourite toy was a teddy bear.", "Моей любимой игрушкой был плюшевый мишка."),
+  ],
+};

@@ -1,0 +1,43 @@
+// Словарь A2 · Тема «Город и деревня».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const CITY_COUNTRY_TOPIC: DictionaryTopicData = {
+  slug: "city-country",
+  title: "Город и деревня",
+  description: "Места в городе и деревне, местоимения some-, any-, no-, every- и слова для сравнения жизни в городе и за городом.",
+  words: [
+    word("somewhere", "somewhere", "/ˈsʌmweə/", "где-то, куда-то", "I left my keys somewhere in the house.", "Я оставил ключи где-то в доме.", "в утверждениях: There is a shop somewhere near here."),
+    word("anywhere", "anywhere", "/ˈeniweə/", "где-нибудь, куда-нибудь; нигде", "Is there a park anywhere near here?", "Здесь где-нибудь рядом есть парк?", "в вопросах и отрицаниях: I can't find it anywhere."),
+    word("nowhere", "nowhere", "/ˈnəʊweə/", "нигде, некуда", "There is nowhere to play football here.", "Здесь негде играть в футбол."),
+    word("someone", "someone", "/ˈsʌmwʌn/", "кто-то", "Someone is waiting for you at the door.", "Кто-то ждёт тебя у двери."),
+    word("anyone", "anyone", "/ˈeniwʌn/", "кто-нибудь; никто", "Does anyone live in that old house?", "Кто-нибудь живёт в том старом доме?", "= anybody; в отрицании: I don't know anyone here."),
+    word("no-one", "no one", "/ˈnəʊ wʌn/", "никто", "No one knows the answer.", "Никто не знает ответа.", "пишется раздельно; = nobody; глагол в единственном числе: No one knows…"),
+    word("something", "something", "/ˈsʌmθɪŋ/", "что-то", "I want something sweet.", "Я хочу чего-нибудь сладкого."),
+    word("anything", "anything", "/ˈeniθɪŋ/", "что-нибудь; ничего", "Is there anything interesting in the news?", "Есть что-нибудь интересное в новостях?"),
+    word("nothing", "nothing", "/ˈnʌθɪŋ/", "ничего", "There is nothing in the fridge.", "В холодильнике ничего нет."),
+    word("everyone", "everyone", "/ˈevriwʌn/", "все, каждый", "Everyone in my class likes this game.", "Всем в моём классе нравится эта игра.", "= everybody; глагол в единственном числе: Everyone is here."),
+    word("everything", "everything", "/ˈevriθɪŋ/", "всё", "Everything is ready for the trip.", "Всё готово к поездке."),
+    word("everywhere", "everywhere", "/ˈevriweə/", "везде, повсюду", "There is water everywhere after the rain.", "После дождя везде вода."),
+    word("village", "village", "/ˈvɪlɪdʒ/", "деревня, село", "My grandparents live in a small village.", "Мои бабушка и дедушка живут в небольшой деревне."),
+    word("farm", "farm", "/fɑːm/", "ферма", "We saw cows and sheep on the farm.", "Мы видели коров и овец на ферме."),
+    word("field", "field", "/fiːld/", "поле", "There are horses in the field.", "В поле пасутся лошади."),
+    word("block-of-flats", "block of flats", "/ˌblɒk əv ˈflæts/", "многоквартирный дом", "I live in a tall block of flats.", "Я живу в высоком многоквартирном доме.", "мн. ч.: blocks of flats; AmE: apartment building"),
+    word("traffic", "traffic", "/ˈtræfɪk/", "дорожное движение, поток машин", "The traffic is terrible in the morning.", "Утром на дорогах ужасные пробки.", "неисчисляемое: traffic is…, much traffic"),
+    word("neighbourhood", "neighbourhood", "/ˈneɪbəhʊd/", "район, соседство", "Our neighbourhood is clean and quiet.", "Наш район чистый и тихий.", "AmE: neighborhood; neighbour — сосед"),
+    word("countryside", "countryside", "/ˈkʌntrisaɪd/", "сельская местность, загород", "We often go to the countryside at the weekend.", "Мы часто ездим за город по выходным.", "the countryside — жизнь за городом, на природе"),
+    word("town", "town", "/taʊn/", "город (небольшой)", "My town is small but beautiful.", "Мой город небольшой, но красивый."),
+    word("capital", "capital", "/ˈkæpɪtl/", "столица", "Moscow is the capital of Russia.", "Москва — столица России."),
+    word("suburb", "suburb", "/ˈsʌbɜːb/", "пригород", "They live in a quiet suburb of London.", "Они живут в тихом пригороде Лондона.", "the suburbs — окраины, пригороды"),
+    word("corner-shop", "corner shop", "/ˌkɔːnə ˈʃɒp/", "магазинчик на углу", "I buy bread at the corner shop.", "Я покупаю хлеб в магазинчике на углу."),
+    word("crowded", "crowded", "/ˈkraʊdɪd/", "многолюдный, переполненный", "The city centre is always crowded.", "В центре города всегда многолюдно.", "crowd — толпа"),
+    word("peaceful", "peaceful", "/ˈpiːsfl/", "тихий, спокойный", "Life in the village is peaceful.", "Жизнь в деревне спокойная.", "peace — мир, покой"),
+    word("fresh-air", "fresh air", "/ˌfreʃ ˈeə/", "свежий воздух", "I love the fresh air in the countryside.", "Я люблю свежий воздух за городом.", "неисчисляемое: fresh air is good for you"),
+    word("traffic-jam", "traffic jam", "/ˈtræfɪk dʒæm/", "пробка на дороге", "We were in a traffic jam for an hour.", "Мы стояли в пробке целый час.", "мн. ч.: traffic jams"),
+    word("public-transport", "public transport", "/ˌpʌblɪk ˈtrænspɔːt/", "общественный транспорт", "The city has good public transport.", "В городе хороший общественный транспорт.", "неисчисляемое: public transport is cheap"),
+    word("skyscraper", "skyscraper", "/ˈskaɪskreɪpə/", "небоскрёб", "There are many skyscrapers in Dubai.", "В Дубае много небоскрёбов."),
+    word("lively", "lively", "/ˈlaɪvli/", "оживлённый, полный жизни", "The streets are lively at night.", "Улицы ночью оживлённые.", "life — жизнь; lively — оживлённый (о месте, человеке)"),
+    word("nature", "nature", "/ˈneɪtʃə/", "природа", "I like to be close to nature.", "Мне нравится быть ближе к природе.", "неисчисляемое: in nature, love nature"),
+    word("a-lot-to-do", "a lot to do", "/ə ˌlɒt tə ˈduː/", "много чем заняться", "There is a lot to do in a big city.", "В большом городе есть много чем заняться.", "There is a lot to do — есть много дел и занятий"),
+  ],
+};

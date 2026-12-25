@@ -40,12 +40,17 @@ export default function CourseHub({ courseId }: { courseId: CourseId }) {
           >
             <span aria-hidden="true">←</span> На главную
           </Link>
-          <Link
-            href={course.related.href}
-            className="text-sm text-foreground/50 transition-colors hover:text-foreground"
-          >
-            {course.related.label}
-          </Link>
+          <span className="flex flex-wrap items-center gap-3">
+            {course.related.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm text-foreground/50 transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </span>
         </header>
 
         <div className="py-8 sm:py-10">

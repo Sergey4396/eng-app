@@ -1,0 +1,43 @@
+// Словарь A2 · Тема «Природа и окружающий мир».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const WORLD_NATURE_TOPIC: DictionaryTopicData = {
+  slug: "world-nature",
+  title: "Природа и окружающий мир",
+  description: "Дикие животные, природные места, экологические проблемы и действия, которые помогают нашей планете.",
+  words: [
+    word("bear", "bear", "/beə/", "медведь", "Bears sleep in winter.", "Медведи спят зимой.", "мн. ч.: bears /beəz/"),
+    word("wolf", "wolf", "/wʊlf/", "волк", "A wolf lives in the forest with its family.", "Волк живёт в лесу со своей семьёй.", "мн. ч.: wolves /wʊlvz/"),
+    word("fox", "fox", "/fɒks/", "лиса", "A red fox ran across the field.", "Рыжая лиса пробежала через поле.", "мн. ч.: foxes /ˈfɒksɪz/"),
+    word("hare", "hare", "/heə/", "заяц", "The hare is a wild animal with long ears.", "Заяц — дикое животное с длинными ушами.", "не путай с hear /hɪə/ — слышать"),
+    word("deer", "deer", "/dɪə/", "олень", "We saw a deer in the forest.", "Мы видели оленя в лесу.", "мн. ч. тоже deer: one deer, two deer"),
+    word("eagle", "eagle", "/ˈiːɡl/", "орёл", "An eagle flew over the mountains.", "Орёл пролетел над горами."),
+    word("dolphin", "dolphin", "/ˈdɒlfɪn/", "дельфин", "Dolphins are clever and friendly.", "Дельфины умные и дружелюбные."),
+    word("whale", "whale", "/weɪl/", "кит", "The blue whale is the biggest animal on the planet.", "Синий кит — самое большое животное на планете."),
+    word("mountain", "mountain", "/ˈmaʊntən/", "гора", "We climbed a high mountain.", "Мы поднялись на высокую гору.", "буква t не читается: /ˈmaʊntən/"),
+    word("hill", "hill", "/hɪl/", "холм", "There is an old house on the hill.", "На холме стоит старый дом.", "hill меньше mountain: холм, а не гора"),
+    word("valley", "valley", "/ˈvæli/", "долина", "A river runs through the valley.", "Через долину течёт река.", "мн. ч.: valleys /ˈvæliz/"),
+    word("waterfall", "waterfall", "/ˈwɔːtəfɔːl/", "водопад", "The waterfall is thirty metres high.", "Водопад высотой тридцать метров."),
+    word("desert", "desert", "/ˈdezət/", "пустыня", "Very few plants grow in the desert.", "В пустыне растёт очень мало растений.", "desert /ˈdezət/ — пустыня; dessert /dɪˈzɜːt/ — десерт"),
+    word("island", "island", "/ˈaɪlənd/", "остров", "We travelled to a small island by boat.", "Мы добрались до небольшого острова на лодке.", "буква s не читается: /ˈaɪlənd/"),
+    word("ocean", "ocean", "/ˈəʊʃn/", "океан", "The Pacific Ocean is the largest ocean in the world.", "Тихий океан — самый большой океан в мире."),
+    word("forest", "forest", "/ˈfɒrɪst/", "лес", "Many animals live in the forest.", "В лесу живёт много животных."),
+    word("lake", "lake", "/leɪk/", "озеро", "We swim in the lake in summer.", "Летом мы купаемся в озере."),
+    word("pollution", "pollution", "/pəˈluːʃn/", "загрязнение", "Air pollution is a big problem in cities.", "Загрязнение воздуха — большая проблема в городах.", "неисчисляемое: pollution is…"),
+    word("rubbish", "rubbish", "/ˈrʌbɪʃ/", "мусор", "Don't leave rubbish in the forest.", "Не оставляй мусор в лесу.", "неисчисляемое; AmE: garbage, trash"),
+    word("litter", "litter", "/ˈlɪtə/", "мусор (на улице, в парке)", "There is a lot of litter in the park.", "В парке много мусора.", "litter — мусор, брошенный в неположенном месте; to litter — мусорить"),
+    word("environment", "environment", "/ɪnˈvaɪrənmənt/", "окружающая среда", "We must protect the environment.", "Мы должны защищать окружающую среду.", "обычно с артиклем the: the environment"),
+    word("planet", "planet", "/ˈplænɪt/", "планета", "Our planet needs our help.", "Нашей планете нужна наша помощь."),
+    word("wildlife", "wildlife", "/ˈwaɪldlaɪf/", "дикая природа, дикие животные", "There is a lot of wildlife in this national park.", "В этом национальном парке много диких животных.", "неисчисляемое: wildlife is…"),
+    word("wild-animal", "wild animal", "/ˌwaɪld ˈænɪml/", "дикое животное", "A lion is a wild animal.", "Лев — дикое животное.", "мн. ч.: wild animals"),
+    word("recycle", "recycle", "/ˌriːˈsaɪkl/", "перерабатывать", "We recycle paper and plastic at school.", "В школе мы сдаём бумагу и пластик на переработку.", "recycle — перерабатывать; recycling — переработка"),
+    word("protect", "protect", "/prəˈtekt/", "защищать, охранять", "We should protect wild animals and forests.", "Мы должны защищать диких животных и леса.", "protect something — без предлога: protect nature"),
+    word("climate-change", "climate change", "/ˈklaɪmət tʃeɪndʒ/", "изменение климата", "Climate change is a serious problem.", "Изменение климата — серьёзная проблема."),
+    word("forest-fire", "forest fire", "/ˌfɒrɪst ˈfaɪə/", "лесной пожар", "A forest fire started after a very hot summer.", "Лесной пожар начался после очень жаркого лета.", "мн. ч.: forest fires"),
+    word("global-warming", "global warming", "/ˌɡləʊbl ˈwɔːmɪŋ/", "глобальное потепление", "Global warming makes the planet hotter.", "Из-за глобального потепления планета становится горячее."),
+    word("plant", "plant", "/plɑːnt/", "сажать, высаживать", "We plant trees near our school every spring.", "Каждую весну мы сажаем деревья возле школы.", "plant — глагол «сажать» и существительное «растение»"),
+    word("cut-down", "cut down", "/ˌkʌt ˈdaʊn/", "вырубать (лес)", "People cut down trees to build new houses.", "Люди вырубают деревья, чтобы строить новые дома.", "местоимение — в середину: cut them down"),
+    word("clean-up", "clean up", "/ˌkliːn ˈʌp/", "убирать, чистить", "Let's clean up the park after the picnic.", "Давай уберём парк после пикника.", "clean up the park / the beach"),
+  ],
+};

@@ -15,6 +15,13 @@ import {
   A1_GROUP_DICTIONARY_TOPICS,
 } from "@/content/a1Dictionary";
 import { A1_LESSONS } from "@/content/a1Lessons";
+import { A2_GROUPS, A2_TOTAL_ITEMS } from "@/content/a2";
+import {
+  A2_DICTIONARY_TOPICS,
+  A2_DICTIONARY_TOTAL_WORDS,
+  A2_GROUP_DICTIONARY_TOPICS,
+} from "@/content/a2Dictionary";
+import { A2_LESSONS } from "@/content/a2Lessons";
 import type { CourseConfig, CourseId } from "@/content/courseTypes";
 import { buildFinalTestBank } from "@/lib/course";
 
@@ -65,7 +72,7 @@ const A0_COURSE: CourseConfig = defineCourse({
       },
     },
   },
-  related: { href: "/a1", label: "Уровень A1 →" },
+  related: [{ href: "/a1", label: "Уровень A1 →" }],
   groups: A0_GROUPS,
   totalItems: A0_TOTAL_ITEMS,
   lessons: A0_LESSONS,
@@ -116,7 +123,10 @@ const A1_COURSE: CourseConfig = defineCourse({
       },
     },
   },
-  related: { href: "/a0", label: "← Повторить A0" },
+  related: [
+    { href: "/a0", label: "← A0" },
+    { href: "/a2", label: "Уровень A2 →" },
+  ],
   groups: A1_GROUPS,
   totalItems: A1_TOTAL_ITEMS,
   lessons: A1_LESSONS,
@@ -125,9 +135,61 @@ const A1_COURSE: CourseConfig = defineCourse({
   groupDictionaryTopics: A1_GROUP_DICTIONARY_TOPICS,
 });
 
+const A2_COURSE: CourseConfig = defineCourse({
+  id: "a2",
+  level: "A2",
+  hub: {
+    eyebrow: "Уровень A2 · уверенное продолжение",
+    title: "Английский A2: что нужно знать и уметь",
+    intro:
+      "A2 — следующий шаг после A1: {groups} тем о прошлом и опыте, будущем и условиях, правилах, сравнениях, чувствах, покупках, рецептах, технологиях и природе. Здесь {items} пунктов: Past Continuous, Present Perfect, used to, will и условные предложения, степени сравнения, наречия и около 500 новых слов. Отмечай каждый пункт честно: «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю».",
+    completeMessage:
+      "Курс A2 пройден: все уроки, словарь и чек-лист — на твёрдую. Отличная работа!",
+    finalTestCardText:
+      "Случайные вопросы из всех {lessons} уроков: результат по темам и разбор ошибок. Вопросы и варианты каждый раз новые.",
+    dictionaryCardText:
+      "Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю» и повторяй то, в чём ещё не уверен(а).",
+  },
+  dictionary: {
+    intro:
+      "Все слова курса A2 по 16 темам: истории о прошлом, опыт и достижения, «раньше и теперь», предсказания, условия if, правила и советы, сравнения, превосходная степень, наречия, чувства, покупки онлайн, рецепты, технологии, город и деревня, кино и книги, природа. У каждого слова — транскрипция, перевод, пример с переводом и озвучка.",
+  },
+  finalTest: {
+    storageKey: "eng-app:a2-final-test-result",
+    title: "Итоговый тест A2",
+    intro:
+      "Проверь, как усвоен весь курс A2: {length} случайных вопросов из всех {topics} тем курса — из каждой темы хотя бы один вопрос. Варианты ответа каждый раз перемешиваются. В конце — результат по темам и разбор ошибок со ссылками на уроки.",
+    levels: {
+      excellent: {
+        title: "Отлично! Курс A2 освоен",
+        description:
+          "Ты уверенно отвечаешь почти на все вопросы по всем темам. Если хочешь проверить себя ещё раз — пройди тест заново: вопросы и порядок вариантов каждый раз новые.",
+      },
+      good: {
+        title: "Хороший результат!",
+        description:
+          "Большинство тем уже на хорошем уровне. Ниже видно, где есть ошибки: загляни в уроки по этим темам и попробуй пройти тест ещё раз — новый набор вопросов будет другим.",
+      },
+      "keep-going": {
+        title: "Есть над чем поработать",
+        description:
+          "Не переживай: тест охватывает весь курс A2 целиком. Начни с тем, где были ошибки, — уроки, словарь и чек-лист помогут подтянуть материал, а тест можно пройти ещё раз.",
+      },
+    },
+  },
+  related: [{ href: "/a1", label: "← Повторить A1" }],
+  groups: A2_GROUPS,
+  totalItems: A2_TOTAL_ITEMS,
+  lessons: A2_LESSONS,
+  dictionaryTopics: A2_DICTIONARY_TOPICS,
+  dictionaryTotalWords: A2_DICTIONARY_TOTAL_WORDS,
+  groupDictionaryTopics: A2_GROUP_DICTIONARY_TOPICS,
+});
+
 export const COURSES: Record<CourseId, CourseConfig> = {
   a0: A0_COURSE,
   a1: A1_COURSE,
+  a2: A2_COURSE,
 };
 
 export function getCourse(id: CourseId): CourseConfig {

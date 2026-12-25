@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Правила и советы».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const RULES_ADVICE_TOPIC: DictionaryTopicData = {
+  slug: "rules-advice",
+  title: "Правила и советы",
+  description: "Слова и фразы о правилах, обязанностях и советах: rule, has to, don't have to, advice, helmet, be allowed и другие.",
+  words: [
+    word("rule", "rule", "/ruːl/", "правило", "It's a school rule: you mustn't run in the corridor.", "Это школьное правило: нельзя бегать в коридоре."),
+    word("follow-the-rules", "follow the rules", "/ˌfɒləʊ ðə ˈruːlz/", "соблюдать правила", "Good students always follow the rules.", "Хорошие ученики всегда соблюдают правила.", "антоним: break the rules — нарушать правила"),
+    word("break-the-rules", "break the rules", "/ˌbreɪk ðə ˈruːlz/", "нарушать правила", "If you break the rules, you will have problems.", "Если нарушишь правила, у тебя будут проблемы."),
+    word("has-to", "has to", "/ˈhæz tə/", "должен, приходится (he / she / it)", "She has to wear a helmet when she rides her bike.", "Ей приходится надевать шлем, когда она ездит на велосипеде.", "отрицание: doesn't have to; вопрос: Does she have to…?"),
+    word("dont-have-to", "don't have to", "/ˌdəʊnt ˈhæv tə/", "не обязательно, не нужно", "You don't have to come early. Come at six.", "Тебе не обязательно приходить рано. Приходи в шесть.", "don't have to — «не обязательно», а не «нельзя»"),
+    word("doesnt-have-to", "doesn't have to", "/ˌdʌznt ˈhæv tə/", "ему / ей не нужно", "He doesn't have to get up early on Sunday.", "Ему не нужно рано вставать в воскресенье.", "для he / she / it; после doesn't — have, а не has"),
+    word("do-you-have-to", "do you have to", "/duː ju ˈhæv tə/", "тебе приходится…?", "Do you have to wear a uniform at school?", "Тебе приходится носить форму в школе?", "ответ: Yes, I do. / No, I don't."),
+    word("advice", "advice", "/ədˈvaɪs/", "совет", "Can you give me some advice?", "Можешь дать мне совет?", "неисчисляемое: some advice, a piece of advice (не an advice)"),
+    word("advise", "advise", "/ədˈvaɪz/", "советовать", "I advise you to go to bed earlier.", "Я советую тебе ложиться спать раньше.", "advise — глагол; advice — существительное"),
+    word("what-should-i-do", "what should I do", "/ˌwɒt ʃʊd aɪ ˈduː/", "что мне делать?", "— I'm tired. What should I do? — You should go to bed earlier.", "— Я устал. Что мне делать? — Тебе стоит лечь спать пораньше.", "после should — глагол без to"),
+    word("its-a-good-idea-to", "it's a good idea to", "/ɪts ə ˌɡʊd aɪˈdɪə tə/", "хорошо бы, стоит", "It's a good idea to take a bottle of water.", "Хорошо бы взять бутылку воды.", "it's a good idea to + глагол"),
+    word("make-sure", "make sure", "/ˌmeɪk ˈʃʊə/", "убедиться, позаботиться о том, чтобы", "Make sure you are on time.", "Позаботься о том, чтобы прийти вовремя.", "make sure (that)… + предложение"),
+    word("be-careful", "be careful", "/bi ˈkeəfl/", "быть осторожным", "Be careful! The floor is wet.", "Будь осторожен! Пол мокрый.", "careful — осторожный; carefully — осторожно"),
+    word("helmet", "helmet", "/ˈhelmɪt/", "шлем", "You must wear a helmet on a motorbike.", "На мотоцикле нужно надевать шлем.", "wear a helmet — носить шлем"),
+    word("seat-belt", "seat belt", "/ˈsiːt belt/", "ремень безопасности", "You must wear a seat belt in the car.", "В машине нужно пристёгиваться ремнём безопасности."),
+    word("safety", "safety", "/ˈseɪfti/", "безопасность", "Safety is more important than speed.", "Безопасность важнее скорости.", "safety — существительное; safe — прилагательное"),
+    word("dangerous", "dangerous", "/ˈdeɪndʒərəs/", "опасный", "It's dangerous to ride a bike without a helmet.", "Опасно ездить на велосипеде без шлема.", "danger — опасность"),
+    word("allow", "allow", "/əˈlaʊ/", "разрешать", "My parents allow me to play computer games at the weekend.", "Родители разрешают мне играть в компьютерные игры на выходных.", "allow somebody to do something — разрешать кому-то делать что-то"),
+    word("be-allowed", "be allowed", "/bi əˈlaʊd/", "быть разрешённым, можно", "You are allowed to use a dictionary in the test.", "На тесте вам разрешено пользоваться словарём.", "be allowed to + глагол"),
+    word("not-allowed", "not allowed", "/nɒt əˈlaʊd/", "нельзя, не разрешается", "Smoking is not allowed here.", "Здесь курить нельзя.", "на табличках: No parking, No smoking"),
+    word("permission", "permission", "/pəˈmɪʃn/", "разрешение", "Ask your teacher for permission.", "Спроси разрешения у учителя.", "ask for permission — спрашивать разрешения"),
+    word("rude", "rude", "/ruːd/", "грубый, невежливый", "It's rude to talk with your mouth full.", "Некрасиво разговаривать с полным ртом.", "антоним: polite — вежливый"),
+    word("behaviour", "behaviour", "/bɪˈheɪvjə/", "поведение", "The teacher was happy with our behaviour.", "Учитель был доволен нашим поведением.", "BrE: behaviour; AmE: behavior"),
+    word("chores", "chores", "/tʃɔːz/", "домашние дела, обязанности по дому", "I have to do my chores after school.", "После школы мне приходится делать домашние дела.", "do chores — делать работу по дому"),
+    word("be-on-time", "be on time", "/bi ɒn ˈtaɪm/", "приходить вовремя", "You must be on time for the lesson.", "Ты должен приходить на урок вовремя."),
+    word("be-late-for", "be late for", "/bi ˈleɪt fə/", "опаздывать на", "Don't be late for school!", "Не опаздывай в школу!", "be late for + существительное: late for school, late for the bus"),
+    word("strict", "strict", "/strɪkt/", "строгий", "Our teacher is strict but fair.", "Наш учитель строгий, но справедливый.", "be strict with somebody — строго относиться к кому-то"),
+    word("punish", "punish", "/ˈpʌnɪʃ/", "наказывать", "My parents punish me if I come home late.", "Родители наказывают меня, если я прихожу домой поздно.", "punishment — наказание"),
+    word("corridor", "corridor", "/ˈkɒrɪdɔː/", "коридор (в школе, больнице)", "Students mustn't run in the corridor.", "Ученикам нельзя бегать в коридоре.", "AmE: hallway"),
+    word("smoke", "smoke", "/sməʊk/", "курить", "You mustn't smoke here. It's a hospital.", "Здесь нельзя курить. Это больница.", "No smoking — «Не курить»"),
+  ],
+};

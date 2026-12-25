@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Самое-самое».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const SUPERLATIVES_TOPIC: DictionaryTopicData = {
+  slug: "superlatives",
+  title: "Самое-самое",
+  description: "Слова и фразы о превосходной степени: the best, the most, one of the most…, record, champion, famous и другие.",
+  words: [
+    word("superlative", "superlative", "/suːˈpɜːlətɪv/", "превосходная степень", "The superlative of 'tall' is 'the tallest'.", "Превосходная степень слова tall — the tallest.", "the …-est для коротких слов, the most … для длинных"),
+    word("the-best", "the best", "/ðə ˈbest/", "лучший", "This is the best film of the year.", "Это лучший фильм года.", "превосходная степень от good; не путать с better (лучше)"),
+    word("the-worst", "the worst", "/ðə ˈwɜːst/", "худший", "It's the worst day of my life!", "Это худший день в моей жизни!", "превосходная степень от bad; не путать с worse (хуже)"),
+    word("the-most", "the most", "/ðə ˈməʊst/", "самый (для длинных прилагательных)", "This is the most interesting book in our library.", "Это самая интересная книга в нашей библиотеке.", "the most + длинное прилагательное: the most expensive"),
+    word("one-of-the-most", "one of the most", "/ˌwʌn əv ðə ˈməʊst/", "один из самых", "It's one of the most beautiful cities in Europe.", "Это один из самых красивых городов Европы.", "после one of — существительное во множественном числе: cities"),
+    word("in-the-world", "in the world", "/ɪn ðə ˈwɜːld/", "в мире", "Mount Everest is the highest mountain in the world.", "Эверест — самая высокая гора в мире."),
+    word("in-my-class", "in my class", "/ɪn maɪ ˈklɑːs/", "в моём классе", "She is the tallest girl in my class.", "Она самая высокая девочка в моём классе."),
+    word("record", "record", "/ˈrekɔːd/", "рекорд", "He broke the record for the fastest run in our school.", "Он побил рекорд самой быстрой пробежки в нашей школе.", "break a record — побить рекорд; hold a record — владеть рекордом"),
+    word("world-record", "world record", "/ˌwɜːld ˈrekɔːd/", "мировой рекорд", "He wants to break the world record in swimming.", "Он хочет побить мировой рекорд по плаванию."),
+    word("champion", "champion", "/ˈtʃæmpiən/", "чемпион", "Our team is the champion this year.", "Наша команда — чемпион в этом году.", "championship — чемпионат"),
+    word("winner", "winner", "/ˈwɪnə/", "победитель", "The winner of the competition will get a bike.", "Победитель соревнования получит велосипед.", "win — побеждать"),
+    word("prize", "prize", "/praɪz/", "приз", "He won the first prize in the art competition.", "Он выиграл первый приз в конкурсе рисунков.", "win a prize — выиграть приз"),
+    word("tower", "tower", "/ˈtaʊə/", "башня", "The Eiffel Tower is the most famous tower in Paris.", "Эйфелева башня — самая известная башня в Париже."),
+    word("palace", "palace", "/ˈpæləs/", "дворец", "The Winter Palace is one of the biggest palaces in the world.", "Зимний дворец — один из самых больших дворцов в мире."),
+    word("statue", "statue", "/ˈstætʃuː/", "статуя", "The Statue of Liberty is in New York.", "Статуя Свободы находится в Нью-Йорке."),
+    word("famous", "famous", "/ˈfeɪməs/", "знаменитый", "This is one of the most famous museums in the world.", "Это один из самых известных музеев мира.", "be famous for — быть известным чем-то"),
+    word("amazing", "amazing", "/əˈmeɪzɪŋ/", "удивительный, потрясающий", "The view from the tower is amazing!", "Вид с башни потрясающий!"),
+    word("fantastic", "fantastic", "/fænˈtæstɪk/", "фантастический, отличный", "We had a fantastic holiday in Italy.", "У нас были отличные каникулы в Италии."),
+    word("excellent", "excellent", "/ˈeksələnt/", "превосходный, отличный", "Her English is excellent.", "Её английский превосходный.", "сильнее, чем good"),
+    word("perfect", "perfect", "/ˈpɜːfɪkt/", "идеальный", "The weather was perfect for a picnic.", "Погода была идеальной для пикника."),
+    word("the-fastest", "the fastest", "/ðə ˈfɑːstɪst/", "самый быстрый", "This is the fastest train in our country.", "Это самый быстрый поезд в нашей стране.", "fast → the fastest; антоним: the slowest"),
+    word("the-longest-river", "the longest river", "/ðə ˌlɒŋɡɪst ˈrɪvə/", "самая длинная река", "The Volga is the longest river in Europe.", "Волга — самая длинная река в Европе."),
+    word("the-highest-mountain", "the highest mountain", "/ðə ˌhaɪɪst ˈmaʊntən/", "самая высокая гора", "Mount Everest is the highest mountain in the world.", "Эверест — самая высокая гора в мире.", "о горах говорим high, а не tall"),
+    word("the-most-beautiful", "the most beautiful", "/ðə məʊst ˈbjuːtɪfl/", "самый красивый", "It's the most beautiful place in our town.", "Это самое красивое место в нашем городе."),
+    word("the-biggest", "the biggest", "/ðə ˈbɪɡɪst/", "самый большой", "Russia is the biggest country in the world.", "Россия — самая большая страна в мире.", "big → the biggest (удвоение g)"),
+    word("the-smallest", "the smallest", "/ðə ˈsmɔːlɪst/", "самый маленький", "This is the smallest room in the house.", "Это самая маленькая комната в доме.", "антоним: the biggest"),
+    word("the-most-popular", "the most popular", "/ðə məʊst ˈpɒpjələ/", "самый популярный", "Football is the most popular sport in my country.", "Футбол — самый популярный вид спорта в моей стране."),
+    word("the-oldest", "the oldest", "/ði ˈəʊldɪst/", "самый старый, самый старший", "My grandfather is the oldest person in our family.", "Мой дедушка — самый старший в нашей семье.", "о людях в семье также говорят the eldest"),
+    word("the-youngest", "the youngest", "/ðə ˈjʌŋɡɪst/", "самый младший", "My sister is the youngest in her class.", "Моя сестра — самая младшая в своём классе.", "антоним: the oldest"),
+    word("the-tallest", "the tallest", "/ðə ˈtɔːlɪst/", "самый высокий (о человеке)", "She is the tallest girl in our class.", "Она самая высокая девочка в нашем классе.", "о людях говорим tall, а не high"),
+  ],
+};

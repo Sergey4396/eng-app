@@ -1,0 +1,41 @@
+// Словарь A2 · Тема «Истории о прошлом» (story-time).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const STORY_TIME_TOPIC: DictionaryTopicData = {
+  slug: "story-time",
+  title: "Истории о прошлом",
+  description: "Связки событий, глаголы действий и фразы для Past Continuous — слова, которые помогают рассказать историю о прошлом.",
+  words: [
+    word("while", "while", "/waɪl/", "пока, в то время как", "While I was reading, my sister was drawing.", "Пока я читал, моя сестра рисовала.", "обычно соединяет два длительных действия в Past Continuous"),
+    word("suddenly", "suddenly", "/ˈsʌdənli/", "внезапно, вдруг", "I was walking home when suddenly it started to rain.", "Я шёл домой, как вдруг пошёл дождь."),
+    word("at-last", "at last", "/ət ˈlɑːst/", "наконец-то", "At last, we found our way home.", "Наконец-то мы нашли дорогу домой."),
+    word("at-first", "at first", "/ət ˈfɜːst/", "сначала, поначалу", "At first I was scared, but then I laughed.", "Сначала я испугался, но потом засмеялся.", "часто с but: At first…, but then…"),
+    word("later", "later", "/ˈleɪtə/", "позже, потом", "We went to the park. Later we had ice cream.", "Мы пошли в парк. Потом мы ели мороженое."),
+    word("in-the-end", "in the end", "/ɪn ði ˈend/", "в конце концов", "In the end, we found the dog.", "В конце концов мы нашли собаку."),
+    word("at-that-moment", "at that moment", "/ət ðæt ˈməʊmənt/", "в тот момент", "At that moment, the door opened.", "В тот момент дверь открылась."),
+    word("story", "story", "/ˈstɔːri/", "история, рассказ", "My grandad told me a funny story.", "Дедушка рассказал мне смешную историю."),
+    word("adventure", "adventure", "/ədˈventʃə/", "приключение", "Our trip to the mountains was a real adventure.", "Наша поездка в горы была настоящим приключением."),
+    word("happen", "happen", "/ˈhæpən/", "происходить, случаться", "What happened yesterday?", "Что случилось вчера?"),
+    word("hero", "hero", "/ˈhɪərəʊ/", "герой", "The hero of the story is a brave boy.", "Герой истории — смелый мальчик."),
+    word("noise", "noise", "/nɔɪz/", "шум", "I heard a strange noise in the garden.", "Я услышал странный шум в саду."),
+    word("strange", "strange", "/streɪndʒ/", "странный", "It was a strange old house.", "Это был странный старый дом."),
+    word("knock", "knock", "/nɒk/", "стучать(ся)", "Someone knocked on the door.", "Кто-то постучал в дверь.", "k не читается: /nɒk/; knock at / on the door"),
+    word("drop", "drop", "/drɒp/", "ронять, уронить", "I dropped my phone in the snow.", "Я уронил телефон в снег.", "past simple: dropped — удваиваем p"),
+    word("laugh", "laugh", "/lɑːf/", "смеяться", "We laughed a lot at the party.", "Мы много смеялись на вечеринке.", "gh читается как /f/; laugh at — смеяться над"),
+    word("cry", "cry", "/kraɪ/", "плакать", "The little girl cried because she lost her toy.", "Маленькая девочка плакала, потому что потеряла игрушку."),
+    word("shout", "shout", "/ʃaʊt/", "кричать", "Please don't shout at me.", "Пожалуйста, не кричи на меня.", "shout at somebody — кричать на кого-то"),
+    word("get-lost", "get lost", "/ɡet ˈlɒst/", "заблудиться, потеряться", "We got lost in the forest.", "Мы заблудились в лесу."),
+    word("find-out", "find out", "/faɪnd ˈaʊt/", "выяснить, узнать", "I found out the truth later.", "Я узнал правду позже."),
+    word("at-once", "at once", "/ət ˈwʌns/", "сразу же, тотчас", "She called me at once.", "Она сразу же позвонила мне."),
+    word("once-upon-a-time", "once upon a time", "/ˌwʌns əˌpɒn ə ˈtaɪm/", "однажды, давным-давно", "Once upon a time, there was a little prince.", "Давным-давно жил маленький принц.", "традиционное начало сказок"),
+    word("whole-day", "whole day", "/ˌhəʊl ˈdeɪ/", "целый день", "It rained the whole day.", "Дождь шёл целый день.", "чаще говорим the whole day = all day"),
+    word("was-doing", "was doing", "/wəz ˈduːɪŋ/", "делал (Past Continuous)", "I was doing my homework at six o'clock.", "В шесть часов я делал уроки.", "was + глагол с -ing: I / he / she / it"),
+    word("were-doing", "were doing", "/wə ˈduːɪŋ/", "делали (Past Continuous)", "They were playing football in the yard.", "Они играли в футбол во дворе.", "were + глагол с -ing: you / we / they"),
+    word("all-night", "all night", "/ɔːl ˈnaɪt/", "всю ночь", "The dog barked all night.", "Собака лаяла всю ночь."),
+    word("hide", "hide", "/haɪd/", "прятаться, спрятать(ся)", "The children hid behind the tree.", "Дети спрятались за деревом.", "hide — hid — hidden"),
+    word("run-away", "run away", "/rʌn əˈweɪ/", "убегать, убежать", "The cat ran away and climbed a tree.", "Кошка убежала и залезла на дерево."),
+    word("pick-up", "pick up", "/pɪk ˈʌp/", "поднять, подобрать", "He picked up the box and opened it.", "Он поднял коробку и открыл её."),
+    word("come-back", "come back", "/kʌm ˈbæk/", "возвращаться", "We came back home late.", "Мы вернулись домой поздно."),
+  ],
+};

@@ -1,0 +1,43 @@
+// Словарь A2 · Тема «Кино, музыка, книги».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const ENTERTAINMENT_TOPIC: DictionaryTopicData = {
+  slug: "entertainment",
+  title: "Кино, музыка, книги",
+  description: "Жанры кино и музыки, герои и сюжет, слова для мнения, согласия и рекомендации фильма или книги.",
+  words: [
+    word("comedy", "comedy", "/ˈkɒmədi/", "комедия", "We watched a funny comedy last night.", "Вчера вечером мы смотрели смешную комедию.", "мн. ч.: comedies /ˈkɒmədiz/"),
+    word("thriller", "thriller", "/ˈθrɪlə/", "триллер", "This thriller is about a detective and a dangerous criminal.", "Этот триллер о детективе и опасном преступнике."),
+    word("science-fiction", "science fiction", "/ˌsaɪəns ˈfɪkʃn/", "научная фантастика", "My dad loves science fiction about space.", "Мой папа любит научную фантастику о космосе.", "часто сокращают до sci-fi /ˈsaɪ faɪ/"),
+    word("fantasy", "fantasy", "/ˈfæntəsi/", "фэнтези", "Harry Potter is a famous fantasy story.", "«Гарри Поттер» — известная история в жанре фэнтези."),
+    word("cartoon", "cartoon", "/kɑːˈtuːn/", "мультфильм", "Children love cartoons about animals.", "Дети любят мультфильмы о животных."),
+    word("rock", "rock", "/rɒk/", "рок (музыка)", "My brother listens to rock.", "Мой брат слушает рок.", "rock music или просто rock"),
+    word("pop", "pop", "/pɒp/", "поп-музыка", "She likes pop music and dances to it.", "Ей нравится поп-музыка, и она танцует под неё.", "pop music или просто pop"),
+    word("jazz", "jazz", "/dʒæz/", "джаз", "We listened to jazz in a small café.", "Мы слушали джаз в маленьком кафе."),
+    word("classical-music", "classical music", "/ˌklæsɪkl ˈmjuːzɪk/", "классическая музыка", "My mum plays classical music in the morning.", "Мама включает классическую музыку по утрам."),
+    word("film", "film", "/fɪlm/", "фильм", "This film is about a brave girl.", "Этот фильм о смелой девочке.", "BrE film; AmE movie"),
+    word("series", "series", "/ˈsɪəriːz/", "сериал", "We watch a new series every Friday.", "Мы смотрим новый сериал каждую пятницу.", "форма мн. числа тоже series: two series"),
+    word("plot", "plot", "/plɒt/", "сюжет", "The plot of the book is very interesting.", "Сюжет книги очень интересный."),
+    word("actress", "actress", "/ˈæktrəs/", "актриса", "My favourite actress plays in this film.", "Моя любимая актриса играет в этом фильме.", "actor — актёр, actress — актриса"),
+    word("director", "director", "/dəˈrektə/", "режиссёр", "The director made a new film about the sea.", "Режиссёр снял новый фильм о море."),
+    word("concert", "concert", "/ˈkɒnsət/", "концерт", "We went to a concert on Saturday.", "В субботу мы ходили на концерт."),
+    word("band", "band", "/bænd/", "музыкальная группа", "My favourite band plays rock music.", "Моя любимая группа играет рок."),
+    word("song", "song", "/sɒŋ/", "песня", "This song is very popular now.", "Эта песня сейчас очень популярна."),
+    word("novel", "novel", "/ˈnɒvl/", "роман", "I'm reading a novel about pirates.", "Я читаю роман о пиратах."),
+    word("comic-book", "comic book", "/ˈkɒmɪk bʊk/", "комикс, сборник комиксов", "My little brother reads comic books every day.", "Мой младший брат каждый день читает комиксы.", "мн. ч.: comic books"),
+    word("magazine", "magazine", "/ˌmæɡəˈziːn/", "журнал", "There is an interview with a singer in this magazine.", "В этом журнале есть интервью с певицей."),
+    word("opinion", "opinion", "/əˈpɪnjən/", "мнение", "In my opinion, this book is better than the film.", "По моему мнению, книга лучше фильма."),
+    word("agree", "agree", "/əˈɡriː/", "соглашаться", "I agree with you. The film is great!", "Я согласен с тобой. Фильм отличный!", "agree with someone — соглашаться с кем-то"),
+    word("disagree", "disagree", "/ˌdɪsəˈɡriː/", "не соглашаться", "I disagree. The plot is boring.", "Я не согласен. Сюжет скучный.", "disagree with someone — не соглашаться с кем-то"),
+    word("recommend", "recommend", "/ˌrekəˈmend/", "рекомендовать, советовать", "I recommend this cartoon to everyone.", "Я рекомендую этот мультфильм всем.", "recommend something / recommend watching"),
+    word("exciting", "exciting", "/ɪkˈsaɪtɪŋ/", "захватывающий, волнующий", "The film is very exciting. I couldn't stop watching it.", "Фильм очень захватывающий. Я не могла оторваться."),
+    word("touching", "touching", "/ˈtʌtʃɪŋ/", "трогательный", "This story about a dog is very touching.", "Эта история о собаке очень трогательная.", "touch — трогать; touching — трогательный"),
+    word("scary", "scary", "/ˈskeəri/", "страшный", "Don't watch that scary film at night.", "Не смотри этот страшный фильм на ночь.", "scare — пугать"),
+    word("romantic", "romantic", "/rəʊˈmæntɪk/", "романтический", "My parents like romantic films.", "Мои родители любят романтические фильмы."),
+    word("its-about", "It's about…", "/ɪts əˈbaʊt/", "Это (фильм, книга) о…", "It's about a boy and his magic dog.", "Это о мальчике и его волшебной собаке.", "рассказ о сюжете: It's about a girl who…"),
+    word("in-my-opinion", "In my opinion", "/ɪn maɪ əˈpɪnjən/", "По моему мнению", "In my opinion, comedies are the best films.", "По моему мнению, комедии — лучшие фильмы.", "ставится в начале предложения и выделяется запятой"),
+    word("what-kind-of-films", "What kind of films…?", "/wɒt ˌkaɪnd əv ˈfɪlmz/", "Какие фильмы…?", "What kind of films do you like? — I like comedies and fantasy.", "Какие фильмы тебе нравятся? — Мне нравятся комедии и фэнтези.", "kind of + множественное число: What kind of music do you like?"),
+    word("main-character", "main character", "/ˌmeɪn ˈkærəktə/", "главный герой", "The main character is a brave young wizard.", "Главный герой — смелый юный волшебник.", "character — герой (книги, фильма); main — главный"),
+  ],
+};

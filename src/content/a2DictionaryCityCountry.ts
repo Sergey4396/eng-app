@@ -4,7 +4,7 @@ import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const CITY_COUNTRY_TOPIC: DictionaryTopicData = {
   slug: "city-country",
-  title: "Город и деревня",
+  title: "Жизнь в городе и деревне",
   description: "Места в городе и деревне, местоимения some-, any-, no-, every- и слова для сравнения жизни в городе и за городом.",
   words: [
     word("somewhere", "somewhere", "/ˈsʌmweə/", "где-то, куда-то", "I left my keys somewhere in the house.", "Я оставил ключи где-то в доме.", "в утверждениях: There is a shop somewhere near here."),

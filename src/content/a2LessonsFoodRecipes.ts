@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const FOOD_RECIPES_LESSON: CourseLesson = {
   slug: "food-recipes",
-  title: "Еда и рецепты",
+  title: "Кухня и рецепты",
   subtitle:
     "Учимся готовить по рецепту и говорить о еде: кухонные глаголы, повелительное наклонение, посуда, вкусы, make и do, шаги рецепта, продукты по количеству и рецепт любимого блюда.",
   sections: [

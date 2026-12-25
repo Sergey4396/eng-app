@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const SHOPPING_ONLINE_LESSON: CourseLesson = {
   slug: "shopping-online",
-  title: "Покупки и интернет",
+  title: "Онлайн-покупки и количество",
   subtitle:
     "Учимся говорить о количестве и покупках: a few / a little, too much / too many, enough, слова для онлайн-заказа, упаковки продуктов, диалог в магазине и отзыв о покупке.",
   sections: [

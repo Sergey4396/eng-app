@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const COMPARE_THINGS_LESSON: CourseLesson = {
   slug: "compare-things",
-  title: "Сравниваем вещи",
+  title: "Сравниваем: -er и more",
   subtitle:
     "Учимся сравнивать людей, предметы и города: сравнительная степень с -er и more, исключения better / worse / farther, правописание, than, a bit и much, as…as.",
   sections: [

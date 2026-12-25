@@ -8,194 +8,47 @@ export const STORY_TIME_LESSON: CourseLesson = {
   slug: "story-time",
   title: "Истории о прошлом",
   subtitle:
-    "Повторяем Past Simple и учимся рассказывать истории: Past Continuous, when и while, вопросы и отрицания, -ing формы, слова-связки и рассказ из 6–8 предложений.",
+    "Учимся рассказывать истории: Past Continuous (was / were + -ing), when и while, Past Simple и Past Continuous в одном предложении, отрицания и вопросы, -ing формы, фон истории, слова-связки и рассказ из 6–8 предложений.",
   sections: [
     {
       itemId: "a2-story-time-01",
-      title: "Past Simple: правильные и неправильные глаголы (повторение)",
-      summary: "Повторяем вторую форму глаголов: окончание -ed у правильных и особые формы у неправильных.",
+      title: "Past Continuous: was / were + глагол с -ing (утверждение)",
+      summary: "Учимся строить утвердительные предложения в Past Continuous: was или were плюс глагол с окончанием -ing.",
       blocks: [
         p(
-          "Past Simple рассказывает о том, что уже произошло в прошлом. У правильных глаголов мы прибавляем окончание -ed, а неправильные глаголы нужно запомнить: у них своя вторая форма.",
+          "Past Continuous говорит о действии, которое происходило (длилось) в прошлом. Утвердительное предложение строится просто: подлежащее + was или were + глагол с окончанием -ing.",
         ),
         table(
-          ["Правило", "Как образуется", "Примеры"],
+          ["Кто", "was / were", "Пример"],
           [
-            ["Правильный глагол", "глагол + -ed", "play → played, work → worked, visit → visited"],
-            ["Глагол на -e", "глагол + -d", "live → lived, like → liked"],
-            ["Согласная + y", "y → i + -ed", "study → studied, try → tried"],
-            ["Короткий ударный слог", "удваиваем согласную + -ed", "stop → stopped, drop → dropped"],
-            ["Неправильный глагол", "вторая форма (V2)", "go → went, see → saw, buy → bought, meet → met, take → took"],
+            { cells: ["I", "was", "I was reading at six o'clock."], audio: ["I was reading at six o'clock."] },
+            { cells: ["he / she / it", "was", "She was cooking dinner."], audio: ["She was cooking dinner."] },
+            { cells: ["you / we / they", "were", "They were playing outside."], audio: ["They were playing outside."] },
+            { cells: ["we", "were", "We were watching TV."], audio: ["We were watching TV."] },
           ],
         ),
         note(
-          "В вопросах и отрицаниях используем did + начальную форму глагола: Did you go…? I didn't see him. В утвердительном предложении — только вторая форма: I went, I saw, I bought.",
+          "Запомни пары: I / he / she / it → was, you / we / they → were. Was и were — это формы прошедшего времени глагола be. После was / were глагол всегда стоит с окончанием -ing. Ошибки: They was playing, She were reading, I was read.",
         ),
         quiz(
           [
             q(
-              "Вчера я купил книгу. Выберите правильную форму глагола buy.",
-              ["buyed", "bought", "buied", "buy"],
-              1,
-              "buy — неправильный глагол: buy — bought — bought.",
-            ),
-            q(
-              "Выберите правильное предложение о вчерашнем дне.",
-              ["She studyed English yesterday.", "She studied English yesterday.", "She studies English yesterday.", "She did studied English yesterday."],
-              1,
-              "study → studied: после согласной y меняется на i + ed.",
-            ),
-            q(
-              "В каком предложении Past Simple построен без ошибки?",
-              ["I didn't went to school.", "Did you saw him?", "We stopped at the shop.", "He stoped at the shop."],
-              2,
-              "stop → stopped (удвоение p). После didn't и did — начальная форма: didn't go, Did you see…?",
-            ),
-          ],
-          "Проверь себя",
-        ),
-      ],
-      tasks: [
-        task(
-          "write-1",
-          "Образуй вторую форму глаголов",
-          "write",
-          "~2 мин",
-          "Напиши вторую форму (Past Simple) каждого глагола:\n1. go → ___\n2. see → ___\n3. stop → ___\n4. study → ___\n5. buy → ___\n6. meet → ___",
-          { answer: "1. went\n2. saw\n3. stopped\n4. studied\n5. bought\n6. met" },
-        ),
-        task(
-          "check-1",
-          "Найди и исправь ошибки в Past Simple",
-          "check",
-          "~3 мин",
-          "В каждом предложении есть ошибка. Исправь её:\n1. I goed to the park.\n2. She buyed a new bag.\n3. We did went home.\n4. Did you saw Tom?\n5. He stoped the car.",
-          { answer: "1. I went to the park.\n2. She bought a new bag.\n3. We went home.\n4. Did you see Tom?\n5. He stopped the car." },
-        ),
-        task(
-          "speak-1",
-          "Расскажи, что ты делал вчера",
-          "speak",
-          "~2 мин",
-          "Составь 3–4 предложения о вчерашнем дне, используя Past Simple. Проговори их вслух, затем повтори за диктором.",
-          { audio: ["Yesterday I went to school.", "I met my friend after lessons.", "We played football in the park.", "In the evening I did my homework."] },
-        ),
-      ],
-    },
-    {
-      itemId: "a2-story-time-02",
-      title: "Короткая история о том, что произошло",
-      summary: "Строим короткий рассказ из 4–5 предложений в Past Simple: когда, где, что случилось и чем всё закончилось.",
-      blocks: [
-        p(
-          "Даже самая короткая история должна ответить на вопросы: когда? где? что случилось? что было потом? Для рассказа о прошлом нам нужен Past Simple.",
-        ),
-        list(
-          [
-            "1) Когда: Yesterday / Last Saturday / Two days ago…",
-            "2) Где и с кем: I went to the park with my friend.",
-            "3) Что случилось: We saw a little dog. It was cold and scared.",
-            "4) Что было потом: We took the dog home.",
-            "5) Финал: My mum was happy. We kept the dog!",
-          ],
-          true,
-        ),
-        note(
-          "Связки помогают слушателю следить за событиями: at first (сначала), later (позже), at that moment (в тот момент), in the end (в конце концов). Вопросительное слово what с глаголом happen: What happened? — Что случилось?",
-        ),
-        quiz(
-          [
-            q(
-              "Ты рассказываешь, что было вчера. Выберите правильное начало истории.",
-              ["Yesterday I go to the cinema with my friend.", "Yesterday I went to the cinema with my friend.", "Yesterday I was go to the cinema with my friend.", "Yesterday I gone to the cinema with my friend."],
-              1,
-              "О прошлом рассказываем в Past Simple: go → went.",
-            ),
-            q(
-              "Выберите правильную связку для истории: «Сначала мы пошли в парк. Потом мы купили мороженое».",
-              ["At first we went to the park. Later we bought ice cream.", "At first we went to the park. While we bought ice cream.", "Later we went to the park. At first we bought ice cream.", "In the end we went to the park. At that moment we bought ice cream."],
+              "I ___ reading at six o'clock.",
+              ["was", "were", "did", "am"],
               0,
-              "At first — сначала, later — потом. While соединяет длительные действия, а here — короткие.",
+              "I → was; после was — глагол с -ing: was reading.",
             ),
             q(
-              "— What ___ yesterday? — Nothing special.",
-              ["happened", "happens", "did happened", "was happen"],
-              0,
-              "What happened? — «Что случилось?». В Past Simple у глагола happen форма happened.",
-            ),
-          ],
-          "Проверь себя",
-        ),
-      ],
-      tasks: [
-        task(
-          "write-1",
-          "Напиши 5 предложений о вчерашнем дне",
-          "write",
-          "~4 мин",
-          "Напиши 5 предложений в Past Simple о вчерашнем дне: когда ты встал(а), куда пошёл(ла), что увидел(а), что сделал(а) потом и чем закончился день.",
-          { answer: "Образец: Yesterday I got up at seven. I went to school. After school I met my friend. We played football in the park. In the evening I watched a film with my family." },
-        ),
-        task(
-          "listen-1",
-          "Послушай историю и ответь на вопросы",
-          "listen",
-          "~2 мин",
-          "Нажми 🔊 и послушай три коротких предложения. Запиши, куда пошла Анна, кого она встретила и что они купили.",
-          {
-            audio: ["Yesterday Anna went to the park.", "She met her friend Kate there.", "They bought ice cream and walked home."],
-            answer: "Anna went to the park. She met her friend Kate. They bought ice cream.",
-          },
-        ),
-        task(
-          "speak-1",
-          "Расскажи короткую историю по плану",
-          "speak",
-          "~2 мин",
-          "Расскажи вслух историю из 4–5 предложений по плану из урока: когда, где, что случилось, что было потом, финал.",
-          { audio: ["Last Saturday I went to the park with my friend.", "At first we played football.", "Then we saw a small shop and bought ice cream.", "In the end we went home happy."] },
-        ),
-      ],
-    },
-    {
-      itemId: "a2-story-time-03",
-      title: "Past Continuous: was / were + глагол с -ing",
-      summary: "Учимся образовывать Past Continuous: was и were плюс глагол с окончанием -ing.",
-      blocks: [
-        p(
-          "Past Continuous говорит о действии, которое происходило (длилось) в прошлом. Оно строится просто: was или were + глагол с окончанием -ing.",
-        ),
-        table(
-          ["Тип предложения", "Кто", "Пример"],
-          [
-            { cells: ["Утверждение", "I / he / she / it", "I was reading. She was cooking."], audio: ["I was reading.", "She was cooking."] },
-            { cells: ["Утверждение", "you / we / they", "They were playing outside."], audio: ["They were playing outside."] },
-            { cells: ["Отрицание", "все", "I wasn't sleeping. They weren't listening."], audio: ["I wasn't sleeping.", "They weren't listening."] },
-            { cells: ["Вопрос", "was / were перед подлежащим", "Was she reading? Were they playing?"], audio: ["Was she reading?", "Were they playing?"] },
-          ],
-        ),
-        note(
-          "Запомни пары: I / he / she / it → was, you / we / they → were. Was и were — это формы прошедшего времени глагола be. Ошибка: They was playing, She were reading.",
-        ),
-        quiz(
-          [
-            q(
-              "Выберите правильное предложение в Past Continuous.",
-              ["They was playing football.", "They were playing football.", "They were play football.", "They was play football."],
+              "They ___ playing outside.",
+              ["was", "were", "are", "did"],
               1,
-              "They → were, после were обязателен глагол с -ing: were playing.",
+              "They → were: They were playing outside.",
             ),
             q(
-              "She ___ TV when I came home.",
-              ["were watching", "was watch", "was watching", "watched"],
+              "В каком предложении утверждение в Past Continuous построено правильно?",
+              ["She were cooking dinner.", "She was cook dinner.", "She was cooking dinner.", "She was cooked dinner."],
               2,
-              "She → was; после was нужен глагол с -ing: was watching.",
-            ),
-            q(
-              "Как правильно построить вопрос в Past Continuous?",
-              ["You were sleeping at ten?", "Did you were sleeping at ten?", "Were you sleeping at ten?", "Was you sleeping at ten?"],
-              2,
-              "В вопросе was / were выходит перед подлежащим, а did не нужен: Were you sleeping…?",
+              "She → was, после was — глагол с -ing: was cooking.",
             ),
           ],
           "Проверь себя",
@@ -207,34 +60,34 @@ export const STORY_TIME_LESSON: CourseLesson = {
           "Вставь was или were",
           "write",
           "~2 мин",
-          "Запиши предложения, вставляя was или were:\n1. I ___ doing my homework at six.\n2. They ___ playing football in the yard.\n3. She ___ reading a book.\n4. We ___ watching TV.\n5. He ___ sleeping at nine.",
+          "Запиши предложения, вставляя was или were:\n1. I ___ reading at six o'clock.\n2. They ___ playing outside.\n3. She ___ cooking dinner.\n4. We ___ watching TV.\n5. He ___ doing his homework.",
           { answer: "1. was\n2. were\n3. was\n4. were\n5. was" },
         ),
         task(
           "check-1",
-          "Найди ошибки в Past Continuous",
+          "Найди ошибки в утверждениях",
           "check",
           "~2 мин",
-          "Исправь ошибки:\n1. She were cooking dinner.\n2. I was play football.\n3. They was singing a song.\n4. He was watched TV.\n5. We were listen to music.",
-          { answer: "1. She was cooking dinner.\n2. I was playing football.\n3. They were singing a song.\n4. He was watching TV.\n5. We were listening to music." },
+          "В каждом предложении есть ошибка. Исправь её:\n1. They was playing outside.\n2. She were reading a book.\n3. I was play football.\n4. We were watch TV.\n5. He was cooked dinner.",
+          { answer: "1. They were playing outside.\n2. She was reading a book.\n3. I was playing football.\n4. We were watching TV.\n5. He was cooking dinner." },
         ),
         task(
           "speak-1",
-          "Расскажи, что делали люди",
+          "Проговори, что делали люди",
           "speak",
           "~2 мин",
-          "Посмотри на картинку в учебнике или просто представь вечер вчера. Проговори 4 предложения в Past Continuous о себе и своей семье.",
-          { audio: ["At seven o'clock I was doing my homework.", "My mum was cooking dinner.", "My dad was reading a newspaper.", "My sister was watching TV."] },
+          "Послушай и повтори предложения за диктором, затем скажи 3 своих предложения в Past Continuous о вчерашнем вечере.",
+          { audio: ["I was reading at six o'clock.", "They were playing outside.", "She was cooking dinner.", "We were watching TV."] },
         ),
       ],
     },
     {
-      itemId: "a2-story-time-04",
+      itemId: "a2-story-time-02",
       title: "Действие в определённый момент в прошлом",
       summary: "Говорим, что происходило в конкретный момент прошлого: At eight o'clock yesterday I was having breakfast.",
       blocks: [
         p(
-          "Past Continuous особенно нужен, когда мы называем точный момент в прошлом: at six o'clock, at this time yesterday, from five to six. Действие началось раньше и всё ещё продолжалось в этот момент.",
+          "Past Continuous особенно нужен, когда мы называем точный момент в прошлом: at six o'clock, at eight o'clock yesterday, at this time last week, from five to six. Действие началось раньше и всё ещё продолжалось в этот момент.",
         ),
         table(
           ["Когда происходило", "Пример", "Перевод"],
@@ -246,7 +99,7 @@ export const STORY_TIME_LESSON: CourseLesson = {
           ],
         ),
         note(
-          "Глаголы состояния (like, know, want, have в значении «иметь», be) обычно не употребляются в Continuous: I knew his name (не I was knowing). После was / were всегда стоит форма с -ing: was having, was raining.",
+          "Точный момент в прошлом — главная подсказка для Past Continuous. Глаголы состояния (like, know, want, have в значении «иметь») обычно не употребляются в Continuous: I knew his name (не I was knowing). После was / were всегда стоит форма с -ing: was having, was raining.",
         ),
         quiz(
           [
@@ -257,7 +110,7 @@ export const STORY_TIME_LESSON: CourseLesson = {
               "Действие длилось в точный момент прошлого (at eight o'clock yesterday): I was having.",
             ),
             q(
-              "Выбери правильное предложение о том, что ты делал вчера в это время.",
+              "Что ты делал вчера в это время? Выбери правильное предложение.",
               ["At this time yesterday I was walk in the park.", "At this time yesterday I were walking in the park.", "At this time yesterday I was walking in the park.", "At this time yesterday I walked in the park."],
               2,
               "I → was; после was — глагол с -ing: was walking. Точный момент в прошлом требует Past Continuous.",
@@ -282,6 +135,17 @@ export const STORY_TIME_LESSON: CourseLesson = {
           { answer: "Образец: At seven o'clock I was having breakfast. At eight o'clock I was going to school. From five to six I was doing my homework. At this time yesterday I was playing football." },
         ),
         task(
+          "listen-1",
+          "Послушай и запиши время и действие",
+          "listen",
+          "~2 мин",
+          "Нажми 🔊 и послушай 4 предложения. Запиши, в какое время происходило каждое действие и что делал Том.",
+          {
+            audio: ["At eight o'clock Tom was having breakfast.", "At ten o'clock he was playing football in the park.", "From two to four he was doing his homework.", "At six o'clock he was walking home."],
+            answer: "1) eight o'clock — having breakfast\n2) ten o'clock — playing football in the park\n3) from two to four — doing his homework\n4) six o'clock — walking home",
+          },
+        ),
+        task(
           "speak-1",
           "Проговори время и действие",
           "speak",
@@ -292,24 +156,24 @@ export const STORY_TIME_LESSON: CourseLesson = {
       ],
     },
     {
-      itemId: "a2-story-time-05",
+      itemId: "a2-story-time-03",
       title: "When и while: соединяем действия",
       summary: "Соединяем длительное действие (Past Continuous) и короткое (Past Simple) с помощью when и while.",
       blocks: [
         p(
-          "В истории одно действие часто прерывает другое. Длительное действие мы ставим в Past Continuous, а короткое — в Past Simple. Соединяют их слова when и while.",
+          "В истории одно действие часто происходит на фоне другого. Длительное действие мы ставим в Past Continuous, короткое — в Past Simple, а соединяем их словами when («когда») и while («пока, в то время как»).",
         ),
         table(
           ["Схема", "Пример", "Перевод"],
           [
             { cells: ["… was doing when did", "I was watching TV when the phone rang.", "Я смотрел телевизор, когда зазвонил телефон."], audio: ["I was watching TV when the phone rang."] },
-            { cells: ["When did, … was doing", "When I saw him, he was walking his dog.", "Когда я увидел его, он гулял с собакой."], audio: ["When I saw him, he was walking his dog."] },
             { cells: ["While was doing, … was doing", "While she was cooking, he was reading.", "Пока она готовила, он читал."], audio: ["While she was cooking, he was reading."] },
             { cells: ["While was doing, did", "While I was walking, it started to rain.", "Пока я гулял, пошёл дождь."], audio: ["While I was walking, it started to rain."] },
+            { cells: ["When did, … was doing", "When she called, I was having a shower.", "Когда она позвонила, я принимал душ."], audio: ["When she called, I was having a shower."] },
           ],
         ),
         note(
-          "When обычно стоит перед коротким действием (Past Simple), while — перед длительным (Past Continuous). Если часть с when или while стоит в начале предложения, после неё ставим запятую.",
+          "When чаще стоит перед коротким действием (Past Simple), while — перед длительным (Past Continuous). Если часть с when или while стоит в начале предложения, после неё ставим запятую. С коротким действием while обычно не используем: не While the phone rang…, а When the phone rang….",
         ),
         quiz(
           [
@@ -326,10 +190,10 @@ export const STORY_TIME_LESSON: CourseLesson = {
               "While соединяет два длительных действия: was cooking и was reading.",
             ),
             q(
-              "В каком предложении длительное действие правильно прервано коротким?",
-              ["When I saw him, he walked his dog.", "When I saw him, he was walking his dog.", "When I was seeing him, he walked his dog.", "When I saw him, he were walking his dog."],
+              "While they ___ football, it started to rain.",
+              ["played", "were playing", "was playing", "play"],
               1,
-              "Короткое saw прерывает длительное was walking. He → was, а не were.",
+              "They → were; после were — глагол с -ing: were playing. It started — короткое действие.",
             ),
           ],
           "Проверь себя",
@@ -363,30 +227,30 @@ export const STORY_TIME_LESSON: CourseLesson = {
       ],
     },
     {
-      itemId: "a2-story-time-06",
-      title: "Past Simple или Past Continuous",
-      summary: "Различаем короткое законченное действие (Past Simple) и длительное действие в процессе (Past Continuous).",
+      itemId: "a2-story-time-04",
+      title: "Past Simple и Past Continuous в одном предложении",
+      summary: "Различаем короткое законченное действие (Past Simple) и длительное действие (Past Continuous) в одном предложении.",
       blocks: [
         p(
-          "Past Simple называет короткое, законченное действие или просто факт в прошлом. Past Continuous показывает, что действие длилось в определённый момент, часто это «фон» для другого события.",
+          "В одном предложении часто встречаются оба времени. Past Simple называет короткое, законченное действие — то, что произошло. Past Continuous показывает длительное действие, которое было в процессе в этот момент, — «фон» для короткого события.",
         ),
         table(
           ["Вопрос", "Past Simple", "Past Continuous"],
           [
             ["Какое действие?", "короткое, законченное", "длительное, был в процессе"],
-            ["Слова-подсказки", "yesterday, two days ago, in 2020, when I was five", "at six o'clock, all evening, while, when the phone rang"],
+            ["Слова-подсказки", "yesterday, two days ago, in 2020, when + короткое действие", "at six o'clock, all evening, while"],
             ["Пример", "When I saw him, he crossed the road.", "When I saw him, he was crossing the road."],
             ["Перевод", "Когда я увидел его, он перешёл дорогу (закончил действие).", "Когда я увидел его, он как раз переходил дорогу (был в процессе)."],
           ],
         ),
         list([
-          "I read the book and closed it. — Я прочитал книгу и закрыл её. (короткие действия)",
-          "At eight o'clock I was reading a book. — В восемь часов я читал книгу. (длительное действие)",
-          "It was raining when we left the house. — Шёл дождь, когда мы вышли из дома. (фон + событие)",
-          "It rained yesterday. — Вчера шёл дождь. (просто факт)",
+          "When I saw him, he was walking his dog. — Когда я увидел его, он гулял с собакой. (saw — короткое действие, was walking — длительное)",
+          "I read the book and closed it. — Я прочитал книгу и закрыл её. (два коротких действия подряд)",
+          "It was raining when we left the house. — Шёл дождь, когда мы вышли из дома. (длительный фон + короткое событие)",
+          "It rained yesterday. — Вчера шёл дождь. (просто факт, без фона)",
         ]),
         note(
-          "В одной истории сначала часто дают фон: I was walking home… (Past Continuous), а потом событие: …when I saw a little dog. (Past Simple). Слова while и at that moment — подсказка для Past Continuous, слова ago, yesterday, last week — для Past Simple.",
+          "Смотри на смысл: если действие длилось какое-то время — это Past Continuous (was walking, was raining, was cooking); если это одно мгновение или факт — Past Simple (saw, rang, came, left). Слова while и at that moment подсказывают Past Continuous, слова ago, yesterday, last week — Past Simple.",
         ),
         quiz(
           [
@@ -403,10 +267,10 @@ export const STORY_TIME_LESSON: CourseLesson = {
               "While + длительное действие: I was doing. Did — короткое законченное действие.",
             ),
             q(
-              "В каком предложении короткое действие прерывает длительное?",
-              ["While I was sleeping, the phone rang.", "While I slept, the phone was ringing.", "While I was sleeping, the phone was ringing.", "While I slept, the phone rang."],
+              "Какое предложение правильно описывает длительное действие на фоне короткого события?",
+              ["When the phone rang, I was having dinner.", "When the phone rang, I had dinner.", "When the phone was ringing, I had dinner.", "When the phone rang, I were having dinner."],
               0,
-              "Сон — длительный фон (was sleeping), звонок — короткое действие (rang).",
+              "Длительный фон — was having, короткое событие — rang. I → was, а не were.",
             ),
           ],
           "Проверь себя",
@@ -440,45 +304,43 @@ export const STORY_TIME_LESSON: CourseLesson = {
       ],
     },
     {
-      itemId: "a2-story-time-07",
-      title: "Вопросы и отрицания в Past Continuous",
-      summary: "Строим вопросы Was / Were…? и отрицания wasn't / weren't.",
+      itemId: "a2-story-time-05",
+      title: "Отрицания в Past Continuous",
+      summary: "Строим отрицательные предложения в Past Continuous: wasn't и weren't плюс глагол с окончанием -ing.",
       blocks: [
         p(
-          "Чтобы спросить, что человек делал в прошлом, выносим was или were перед подлежащим. Чтобы сказать, что действие не происходило, добавляем частицу not.",
+          "Чтобы сказать, что действие в прошлом не происходило, ставим not после was или were. Получаем сокращённые формы wasn't (was not) и weren't (were not). Глагол после них, как и в утверждении, стоит с окончанием -ing.",
         ),
         table(
-          ["Тип предложения", "Форма", "Пример"],
+          ["Кто", "Отрицание", "Пример"],
           [
-            { cells: ["Утверждение", "was / were + -ing", "It was raining at five. They were sleeping."], audio: ["It was raining at five."] },
-            { cells: ["Отрицание", "wasn't / weren't + -ing", "It wasn't raining. They weren't sleeping."], audio: ["It wasn't raining at five.", "They weren't sleeping."] },
-            { cells: ["Общий вопрос", "Was / Were + подлежащее + -ing…?", "Was it raining at five? Were they sleeping?"], audio: ["Was it raining at five?", "Were they sleeping?"] },
-            { cells: ["Короткий ответ", "Yes, … was / were. / No, … wasn't / weren't.", "Yes, it was. / No, it wasn't."], audio: ["Yes, it was.", "No, it wasn't."] },
-            { cells: ["Вопрос со словом", "What / Where + was / were + … -ing?", "What were you doing at eight?"], audio: ["What were you doing at eight?"] },
+            { cells: ["I / he / she / it", "wasn't (was not)", "It wasn't raining at five. He wasn't sleeping."], audio: ["It wasn't raining at five.", "He wasn't sleeping."] },
+            { cells: ["you / we / they", "weren't (were not)", "They weren't sleeping. We weren't watching TV."], audio: ["They weren't sleeping.", "We weren't watching TV."] },
+            { cells: ["Полная форма", "was not / were not", "It was not raining at five. They were not sleeping."], audio: ["It was not raining at five.", "They were not sleeping."] },
           ],
         ),
         note(
-          "wasn't = was not, weren't = were not. В вопросах и отрицаниях did не нужен: Were you sleeping? (не Did you were sleeping?), I wasn't sleeping (не I didn't was sleeping).",
+          "В отрицании did не нужен: It wasn't raining (не It didn't raining, не It wasn't rain). Помни: wasn't — для I / he / she / it, weren't — для you / we / they. Ошибки: They wasn't sleeping, He weren't listening.",
         ),
         quiz(
           [
             q(
-              "___ it raining at five o'clock?",
-              ["Was", "Were", "Did", "Is"],
+              "It ___ raining at five o'clock.",
+              ["wasn't", "weren't", "didn't", "isn't"],
               0,
-              "It → was. Вопрос: Was it raining…?",
+              "It → wasn't (was not): It wasn't raining at five.",
             ),
             q(
               "They ___ sleeping when I came home.",
               ["wasn't", "weren't", "didn't", "aren't"],
               1,
-              "They → weren't (were not).",
+              "They → weren't (were not): They weren't sleeping.",
             ),
             q(
-              "— Were you watching TV at nine? — No, I ___.",
-              ["wasn't", "weren't", "didn't", "don't"],
-              0,
-              "Короткий ответ на вопрос с Were you…?: No, I wasn't.",
+              "В каком предложении отрицание в Past Continuous построено правильно?",
+              ["He weren't listening to music.", "He wasn't listen to music.", "He wasn't listening to music.", "He didn't listening to music."],
+              2,
+              "He → wasn't, после него — глагол с -ing: wasn't listening.",
             ),
           ],
           "Проверь себя",
@@ -487,50 +349,121 @@ export const STORY_TIME_LESSON: CourseLesson = {
       tasks: [
         task(
           "write-1",
-          "Составь вопросы и отрицания",
+          "Перепиши предложения в отрицание",
           "write",
           "~3 мин",
-          "Переделай предложения в вопросы и отрицания:\n1. She was reading at eight. (вопрос)\n2. They were playing football. (отрицание)\n3. It was raining in the morning. (вопрос)\n4. We were watching TV at nine. (отрицание)",
-          { answer: "1. Was she reading at eight?\n2. They weren't playing football.\n3. Was it raining in the morning?\n4. We weren't watching TV at nine." },
+          "Перепиши предложения, используя wasn't или weren't:\n1. It was raining at five. →\n2. They were sleeping. →\n3. She was reading at eight. →\n4. We were playing football. →\n5. He was doing his homework. →",
+          { answer: "1. It wasn't raining at five.\n2. They weren't sleeping.\n3. She wasn't reading at eight.\n4. We weren't playing football.\n5. He wasn't doing his homework." },
+        ),
+        task(
+          "check-1",
+          "Найди ошибки в отрицаниях",
+          "check",
+          "~2 мин",
+          "В каждом предложении есть ошибка. Исправь её:\n1. They wasn't sleeping.\n2. He weren't listening to music.\n3. It wasn't rain at five.\n4. We didn't were watching TV.\n5. She wasn't cooked dinner.",
+          { answer: "1. They weren't sleeping.\n2. He wasn't listening to music.\n3. It wasn't raining at five.\n4. We weren't watching TV.\n5. She wasn't cooking dinner." },
+        ),
+        task(
+          "speak-1",
+          "Скажи, что ты не делал",
+          "speak",
+          "~2 мин",
+          "Проговори вслух 4 предложения с wasn't / weren't о вчерашнем вечере: что ты и твоя семья не делали. Повтори образцы за диктором.",
+          { audio: ["At eight o'clock I wasn't sleeping.", "I wasn't watching TV at nine.", "My brother wasn't doing his homework.", "They weren't playing football at six."] },
+        ),
+      ],
+    },
+    {
+      itemId: "a2-story-time-06",
+      title: "Вопросы в Past Continuous",
+      summary: "Строим общие вопросы Was / Were…?, вопросы со словами What и Where и отвечаем на них кратко.",
+      blocks: [
+        p(
+          "Чтобы задать вопрос в Past Continuous, выносим was или were перед подлежащим: Was it raining at five? Were they sleeping? Если есть вопросительное слово (what, where, who), оно стоит первым: What were you doing at eight o'clock?",
+        ),
+        table(
+          ["Тип вопроса", "Форма", "Пример"],
+          [
+            { cells: ["Общий вопрос", "Was / Were + подлежащее + -ing…?", "Was it raining at five? Were they sleeping?"], audio: ["Was it raining at five?", "Were they sleeping?"] },
+            { cells: ["Вопрос со словом", "What / Where + was / were + … -ing?", "What were you doing at eight o'clock? Where were you going?"], audio: ["What were you doing at eight o'clock?", "Where were you going?"] },
+            { cells: ["Краткий ответ «да»", "Yes, … was / were.", "Yes, it was. / Yes, they were."], audio: ["Yes, it was.", "Yes, they were."] },
+            { cells: ["Краткий ответ «нет»", "No, … wasn't / weren't.", "No, it wasn't. / No, they weren't."], audio: ["No, it wasn't.", "No, they weren't."] },
+          ],
+        ),
+        note(
+          "В вопросах did не нужен: Was it raining…? (не Did it was raining…?), What were you doing…? (не What did you were doing…?). В кратком ответе повторяем was / were: — Was it raining at five? — No, it wasn't. — Were they sleeping? — Yes, they were.",
+        ),
+        quiz(
+          [
+            q(
+              "___ it raining at five o'clock?",
+              ["Was", "Were", "Did", "Is"],
+              0,
+              "It → was. Вопрос: Was it raining at five?",
+            ),
+            q(
+              "— Were they sleeping at ten? — No, they ___.",
+              ["wasn't", "weren't", "didn't", "don't"],
+              1,
+              "They → weren't. Краткий ответ на вопрос с Were they…?: No, they weren't.",
+            ),
+            q(
+              "Выберите правильный вопрос в Past Continuous.",
+              ["What you were doing at eight o'clock?", "What were you doing at eight o'clock?", "What did you were doing at eight o'clock?", "What was you doing at eight o'clock?"],
+              1,
+              "Вопросительное слово + were + подлежащее + глагол с -ing: What were you doing at eight o'clock?",
+            ),
+          ],
+          "Проверь себя",
+        ),
+      ],
+      tasks: [
+        task(
+          "write-1",
+          "Составь вопросы из слов",
+          "write",
+          "~3 мин",
+          "Составь вопросы:\n1. it / raining / was / at five ?\n2. you / what / doing / were / at eight o'clock ?\n3. they / sleeping / were / at ten ?\n4. where / going / you / were / at five ?",
+          { answer: "1. Was it raining at five?\n2. What were you doing at eight o'clock?\n3. Were they sleeping at ten?\n4. Where were you going at five?" },
         ),
         task(
           "speak-1",
           "Спроси и ответь",
           "speak",
           "~2 мин",
-          "Задай вслух 3 вопроса с Was / Were…? о вчерашнем вечере и сам(а) ответь на них кратко. Повтори образцы за диктором.",
-          { audio: ["Were you watching TV at eight?", "No, I wasn't. I was doing my homework.", "Was it raining in the morning?", "Yes, it was."] },
+          "Задай вслух 3 вопроса с Was / Were…? и What were you doing…? о вчерашнем вечере и сам(а) ответь на них кратко. Повтори образцы за диктором.",
+          { audio: ["Was it raining at five? No, it wasn't.", "Were you watching TV at eight? Yes, I was.", "What were you doing at eight o'clock? I was doing my homework."] },
         ),
         task(
           "check-1",
-          "Найди ошибки в вопросах и отрицаниях",
+          "Найди ошибки в вопросах",
           "check",
           "~2 мин",
-          "Исправь ошибки:\n1. Did you were sleeping at ten?\n2. Was they playing chess?\n3. He weren't listening to music.\n4. I didn't was watching TV.",
-          { answer: "1. Were you sleeping at ten?\n2. Were they playing chess?\n3. He wasn't listening to music.\n4. I wasn't watching TV." },
+          "Исправь ошибки:\n1. Did you were sleeping at ten?\n2. Was they playing chess?\n3. What you were doing at eight?\n4. Were he listening to music?",
+          { answer: "1. Were you sleeping at ten?\n2. Were they playing chess?\n3. What were you doing at eight?\n4. Was he listening to music?" },
         ),
       ],
     },
     {
-      itemId: "a2-story-time-08",
-      title: "Образование -ing форм",
-      summary: "Правила прибавления -ing: running, making, lying, writing — без ошибок в написании.",
+      itemId: "a2-story-time-07",
+      title: "Образование -ing форм: правила и особые случаи",
+      summary: "Правила прибавления -ing: running, making, lying, writing и другие особые случаи.",
       blocks: [
         p(
-          "Чтобы образовать Past Continuous, нужно правильно прибавить -ing к глаголу. В основном пишем просто -ing, но есть несколько важных правил.",
+          "Чтобы образовать Past Continuous, нужно правильно прибавить -ing к глаголу. В большинстве случаев пишем просто -ing, но есть несколько правил и особых случаев, которые нужно запомнить.",
         ),
         table(
           ["Правило", "Примеры"],
           [
             ["Обычный случай: + -ing", "read → reading, play → playing, study → studying"],
-            ["Немая -e в конце отпадает", "make → making, write → writing, come → coming, have → having"],
+            ["Немая -e в конце отпадает", "make → making, write → writing, come → coming, dance → dancing"],
             ["Короткий ударный слог: удваиваем согласную", "run → running, sit → sitting, swim → swimming, get → getting, stop → stopping"],
-            ["-ie → -y", "lie → lying, die → dying"],
+            ["-ie → -y", "lie → lying, die → dying, tie → tying"],
             ["Глаголы на -y", "play → playing, study → studying (y не меняется)"],
           ],
         ),
         note(
-          "Сравни: write → writing (немая e уходит), но sit → sitting (удваиваем t). Удвоение зависит от ударения и краткости гласного: visit → visiting (ударение на втором слоге, согласная не удваивается).",
+          "Сравни: write → writing (немая e уходит), но sit → sitting (удваиваем t). Удвоение зависит от ударения и краткости гласного: visit → visiting (ударение на втором слоге, согласная не удваивается), begin → beginning (ударение на последнем слоге). В британском английском l на конце удваивается: travel → travelling.",
         ),
         quiz(
           [
@@ -561,25 +494,105 @@ export const STORY_TIME_LESSON: CourseLesson = {
           "write-1",
           "Образуй -ing формы",
           "write",
-          "~2 мин",
-          "Напиши -ing форму глаголов:\n1. run → ___\n2. make → ___\n3. lie → ___\n4. write → ___\n5. swim → ___\n6. get → ___\n7. play → ___\n8. stop → ___",
-          { answer: "1. running\n2. making\n3. lying\n4. writing\n5. swimming\n6. getting\n7. playing\n8. stopping" },
+          "~3 мин",
+          "Напиши -ing форму глаголов:\n1. run → ___\n2. make → ___\n3. lie → ___\n4. write → ___\n5. swim → ___\n6. get → ___\n7. dance → ___\n8. stop → ___\n9. travel → ___\n10. tie → ___",
+          { answer: "1. running\n2. making\n3. lying\n4. writing\n5. swimming\n6. getting\n7. dancing\n8. stopping\n9. travelling\n10. tying" },
         ),
         task(
           "check-1",
           "Найди ошибки в -ing формах",
           "check",
           "~2 мин",
-          "Исправь ошибки:\n1. He was siting on the sofa.\n2. She was writeing a letter.\n3. They were swiming in the river.\n4. The dog was lieing on the floor.",
-          { answer: "1. He was sitting on the sofa.\n2. She was writing a letter.\n3. They were swimming in the river.\n4. The dog was lying on the floor." },
+          "Исправь ошибки:\n1. He was siting on the sofa.\n2. She was writeing a letter.\n3. They were swiming in the river.\n4. The dog was lieing on the floor.\n5. We were traveleing in summer.",
+          { answer: "1. He was sitting on the sofa.\n2. She was writing a letter.\n3. They were swimming in the river.\n4. The dog was lying on the floor.\n5. We were travelling in summer." },
         ),
         task(
           "repeat-1",
           "Повтори -ing формы через 1 и 3 дня",
           "repeat",
           "~2 мин за подход",
-          "Через 1 день напиши по памяти -ing формы 8 глаголов из задания write-1. Через 3 дня повтори их вслух за диктором.",
-          { audio: ["run — running", "make — making", "lie — lying", "write — writing", "swim — swimming", "get — getting", "play — playing", "stop — stopping"], repeat: "2 подхода: через 1 и 3 дня." },
+          "Через 1 день напиши по памяти -ing формы 10 глаголов из задания write-1. Через 3 дня повтори их вслух за диктором.",
+          { audio: ["run — running", "make — making", "lie — lying", "write — writing", "swim — swimming", "get — getting", "dance — dancing", "stop — stopping", "travel — travelling", "tie — tying"], repeat: "2 подхода: через 1 и 3 дня." },
+        ),
+      ],
+    },
+    {
+      itemId: "a2-story-time-08",
+      title: "Фон истории: погода, люди и обстановка",
+      summary: "Описываем фон истории: It was a cold evening. The wind was blowing. People were hurrying home.",
+      blocks: [
+        p(
+          "Любая история начинается с фона: где и когда происходит действие, какая была погода, что делали люди вокруг. Для этого используем Past Continuous: It was a cold evening. The wind was blowing. People were hurrying home.",
+        ),
+        table(
+          ["Что описываем", "Пример", "Перевод"],
+          [
+            { cells: ["Погода", "It was a cold evening. The wind was blowing.", "Был холодный вечер. Дул ветер."], audio: ["It was a cold evening. The wind was blowing."] },
+            { cells: ["Люди", "People were hurrying home.", "Люди спешили домой."], audio: ["People were hurrying home."] },
+            { cells: ["Место и обстановка", "The streets were empty. A dog was barking somewhere.", "Улицы были пустыми. Где-то лаяла собака."], audio: ["The streets were empty.", "A dog was barking somewhere."] },
+            { cells: ["Звуки вокруг", "Music was playing in a café. Someone was singing.", "В кафе играла музыка. Кто-то пел."], audio: ["Music was playing in a café.", "Someone was singing."] },
+          ],
+        ),
+        list([
+          "It was a cold evening. The wind was blowing. People were hurrying home.",
+          "It was a warm summer morning. The sun was shining. Children were playing in the park.",
+          "It was a rainy afternoon. It was raining hard. People were carrying umbrellas.",
+          "It was late at night. The streets were empty. A dog was barking somewhere.",
+        ]),
+        note(
+          "Для фона подходят: It was… (было…), The wind was blowing / The sun was shining, People were… (люди что-то делали), There were… (были…). Не забывай про was / were: It was cold, The streets were empty, People were hurrying. Фон — это длительное действие, поэтому Past Continuous.",
+        ),
+        quiz(
+          [
+            q(
+              "It was a cold evening. The wind ___.",
+              ["was blowing", "were blowing", "was blow", "is blowing"],
+              0,
+              "The wind → it, значит was blowing. Фон истории — Past Continuous.",
+            ),
+            q(
+              "People ___ home.",
+              ["was hurrying", "were hurrying", "were hurry", "was hurry"],
+              1,
+              "People — множественное число → were hurrying.",
+            ),
+            q(
+              "Какое предложение правильно описывает обстановку вокруг?",
+              ["The streets were empty. A dog was barking somewhere.", "The streets was empty. A dog was barking somewhere.", "The streets were empty. A dog were barking somewhere.", "The streets were empty. A dog was bark somewhere."],
+              0,
+              "The streets → were; a dog → was barking (глагол с -ing).",
+            ),
+          ],
+          "Проверь себя",
+        ),
+      ],
+      tasks: [
+        task(
+          "write-1",
+          "Опиши фон истории",
+          "write",
+          "~4 мин",
+          "Представь холодный вечер: дует ветер, люди спешат домой. Напиши 4–5 предложений-фона, используя was / were + глагол с -ing.",
+          { answer: "Образец: It was a cold evening. The wind was blowing. It was getting dark. People were hurrying home. The streets were almost empty." },
+        ),
+        task(
+          "listen-1",
+          "Послушай и опиши картинку",
+          "listen",
+          "~2 мин",
+          "Нажми 🔊 и послушай описание фона. Запиши, какая была погода, что делали люди и что происходило на улице.",
+          {
+            audio: ["It was a cold evening. The wind was blowing.", "People were hurrying home. They were carrying umbrellas.", "It was raining. A dog was barking somewhere."],
+            answer: "Погода: холодный вечер (cold evening), дул ветер (the wind was blowing), шёл дождь (it was raining). Люди: спешили домой (were hurrying home) и несли зонты (were carrying umbrellas). На улице: лаяла собака (a dog was barking somewhere).",
+          },
+        ),
+        task(
+          "speak-1",
+          "Опиши фон своей истории",
+          "speak",
+          "~2 мин",
+          "Придумай начало своей истории: опиши погоду, людей и обстановку вокруг (4–5 предложений в Past Continuous). Повтори образцы за диктором.",
+          { audio: ["It was a cold evening. The wind was blowing.", "People were hurrying home.", "It was raining hard.", "The streets were empty. A dog was barking somewhere."] },
         ),
       ],
     },

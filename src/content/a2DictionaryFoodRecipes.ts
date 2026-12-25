@@ -4,7 +4,7 @@ import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FOOD_RECIPES_TOPIC: DictionaryTopicData = {
   slug: "food-recipes",
-  title: "Еда и рецепты",
+  title: "Кухня и рецепты",
   description:
     "Готовим по рецепту: кухонные глаголы, посуда, продукты, вкусы и слова-подсказки для порядка действий.",
   words: [

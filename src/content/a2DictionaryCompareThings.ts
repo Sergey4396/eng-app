@@ -1,10 +1,10 @@
-// Словарь A2 · Тема «Сравниваем вещи».
+// Словарь A2 · Тема «Сравниваем: -er и more».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const COMPARE_THINGS_TOPIC: DictionaryTopicData = {
   slug: "compare-things",
-  title: "Сравниваем вещи",
+  title: "Сравниваем: -er и more",
   description: "Слова и фразы для сравнения людей, предметов и городов: than, more, better, a bit, much, as…as и другие.",
   words: [
     word("comparative", "comparative", "/kəmˈpærətɪv/", "сравнительная степень", "The comparative of 'fast' is 'faster'.", "Сравнительная степень слова fast — faster.", "-er для коротких прилагательных, more — для длинных"),
@@ -33,9 +33,9 @@ export const COMPARE_THINGS_TOPIC: DictionaryTopicData = {
     word("soft", "soft", "/sɒft/", "мягкий", "This pillow is softer than that one.", "Эта подушка мягче той.", "антоним: hard — твёрдый"),
     word("old-fashioned", "old-fashioned", "/ˌəʊld ˈfæʃnd/", "старомодный", "My coat is old-fashioned, but it's warmer than a new one.", "Моё пальто старомодное, но оно теплее нового.", "антоним: modern — современный"),
     word("popular", "popular", "/ˈpɒpjələ/", "популярный", "Football is more popular than tennis in my school.", "Футбол популярнее тенниса в моей школе.", "popular → more popular"),
-    word("relaxing", "relaxing", "/rɪˈlæksɪŋ/", "расслабляющий, спокойный", "Reading is more relaxing than playing computer games.", "Чтение расслабляет больше, чем компьютерные игры.", "relax — расслабляться"),
+    word("tiring", "tiring", "/ˈtaɪərɪŋ/", "утомительный, утомляющий", "A long car trip is tiring.", "Долгая поездка на машине утомительна.", "о занятии: a tiring day; о человеке — tired (уставший)"),
     word("useful", "useful", "/ˈjuːsfl/", "полезный", "This app is more useful than that one.", "Это приложение полезнее того.", "useful → more useful"),
     word("safe", "safe", "/seɪf/", "безопасный", "This road is safer than that one.", "Эта дорога безопаснее той.", "safe → safer; safety — безопасность"),
-    word("similar", "similar", "/ˈsɪmələ/", "похожий", "My bike is similar to yours.", "Мой велосипед похож на твой.", "similar to — похожий на; антоним: different from"),
+    word("shallow", "shallow", "/ˈʃæləʊ/", "мелкий, неглубокий", "The river is shallow here, so children can swim.", "Здесь река мелкая, поэтому дети могут купаться.", "антоним: deep — глубокий"),
   ],
 };

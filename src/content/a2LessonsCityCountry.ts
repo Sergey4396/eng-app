@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const CITY_COUNTRY_LESSON: CourseLesson = {
   slug: "city-country",
-  title: "Город и деревня",
+  title: "Жизнь в городе и деревне",
   subtitle:
     "Учимся говорить о городе и деревне: места и объекты, местоимения some-, any-, no-, every-, плюсы и минусы жизни, сравнения, there is / there are, рассказ о своём городе или деревне и текст «Город или деревня».",
   sections: [

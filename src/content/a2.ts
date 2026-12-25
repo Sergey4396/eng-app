@@ -25,43 +25,43 @@ export const A2_GROUPS: A2Group[] = [
     items: [
       {
         id: "a2-story-time-01",
-        text: "Узнаю и образую Past Simple правильных и неправильных глаголов (повторение).",
-        example: "go → went, see → saw, stop → stopped, study → studied, buy → bought",
-      },
-      {
-        id: "a2-story-time-02",
-        text: "Рассказываю, что произошло в прошлом, короткими историями.",
-        example: "Yesterday I met my friend. We went to the park and played football.",
-      },
-      {
-        id: "a2-story-time-03",
-        text: "Строю Past Continuous: was / were + глагол с -ing.",
+        text: "Строю Past Continuous: was / were + глагол с -ing (утверждение).",
         example: "I was reading at six o'clock. They were playing outside.",
       },
       {
-        id: "a2-story-time-04",
+        id: "a2-story-time-02",
         text: "Использую Past Continuous для действия, которое длилось в определённый момент в прошлом.",
         example: "At eight o'clock yesterday I was having breakfast.",
       },
       {
-        id: "a2-story-time-05",
+        id: "a2-story-time-03",
         text: "Соединяю действия в прошлом с помощью when и while.",
         example: "I was watching TV when the phone rang. While she was cooking, he was reading.",
       },
       {
-        id: "a2-story-time-06",
-        text: "Различаю Past Simple (короткое действие) и Past Continuous (длительное действие).",
+        id: "a2-story-time-04",
+        text: "Различаю Past Simple (короткое действие) и Past Continuous (длительное действие) в одном предложении.",
         example: "When I saw him, he was walking his dog.",
       },
       {
+        id: "a2-story-time-05",
+        text: "Строю отрицания в Past Continuous.",
+        example: "It wasn't raining at five. They weren't sleeping.",
+      },
+      {
+        id: "a2-story-time-06",
+        text: "Задаю вопросы в Past Continuous.",
+        example: "Was it raining at five? — No, it wasn't. What were you doing at eight o'clock?",
+      },
+      {
         id: "a2-story-time-07",
-        text: "Строю вопросы и отрицания в Past Continuous.",
-        example: "Was it raining at five? — No, it wasn't. They weren't sleeping.",
+        text: "Образую -ing формы для Past Continuous: удвоение согласной, -e и -ie → -y (run → running, lie → lying).",
+        example: "run → running, make → making, lie → lying, write → writing",
       },
       {
         id: "a2-story-time-08",
-        text: "Правильно образую -ing формы глаголов.",
-        example: "run → running, make → making, lie → lying, write → writing",
+        text: "Описываю фон истории: погоду, людей и обстановку вокруг.",
+        example: "It was a cold evening. The wind was blowing. People were hurrying home.",
       },
       {
         id: "a2-story-time-09",
@@ -300,54 +300,54 @@ export const A2_GROUPS: A2Group[] = [
     items: [
       {
         id: "a2-rules-advice-01",
-        text: "Говорю об обязанностях с must и have to.",
-        example: "You must wear a helmet. I have to do my homework every day.",
-      },
-      {
-        id: "a2-rules-advice-02",
-        text: "Использую mustn't для строгого запрета.",
-        example: "You mustn't smoke here. Students mustn't run in the corridor.",
-      },
-      {
-        id: "a2-rules-advice-03",
-        text: "Задаю вопросы и строю отрицания с have to.",
-        example: "Do you have to wear a uniform? — Yes, I do. I don't have to get up early on Sunday.",
-      },
-      {
-        id: "a2-rules-advice-04",
-        text: "Даю советы и рекомендации с should / shouldn't.",
-        example: "You should go to bed earlier. You shouldn't eat so much sugar.",
-      },
-      {
-        id: "a2-rules-advice-05",
-        text: "Различаю must (я сам считаю важным) и have to (обязанность по правилам).",
+        text: "Различаю must и have to: личное решение и обязанность по правилам.",
         example: "I must call my mum. — Мне нужно позвонить маме. I have to wear a uniform. — По правилам школы.",
       },
       {
-        id: "a2-rules-advice-06",
-        text: "Правильно использую mustn't (нельзя) и don't have to (не обязательно).",
+        id: "a2-rules-advice-02",
+        text: "Различаю mustn't (строгий запрет) и don't have to (не обязательно).",
         example: "You mustn't park here. — Парковаться запрещено. You don't have to come early. — Тебе не обязательно приходить рано.",
       },
       {
+        id: "a2-rules-advice-03",
+        text: "Строю вопросы и краткие ответы с have to.",
+        example: "Do you have to wear a uniform? — Yes, I do. / No, I don't. Does she have to get up early?",
+      },
+      {
+        id: "a2-rules-advice-04",
+        text: "Строю отрицания с have to / has to.",
+        example: "I don't have to get up early on Sunday. He doesn't have to help me.",
+      },
+      {
+        id: "a2-rules-advice-05",
+        text: "Даю советы с should / shouldn't в конкретных ситуациях (учёба, друзья, покупки).",
+        example: "You should talk to your teacher. You shouldn't buy it if it's too expensive.",
+      },
+      {
+        id: "a2-rules-advice-06",
+        text: "Спрашиваю совета: What should I do? / Should I…? — и отвечаю.",
+        example: "What should I do? — You should ask your parents. Should I buy this game? — I don't think so.",
+      },
+      {
         id: "a2-rules-advice-07",
-        text: "Говорю о правилах в школе, дома и на улице.",
-        example: "At school we must be on time. At home we have to tidy our rooms.",
+        text: "Говорю о правилах в школе, дома и на улице с must / mustn't / can't.",
+        example: "At school we must be on time. You can't park here. We mustn't run in the corridor.",
       },
       {
         id: "a2-rules-advice-08",
-        text: "Спрашиваю совета и отвечаю с should.",
-        example: "What should I do? — You should ask your teacher. Should I buy this game? — I don't think so.",
+        text: "Пишу короткие правила для класса, лагеря или дома (5–6 предложений).",
+        example: "You must listen to the teacher. Don't be late. You should bring a notebook.",
       },
       {
         id: "a2-rules-advice-09",
-        text: "Пишу короткие правила для класса или лагеря (5–6 предложений).",
-        example: "You must listen to the teacher. Don't be late. You should bring a notebook.",
+        text: "Веду диалог: прошу разрешения и объясняю правило.",
+        example: "— Can I go home early? — No, you can't. You have to finish your project. — OK, I understand.",
       },
     ],
   },
   {
     slug: "compare-things",
-    title: "Сравниваем вещи",
+    title: "Сравниваем: -er и more",
     description:
       "Сравниваем людей, предметы и города: сравнительная степень прилагательных, than, as…as.",
     items: [
@@ -494,8 +494,8 @@ export const A2_GROUPS: A2Group[] = [
       },
       {
         id: "a2-adverbs-manner-08",
-        text: "Использую наречия частотности и образа действия вместе.",
-        example: "I always get up early. She usually walks quickly.",
+        text: "Сравниваю действия с наречиями: faster, more slowly, better.",
+        example: "He runs faster than me. She speaks English more slowly than her sister.",
       },
       {
         id: "a2-adverbs-manner-09",
@@ -506,9 +506,9 @@ export const A2_GROUPS: A2Group[] = [
   },
   {
     slug: "feelings-people",
-    title: "Люди и чувства",
+    title: "Чувства и настроение",
     description:
-      "Говорим об эмоциях и чувствах, описываем характер и реакции: excited, worried, proud, afraid, look / feel + прилагательное.",
+      "Говорим об эмоциях, настроении и реакциях: excited, worried, proud, afraid, look / feel + прилагательное, прилагательные на -ed и -ing.",
     items: [
       {
         id: "a2-feelings-people-01",
@@ -527,8 +527,8 @@ export const A2_GROUPS: A2Group[] = [
       },
       {
         id: "a2-feelings-people-04",
-        text: "Описываю характер человека новыми прилагательными.",
-        example: "My friend is calm, brave and helpful. She is a little impatient sometimes.",
+        text: "Различаю прилагательные на -ed и -ing о чувствах: bored / boring, excited / exciting, surprised / surprising.",
+        example: "I'm bored because the film is boring. She is excited about the trip — the trip is exciting.",
       },
       {
         id: "a2-feelings-people-05",
@@ -559,9 +559,9 @@ export const A2_GROUPS: A2Group[] = [
   },
   {
     slug: "shopping-online",
-    title: "Покупки и интернет",
+    title: "Онлайн-покупки и количество",
     description:
-      "Покупаем в магазине и онлайн: a few / a little, too much / too many, enough, заказ и доставка.",
+      "Покупаем онлайн и говорим о количестве: a few / a little, too much / too many, enough, заказ, доставка и отзывы.",
     items: [
       {
         id: "a2-shopping-online-01",
@@ -612,7 +612,7 @@ export const A2_GROUPS: A2Group[] = [
   },
   {
     slug: "food-recipes",
-    title: "Еда и рецепты",
+    title: "Кухня и рецепты",
     description:
       "Готовим по рецепту и говорим о блюдах: повелительное наклонение, глаголы cook / boil / fry / bake, вкусы и посуда.",
     items: [
@@ -718,7 +718,7 @@ export const A2_GROUPS: A2Group[] = [
   },
   {
     slug: "city-country",
-    title: "Город и деревня",
+    title: "Жизнь в городе и деревне",
     description:
       "Сравниваем жизнь в городе и деревне, говорим о местах и природе, используем some-, any-, no-, every- местоимения.",
     items: [
@@ -860,8 +860,8 @@ export const A2_GROUPS: A2Group[] = [
       },
       {
         id: "a2-world-nature-07",
-        text: "Описываю погоду и время года в моём регионе (повторение).",
-        example: "In winter it's cold and snowy. In summer it's warm and sunny.",
+        text: "Описываю природу и погоду родного края в разное время года.",
+        example: "There are a lot of forests and a big river near my town. In winter it's cold and snowy, and in summer it's warm and sunny.",
       },
       {
         id: "a2-world-nature-08",

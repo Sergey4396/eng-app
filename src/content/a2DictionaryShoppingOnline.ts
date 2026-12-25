@@ -4,7 +4,7 @@ import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const SHOPPING_ONLINE_TOPIC: DictionaryTopicData = {
   slug: "shopping-online",
-  title: "Покупки и интернет",
+  title: "Онлайн-покупки и количество",
   description:
     "Покупки в интернет-магазине и в обычном магазине: количество, упаковки, заказ, доставка, скидки и отзывы.",
   words: [

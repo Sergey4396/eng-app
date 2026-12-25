@@ -8,42 +8,63 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
   slug: "rules-advice",
   title: "Правила и советы",
   subtitle:
-    "Учимся говорить об обязанностях, запретах и советах: must и have to, mustn't, don't have to, should / shouldn't, правила школы, дома и улицы.",
+    "Учимся различать must и have to, mustn't и don't have to, задавать вопросы с have to, давать и спрашивать советы с should, говорить о правилах в школе, дома и на улице и просить разрешения.",
   sections: [
     {
       itemId: "a2-rules-advice-01",
-      title: "Обязанности: must и have to",
-      summary: "Говорим о том, что нужно делать: You must wear a helmet. I have to do my homework every day.",
+      title: "Must или have to: личное решение и правило",
+      summary: "Различаем must (я сам считаю важным) и have to (обязанность по правилам или обстоятельствам).",
       blocks: [
         p(
-          "Чтобы сказать «должен, нужно, обязан», используем must или have to. После обоих глаголов ставим начальную форму глагола без to: must wear, have to wear. Глагол must не меняется по лицам, а have to меняется: he has to.",
+          "И must, и have to переводятся как «должен, нужно», но по-разному показывают, откуда идёт обязанность. Must — когда я сам решил, что это важно, или говорю о своём внутреннем чувстве. Have to — когда обязанность идёт извне: правила школы, законы, расписание, обстоятельства.",
         ),
         table(
-          ["Глагол", "Кто", "Пример", "Перевод"],
+          ["Откуда обязанность", "Глагол", "Пример", "Перевод"],
           [
-            ["must", "все лица", "You must wear a helmet.", "Ты должен носить шлем."],
-            ["have to", "I, you, we, they", "I have to do my homework every day.", "Мне приходится делать домашнее задание каждый день."],
-            ["has to", "he, she, it", "She has to get up early.", "Ей приходится рано вставать."],
-            ["must", "все лица", "We must be on time.", "Мы должны приходить вовремя."],
+            ["Я сам так решил", "must", "I must call my mum.", "Мне нужно позвонить маме."],
+            ["Правило школы", "have to", "I have to wear a uniform.", "Мне приходится носить форму."],
+            ["Закон или правило", "have to", "You have to wear a seat belt in the car.", "В машине нужно пристёгиваться ремнём."],
+            ["Обстоятельства", "have to", "I have to walk to school because the bus is late.", "Мне приходится идти в школу пешком, потому что автобус опаздывает."],
+            ["Я сам считаю важным", "must", "We must help our friends.", "Мы должны помогать друзьям."],
           ],
         ),
         note(
-          "После must — глагол без to: You must wear… (не must to wear). В have to частица to уже есть: I have to go. В разговорной речи have to часто заменяет must.",
+          "Формы: must не меняется по лицам (I must, she must, they must), а have to меняется: he / she / it → has to. После must — глагол без to (must call), в have to частица to уже есть (have to call).",
         ),
         list([
-          "You must listen to the teacher. — Ты должен слушать учителя.",
-          "I have to tidy my room every Saturday. — Мне приходится убирать свою комнату каждую субботу.",
-          "My brother has to walk the dog. — Моему брату приходится выгуливать собаку.",
+          "I must call my mum. — Мне нужно позвонить маме (я сам решил).",
+          "I have to wear a uniform. — Мне приходится носить форму (по правилам школы).",
+          "She has to get up at six because her school starts at eight. — Ей приходится вставать в шесть, потому что школа начинается в восемь.",
         ]),
         quiz(
           [
-            q("You ___ wear a helmet on a motorbike.", ["must", "must to", "musts", "have"], 0, "После must — глагол без to: must wear."),
-            q("My sister ___ to do her homework every day.", ["have", "has", "must", "is"], 1, "She → has to."),
             q(
-              "Выбери правильное предложение об обязанности.",
-              ["I have to go home now.", "I have go home now.", "I must to go home now.", "I has to go home now."],
+              "Ты сам решил, что тебе важно позвонить маме. Выбери предложение.",
+              [
+                "I must call my mum.",
+                "I have to call my mum because the school rules say so.",
+                "I mustn't call my mum.",
+                "I don't have to call my mum.",
+              ],
               0,
-              "Have to + глагол; must + глагол без to.",
+              "Личное решение, внутренняя необходимость → must.",
+            ),
+            q(
+              "По правилам школы ты обязан носить форму. Выбери предложение.",
+              [
+                "I have to wear a uniform at school.",
+                "I must wear a uniform at school because I want to.",
+                "I mustn't wear a uniform at school.",
+                "I don't have to wear a uniform at school.",
+              ],
+              0,
+              "Обязанность по правилам → have to.",
+            ),
+            q(
+              "My brother ___ to walk the dog every evening. It's a family rule.",
+              ["have", "has", "must", "is"],
+              1,
+              "He → has to; после must частицы to не бывает.",
             ),
           ],
           "Проверь себя",
@@ -52,19 +73,22 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
       tasks: [
         task(
           "write-1",
-          "Вставь must или have / has to",
+          "Must или have to?",
           "write",
-          "~2 мин",
-          "Заполни пропуски:\n1. You ___ wear a seat belt in the car.\n2. I ___ to do my chores after school.\n3. My brother ___ to walk the dog.\n4. Students ___ be on time for the lesson.\n5. She ___ to wear a uniform at school.",
-          { answer: "1. must (или have to)\n2. have\n3. has\n4. must (или have to)\n5. has" },
+          "~3 мин",
+          "Выбери подходящий вариант и объясни:\n1. I ___ call my mum. I miss her. (must / have to)\n2. At school we ___ be on time. (must / have to)\n3. You ___ wear a seat belt in the car. It's the law. (must / have to)\n4. I ___ help my friend. He is in trouble. (must / have to)",
+          {
+            answer:
+              "1. must (моё решение)\n2. have to (правило школы)\n3. have to (закон)\n4. must (я сам считаю важным)",
+          },
         ),
         task(
           "speak-1",
-          "Что ты должен делать",
+          "Объясни разницу",
           "speak",
           "~2 мин",
-          "Скажи 4 предложения о своих обязанностях: 2 с have to и 2 с must.",
-          { audio: ["I have to do my homework every day.", "I have to tidy my room on Saturday.", "I must be on time for school."] },
+          "Объясни вслух по-русски разницу между двумя предложениями из озвучки. Затем приведи свои два примера: один с must, один с have to.",
+          { audio: ["I must call my mum.", "I have to wear a uniform at school."] },
         ),
         task(
           "check-1",
@@ -81,354 +105,24 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
     },
     {
       itemId: "a2-rules-advice-02",
-      title: "Строгий запрет: mustn't",
-      summary: "Говорим, что делать нельзя: You mustn't smoke here. Students mustn't run in the corridor.",
+      title: "Mustn't или don't have to: запрет и «не обязательно»",
+      summary: "Не путаем строгий запрет mustn't и отсутствие необходимости don't have to.",
       blocks: [
         p(
-          "Mustn't (= must not) означает строгий запрет: «нельзя, не имеешь права». После mustn't — начальная форма глагола без to. Это правило или закон, а не совет.",
+          "Mustn't (= must not) — строгий запрет: «нельзя, не разрешается». Don't have to — «не обязательно, не нужно»: можно сделать, но никто не заставляет. Это одна из самых частых ошибок.",
         ),
         table(
-          ["Ситуация", "Запрет", "Перевод"],
+          ["Фраза", "Значение", "Пример", "Перевод"],
           [
-            ["В больнице", "You mustn't smoke here.", "Здесь нельзя курить."],
-            ["В школе", "Students mustn't run in the corridor.", "Ученикам нельзя бегать в коридоре."],
-            ["В музее", "You mustn't touch the statues.", "Нельзя трогать статуи."],
-            ["На дороге", "You mustn't ride a bike without a helmet.", "Нельзя ездить на велосипеде без шлема."],
-            ["Дома", "You mustn't play with fire.", "Нельзя играть с огнём."],
+            ["mustn't", "нельзя, запрещено", "You mustn't park here.", "Парковаться здесь запрещено."],
+            ["don't have to", "не обязательно", "You don't have to come early.", "Тебе не обязательно приходить рано."],
+            ["mustn't", "нельзя", "You mustn't smoke here.", "Здесь нельзя курить."],
+            ["doesn't have to", "не обязательно", "She doesn't have to wear a uniform on Sunday.", "Ей не обязательно носить форму в воскресенье."],
+            ["don't have to", "не обязательно", "We don't have to do our homework today.", "Нам не обязательно делать домашнее задание сегодня."],
           ],
         ),
         note(
-          "Mustn't = must not — пишется слитно, читается /ˈmʌsnt/. Не путай с don't have to: mustn't — «нельзя», don't have to — «не обязательно».",
-        ),
-        list([
-          "You mustn't be late for school. — Нельзя опаздывать в школу.",
-          "We mustn't use our phones during the lesson. — Нам нельзя пользоваться телефонами на уроке.",
-          "You mustn't tell lies. — Нельзя врать.",
-        ]),
-        quiz(
-          [
-            q(
-              "В музее нельзя трогать картины. Выбери подходящее предложение.",
-              [
-                "You mustn't touch the paintings.",
-                "You don't have to touch the paintings.",
-                "You must touch the paintings.",
-                "You mustn't to touch the paintings.",
-              ],
-              0,
-              "Строгий запрет — mustn't + глагол без to.",
-            ),
-            q("Ученикам нельзя бегать в коридоре: Students ___ run in the corridor.", ["mustn't", "mustn't to", "don't have to", "must"], 0, "Нельзя → mustn't run."),
-            q(
-              "Что означает «You mustn't smoke here»?",
-              ["Здесь нельзя курить.", "Здесь не обязательно курить.", "Здесь можно курить.", "Здесь нужно курить."],
-              0,
-              "Mustn't — строгий запрет: нельзя.",
-            ),
-          ],
-          "Проверь себя",
-        ),
-      ],
-      tasks: [
-        task(
-          "write-1",
-          "Правила для класса",
-          "write",
-          "~3 мин",
-          "Напиши запреты с mustn't для класса:\n1. (run in the corridor)\n2. (eat in the lesson)\n3. (use a phone)\n4. (be late)\n5. (shout in the library)",
-          {
-            answer:
-              "1. You mustn't run in the corridor.\n2. You mustn't eat in the lesson.\n3. You mustn't use a phone.\n4. You mustn't be late.\n5. You mustn't shout in the library.",
-          },
-        ),
-        task(
-          "speak-1",
-          "Чего нельзя делать",
-          "speak",
-          "~2 мин",
-          "Назови 4 вещи, которые нельзя делать в школе, в музее или на улице. Используй mustn't.",
-          {
-            audio: ["You mustn't smoke here.", "Students mustn't run in the corridor.", "You mustn't ride a bike without a helmet."],
-          },
-        ),
-        task(
-          "check-1",
-          "Mustn't или don't have to?",
-          "check",
-          "~3 мин",
-          "Выбери правильный вариант:\n1. You ___ park here. It's a hospital. (mustn't / don't have to)\n2. You ___ come early. The film starts at six. (mustn't / don't have to)\n3. You ___ smoke here. (mustn't / don't have to)\n4. I ___ wear a uniform on Sunday. (mustn't / don't have to)",
-          { answer: "1. mustn't\n2. don't have to\n3. mustn't\n4. don't have to" },
-        ),
-      ],
-    },
-    {
-      itemId: "a2-rules-advice-03",
-      title: "Вопросы и отрицания с have to",
-      summary: "Спрашиваем об обязанностях и говорим, что делать не обязательно: Do you have to wear a uniform? I don't have to get up early on Sunday.",
-      blocks: [
-        p(
-          "Have to — обычный глагол, поэтому вопросы и отрицания строим с помощью do / does. Вопрос: Do you have to…? / Does she have to…? Отрицание: don't have to / doesn't have to — «не обязательно, не нужно».",
-        ),
-        table(
-          ["Тип", "Форма", "Пример"],
-          [
-            ["Утверждение", "have to / has to", "She has to wear a uniform."],
-            ["Отрицание", "don't have to / doesn't have to", "I don't have to get up early on Sunday."],
-            ["Вопрос", "Do you have to…? / Does he have to…?", "Do you have to wear a uniform?"],
-            ["Короткий ответ", "Yes, I do. / No, I don't.", "— Do you have to walk the dog? — Yes, I do."],
-          ],
-        ),
-        note(
-          "В вопросе и отрицании с does глагол have теряет -s: Does she have to…? She doesn't have to… (не has).",
-        ),
-        list([
-          "Do you have to do chores at home? — Yes, I do. — Тебе приходится делать дела по дому? — Да.",
-          "Does your brother have to get up early? — No, he doesn't. — Твоему брату приходится рано вставать? — Нет.",
-          "We don't have to wear a uniform at our school. — В нашей школе не обязательно носить форму.",
-        ]),
-        quiz(
-          [
-            q("___ you have to wear a uniform at school?", ["Do", "Does", "Are", "Have"], 0, "You → Do you have to…?"),
-            q("He ___ get up early on Sunday.", ["doesn't have to", "don't have to", "hasn't to", "doesn't has to"], 0, "He → doesn't have to + глагол."),
-            q("— Does she have to walk the dog? — Yes, she ___.", ["does", "do", "has", "is"], 0, "Короткий ответ на вопрос с does: Yes, she does."),
-          ],
-          "Проверь себя",
-        ),
-      ],
-      tasks: [
-        task(
-          "write-1",
-          "Составь вопросы и отрицания",
-          "write",
-          "~3 мин",
-          "Напиши вопросы и отрицания:\n1. you / have to / wear a uniform (?) →\n2. she / have to / get up early (?) →\n3. I / have to / go to school on Saturday (–) →\n4. he / have to / do chores (–) →",
-          {
-            answer:
-              "1. Do you have to wear a uniform?\n2. Does she have to get up early?\n3. I don't have to go to school on Saturday.\n4. He doesn't have to do chores.",
-          },
-        ),
-        task(
-          "speak-1",
-          "Спроси друга",
-          "speak",
-          "~2 мин",
-          "Задай вслух 3 вопроса с Do you have to…? и ответь на них: Yes, I do. / No, I don't.",
-          {
-            audio: ["Do you have to do chores at home?", "Do you have to wear a uniform at school?", "Do you have to get up early on Sunday?"],
-          },
-        ),
-        task(
-          "check-1",
-          "Найди ошибки в вопросах с have to",
-          "check",
-          "~3 мин",
-          "Исправь ошибки:\n1. Does she has to wear a uniform?\n2. I doesn't have to get up early.\n3. Do he have to do chores?\n4. They don't has to come early.",
-          {
-            answer:
-              "1. Does she have to wear a uniform?\n2. I don't have to get up early.\n3. Does he have to do chores?\n4. They don't have to come early.",
-          },
-        ),
-      ],
-    },
-    {
-      itemId: "a2-rules-advice-04",
-      title: "Советы: should / shouldn't",
-      summary: "Даём советы и рекомендации: You should go to bed earlier. You shouldn't eat so much sugar.",
-      blocks: [
-        p(
-          "Should и shouldn't используем, когда даём совет: «тебе стоит…», «тебе не стоит…». Это не строгий приказ, а рекомендация. После should / shouldn't — глагол без to, форма не меняется по лицам.",
-        ),
-        table(
-          ["Тип", "Пример", "Перевод"],
-          [
-            ["Совет", "You should go to bed earlier.", "Тебе стоит ложиться спать пораньше."],
-            ["Совет", "He should ask his teacher.", "Ему стоит спросить учителя."],
-            ["Отрицательный совет", "You shouldn't eat so much sugar.", "Тебе не стоит есть так много сахара."],
-            ["Вопрос", "Should I buy this game?", "Мне стоит купить эту игру?"],
-            ["Короткий ответ", "Yes, you should. / No, you shouldn't.", "Да, стоит. / Нет, не стоит."],
-          ],
-        ),
-        note("Should не меняется: I should, she should, they should. После should нет to: You should go… (не should to go)."),
-        list([
-          "You should drink more water. — Тебе стоит пить больше воды.",
-          "You shouldn't watch TV so late. — Тебе не стоит смотреть телевизор так поздно.",
-          "We should help our parents. — Нам стоит помогать родителям.",
-        ]),
-        quiz(
-          [
-            q(
-              "Твой друг не высыпается. Что ему посоветовать?",
-              [
-                "You should go to bed earlier.",
-                "You should to go to bed earlier.",
-                "You shouldn't go to bed earlier.",
-                "You should goes to bed earlier.",
-              ],
-              0,
-              "Совет: should + глагол без to.",
-            ),
-            q("You ___ eat so much sugar. It's bad for you.", ["shouldn't", "shouldn't to", "don't should", "should"], 0, "Отрицательный совет: shouldn't + глагол."),
-            q("She ___ ask her teacher for help.", ["should", "shoulds", "should to", "is should"], 0, "Should не меняется по лицам и стоит без to."),
-          ],
-          "Проверь себя",
-        ),
-      ],
-      tasks: [
-        task(
-          "write-1",
-          "Дай советы",
-          "write",
-          "~3 мин",
-          "Напиши совет с should или shouldn't:\n1. I have a headache. (rest)\n2. I'm always tired. (go to bed earlier)\n3. I want to pass the test. (study every day)\n4. My brother eats a lot of sweets. (eat so many sweets)",
-          {
-            answer:
-              "1. You should rest.\n2. You should go to bed earlier.\n3. You should study every day.\n4. He shouldn't eat so many sweets.",
-          },
-        ),
-        task(
-          "speak-1",
-          "Советы другу",
-          "speak",
-          "~2 мин",
-          "Дай 3 совета другу, который хочет быть здоровым и хорошо учиться. Используй should и shouldn't.",
-          { audio: ["You should go to bed earlier.", "You should drink more water.", "You shouldn't eat so much sugar."] },
-        ),
-        task(
-          "listen-1",
-          "Совет или запрет?",
-          "listen",
-          "~2 мин",
-          "Послушай предложения и определи: это совет (advice) или строгий запрет (rule)?",
-          {
-            audio: [
-              "You should go to bed earlier.",
-              "You mustn't smoke here.",
-              "You shouldn't eat so much sugar.",
-              "Students mustn't run in the corridor.",
-            ],
-            answer: "1. совет\n2. запрет\n3. совет\n4. запрет",
-          },
-        ),
-      ],
-    },
-    {
-      itemId: "a2-rules-advice-05",
-      title: "Must или have to?",
-      summary: "Различаем must (я сам считаю важным) и have to (обязанность по правилам или обстоятельствам).",
-      blocks: [
-        p(
-          "И must, и have to переводятся как «должен», но есть разница. Must — когда я сам считаю что-то важным или говорю о своём решении. Have to — когда обязанность идёт извне: правила школы, законы, обстоятельства.",
-        ),
-        table(
-          ["Ситуация", "Глагол", "Пример"],
-          [
-            ["Я сам решил", "must", "I must call my mum. She is worried."],
-            ["Правило школы", "have to", "I have to wear a uniform at school."],
-            ["Правило или закон", "have to", "You have to wear a seat belt in the car."],
-            ["Я сам считаю важным", "must", "We must help our friends."],
-            ["Так сложились обстоятельства", "have to", "I have to walk to school because the bus is late."],
-          ],
-        ),
-        note(
-          "В утверждениях разница часто не очень важна, и носители языка используют оба варианта. Но в вопросах и отрицаниях разница большая: mustn't — нельзя, don't have to — не обязательно.",
-        ),
-        list([
-          "I must call my grandma. I haven't called her for a week. — Мне нужно позвонить бабушке. Я не звонил ей неделю.",
-          "I have to wear a uniform at school. — Мне приходится носить форму в школе (так требуют правила).",
-          "She has to get up at six because her school starts at eight. — Ей приходится вставать в шесть, потому что школа начинается в восемь.",
-        ]),
-        quiz(
-          [
-            q(
-              "По правилам школы ты обязан носить форму. Выбери предложение.",
-              [
-                "I have to wear a uniform at school.",
-                "I must wear a uniform at school because I want to.",
-                "I mustn't wear a uniform at school.",
-                "I don't have to wear a uniform at school.",
-              ],
-              0,
-              "Обязанность по правилам → have to.",
-            ),
-            q(
-              "Ты сам решил, что тебе важно позвонить маме. Выбери предложение.",
-              [
-                "I must call my mum.",
-                "I have to call my mum because the school rules say so.",
-                "I mustn't call my mum.",
-                "I don't have to call my mum.",
-              ],
-              0,
-              "Собственное решение, внутренняя необходимость → must.",
-            ),
-            q(
-              "В чём разница между must и have to?",
-              [
-                "Must — моё решение или внутренняя необходимость, have to — обязанность по правилам или обстоятельствам.",
-                "Must — только для прошлого, have to — для настоящего.",
-                "Must — совет, have to — запрет.",
-                "Разницы нет совсем.",
-              ],
-              0,
-              "Must — я сам считаю важным; have to — правила, законы, обстоятельства.",
-            ),
-          ],
-          "Проверь себя",
-        ),
-      ],
-      tasks: [
-        task(
-          "check-1",
-          "Must или have to?",
-          "check",
-          "~3 мин",
-          "Выбери подходящий вариант и объясни:\n1. I ___ call my mum. I miss her. (must / have to)\n2. At school we ___ be on time. (must / have to)\n3. You ___ wear a seat belt in the car. It's the law. (must / have to)\n4. I ___ help my friend. He is in trouble. (must / have to)",
-          {
-            answer:
-              "1. must (моё решение)\n2. have to (правило школы)\n3. have to (закон)\n4. must (я сам считаю важным)",
-          },
-        ),
-        task(
-          "write-1",
-          "Твои обязанности",
-          "write",
-          "~3 мин",
-          "Напиши 4 предложения: 2 с must (что ты сам считаешь важным) и 2 с have to (что ты обязан делать по правилам или обстоятельствам).",
-          {
-            answer:
-              "Образец: I must call my grandma today. I must help my friend. I have to wear a uniform at school. I have to do my chores every day.",
-          },
-        ),
-        task(
-          "speak-1",
-          "Объясни разницу",
-          "speak",
-          "~2 мин",
-          "Объясни вслух по-русски разницу между двумя предложениями из озвучки. Затем приведи свои два примера.",
-          { audio: ["I must call my mum.", "I have to wear a uniform at school."] },
-        ),
-      ],
-    },
-    {
-      itemId: "a2-rules-advice-06",
-      title: "Mustn't или don't have to?",
-      summary: "Не путаем запрет и отсутствие необходимости: You mustn't park here. — нельзя; You don't have to come early. — не обязательно.",
-      blocks: [
-        p(
-          "Это одна из самых частых ошибок. Mustn't — строгий запрет: «нельзя, не разрешается». Don't have to — «не обязательно, не нужно»: можно сделать, но не обязательно.",
-        ),
-        table(
-          ["Фраза", "Значение", "Пример"],
-          [
-            ["mustn't", "нельзя, запрещено", "You mustn't park here. — Парковаться здесь запрещено."],
-            ["don't have to", "не обязательно", "You don't have to come early. — Тебе не обязательно приходить рано."],
-            ["mustn't", "нельзя", "You mustn't smoke here. — Здесь нельзя курить."],
-            ["doesn't have to", "не обязательно", "She doesn't have to wear a uniform on Sunday. — Ей не обязательно носить форму в воскресенье."],
-            ["don't have to", "не обязательно", "We don't have to do our homework today. — Нам не обязательно делать домашнее задание сегодня."],
-          ],
-        ),
-        note(
-          "Сравни: You mustn't go. — Тебе нельзя идти (запрещено). You don't have to go. — Тебе не обязательно идти (можешь остаться).",
+          "Сравни: You mustn't go. — Тебе нельзя идти (запрещено). You don't have to go. — Тебе не обязательно идти (можешь остаться). После mustn't — глагол без to: mustn't park.",
         ),
         list([
           "You mustn't take photos in this museum. — В этом музее нельзя фотографировать.",
@@ -462,7 +156,7 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
       tasks: [
         task(
           "check-1",
-          "Выбери правильный вариант",
+          "Mustn't или don't have to?",
           "check",
           "~3 мин",
           "Вставь mustn't или don't / doesn't have to:\n1. You ___ smoke here. It's a hospital.\n2. You ___ come early. The film starts at six.\n3. Students ___ run in the corridor.\n4. She ___ get up early on Sunday.\n5. You ___ park here. It's a bus stop.",
@@ -490,46 +184,36 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
       ],
     },
     {
-      itemId: "a2-rules-advice-07",
-      title: "Правила в школе, дома и на улице",
-      summary: "Рассказываем о правилах вокруг нас: At school we must be on time. At home we have to tidy our rooms. On the road we must wear a seat belt.",
+      itemId: "a2-rules-advice-03",
+      title: "Вопросы и краткие ответы с have to",
+      summary: "Спрашиваем об обязанностях: Do you have to wear a uniform? — Yes, I do. / No, I don't. Does she have to get up early?",
       blocks: [
         p(
-          "Правила окружают нас везде. В школе, дома и на улице есть свои обязанности и запреты. Рассказывая о правилах, используй must, mustn't, have to и should.",
+          "Have to — обычный глагол, поэтому вопросы строим с помощью do / does. Вопрос: Do you have to…? / Does she have to…? В кратком ответе повторяем do / does: Yes, I do. / No, I don't. Yes, she does. / No, she doesn't.",
         ),
         table(
-          ["Где", "Правило", "Перевод"],
+          ["Вопрос", "Краткий ответ", "Перевод"],
           [
-            ["В школе", "We must be on time. We mustn't run in the corridor.", "Мы должны приходить вовремя. Нам нельзя бегать в коридоре."],
-            ["Дома", "We have to tidy our rooms and do the chores.", "Мы должны убирать свои комнаты и делать дела по дому."],
-            ["На улице", "You mustn't cross the road at a red light.", "Нельзя переходить дорогу на красный свет."],
-            ["На дороге", "You must wear a seat belt in the car.", "В машине нужно пристёгиваться ремнём безопасности."],
-            ["В библиотеке", "You mustn't talk loudly. You should be quiet.", "Нельзя громко разговаривать. Стоит вести себя тихо."],
+            ["Do you have to wear a uniform?", "Yes, I do. / No, I don't.", "Тебе приходится носить форму? — Да. / Нет."],
+            ["Does she have to get up early?", "Yes, she does. / No, she doesn't.", "Ей приходится рано вставать? — Да. / Нет."],
+            ["Do they have to do chores?", "Yes, they do. / No, they don't.", "Им приходится делать дела по дому? — Да. / Нет."],
+            ["Does he have to walk the dog?", "Yes, he does. / No, he doesn't.", "Ему приходится выгуливать собаку? — Да. / Нет."],
+            ["Do we have to be on time?", "Yes, we do. / No, we don't.", "Нам нужно приходить вовремя? — Да. / Нет."],
           ],
         ),
         note(
-          "Полезные фразы: be on time (приходить вовремя), be late for (опаздывать на), follow the rules (соблюдать правила), break the rules (нарушать правила).",
+          "В вопросе с does глагол have теряет -s: Does she have to…? (не Does she has to…). В кратком ответе не говорим Yes, she has. — только Yes, she does.",
         ),
         list([
-          "At school we must listen to the teacher and be on time. — В школе мы должны слушать учителя и приходить вовремя.",
-          "At home I have to do my chores: wash the dishes and tidy my room. — Дома я должен делать дела по дому: мыть посуду и убирать комнату.",
-          "On the street you mustn't ride a bike without a helmet. — На улице нельзя ездить на велосипеде без шлема.",
+          "— Do you have to do chores at home? — Yes, I do.",
+          "— Does your brother have to get up early? — No, he doesn't.",
+          "— Do they have to wear a uniform? — Yes, they do.",
         ]),
         quiz(
           [
-            q(
-              "Какое правило подходит для школы?",
-              [
-                "Students mustn't run in the corridor.",
-                "Students must run in the corridor.",
-                "Students don't have to be on time.",
-                "Students should break the rules.",
-              ],
-              0,
-              "В школе нельзя бегать в коридоре → mustn't run.",
-            ),
-            q("At home we ___ tidy our rooms. It's a family rule.", ["have to", "mustn't", "don't have to", "has to"], 0, "Обязанность по правилам семьи → have to (we)."),
-            q("You ___ cross the road at a red light.", ["mustn't", "must", "should", "have to"], 0, "Переходить на красный свет запрещено → mustn't."),
+            q("___ you have to wear a uniform at school?", ["Do", "Does", "Are", "Have"], 0, "You → Do you have to…?"),
+            q("___ she have to get up early on Monday?", ["Do", "Does", "Is", "Has"], 1, "She → Does she have to…?"),
+            q("— Does she have to walk the dog? — Yes, she ___.", ["does", "do", "has", "is"], 0, "Краткий ответ на вопрос с does: Yes, she does."),
           ],
           "Проверь себя",
         ),
@@ -537,45 +221,237 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
       tasks: [
         task(
           "write-1",
-          "Правила трёх мест",
+          "Составь вопросы и краткие ответы",
           "write",
-          "~4 мин",
-          "Напиши по 2 правила для школы, дома и улицы. Используй must, mustn't, have to, should.",
+          "~3 мин",
+          "Напиши вопросы:\n1. you / have to / wear a uniform (?) →\n2. she / have to / get up early (?) →\n3. he / have to / do chores (?) →\n4. they / have to / be on time (?) →",
           {
             answer:
-              "Образец: At school we must be on time. We mustn't run in the corridor. At home we have to tidy our rooms. We mustn't play with fire. In the car you must wear a seat belt. On the street you mustn't cross the road at a red light.",
+              "1. Do you have to wear a uniform?\n2. Does she have to get up early?\n3. Does he have to do chores?\n4. Do they have to be on time?",
           },
         ),
         task(
           "speak-1",
-          "Расскажи о правилах",
+          "Спроси друга",
           "speak",
           "~2 мин",
-          "Расскажи вслух о 4 правилах: 2 в школе и 2 дома или на улице.",
-          { audio: ["At school we must be on time.", "At home we have to tidy our rooms.", "On the road we must wear a seat belt."] },
+          "Задай вслух 3 вопроса с Do you have to…? и ответь на них: Yes, I do. / No, I don't. Затем спроси о друге или подруге с Does he / she have to…?",
+          {
+            audio: ["Do you have to do chores at home?", "Yes, I do. / No, I don't.", "Does your best friend have to get up early?"],
+          },
         ),
         task(
-          "listen-1",
-          "Где это правило?",
-          "listen",
-          "~2 мин",
-          "Послушай правила и скажи, где они действуют: at school, at home, in the car или in the library.",
+          "check-1",
+          "Найди ошибки в вопросах с have to",
+          "check",
+          "~3 мин",
+          "Исправь ошибки:\n1. Does she has to wear a uniform?\n2. Do he have to do chores?\n3. Are you have to get up early?\n4. — Does they have to come early? — Yes, they do.",
           {
-            audio: [
-              "You must be quiet.",
-              "You must wear a seat belt.",
-              "You mustn't run in the corridor.",
-              "You have to wash the dishes.",
-            ],
-            answer: "1. in the library\n2. in the car\n3. at school\n4. at home",
+            answer:
+              "1. Does she have to wear a uniform?\n2. Does he have to do chores?\n3. Do you have to get up early?\n4. — Do they have to come early? — Yes, they do.",
           },
         ),
       ],
     },
     {
-      itemId: "a2-rules-advice-08",
-      title: "Спрашиваем совета: What should I do?",
-      summary: "Спрашиваем совета и отвечаем: What should I do? — You should ask your teacher. Should I buy this game? — I don't think so.",
+      itemId: "a2-rules-advice-04",
+      title: "Отрицания с have to / has to",
+      summary: "Говорим, что делать не обязательно: I don't have to get up early on Sunday. He doesn't have to help me.",
+      blocks: [
+        p(
+          "Отрицание с have to строим с помощью don't / doesn't: I don't have to…, he doesn't have to…. Оно означает «не обязательно, не нужно», а не «нельзя». Для запрета используем mustn't.",
+        ),
+        table(
+          ["Кто", "Отрицание", "Пример", "Перевод"],
+          [
+            ["I, you, we, they", "don't have to", "I don't have to get up early on Sunday.", "В воскресенье мне не нужно рано вставать."],
+            ["he, she, it", "doesn't have to", "He doesn't have to help me.", "Ему не обязательно помогать мне."],
+            ["I, you, we, they", "don't have to", "We don't have to wear a uniform at our school.", "В нашей школе не обязательно носить форму."],
+            ["he, she, it", "doesn't have to", "She doesn't have to cook today.", "Ей не нужно сегодня готовить."],
+            ["I, you, we, they", "don't have to", "They don't have to come early.", "Им не обязательно приходить рано."],
+          ],
+        ),
+        note(
+          "После doesn't глагол have стоит без -s: He doesn't have to help me. (не doesn't has to). Не путай: He doesn't have to help. — Ему не обязательно помогать. He mustn't help. — Ему нельзя помогать.",
+        ),
+        list([
+          "I don't have to get up early on Sunday. — В воскресенье мне не нужно рано вставать.",
+          "He doesn't have to help me. — Ему не обязательно помогать мне.",
+          "You don't have to bring a notebook. — Тебе не обязательно приносить тетрадь.",
+        ]),
+        quiz(
+          [
+            q(
+              "В воскресенье тебе не нужно рано вставать. Выбери предложение.",
+              [
+                "I don't have to get up early on Sunday.",
+                "I mustn't get up early on Sunday.",
+                "I don't has to get up early on Sunday.",
+                "I not have to get up early on Sunday.",
+              ],
+              0,
+              "Отрицание с I: don't have to + глагол.",
+            ),
+            q(
+              "He ___ help me. I can do it myself.",
+              ["doesn't have to", "don't have to", "doesn't has to", "not have to"],
+              0,
+              "He → doesn't have to; после doesn't — have.",
+            ),
+            q(
+              "Что означает «She doesn't have to cook today»?",
+              ["Ей не нужно сегодня готовить.", "Ей нельзя сегодня готовить.", "Она должна сегодня готовить.", "Она не умеет готовить."],
+              0,
+              "Doesn't have to — не обязательно, не нужно.",
+            ),
+          ],
+          "Проверь себя",
+        ),
+      ],
+      tasks: [
+        task(
+          "write-1",
+          "Сделай предложения отрицательными",
+          "write",
+          "~3 мин",
+          "Напиши отрицания с don't / doesn't have to:\n1. I have to get up early on Sunday. →\n2. He has to help me. →\n3. We have to wear a uniform. →\n4. She has to cook today. →\n5. They have to come early. →",
+          {
+            answer:
+              "1. I don't have to get up early on Sunday.\n2. He doesn't have to help me.\n3. We don't have to wear a uniform.\n4. She doesn't have to cook today.\n5. They don't have to come early.",
+          },
+        ),
+        task(
+          "check-1",
+          "Найди ошибки в отрицаниях",
+          "check",
+          "~3 мин",
+          "Исправь ошибки:\n1. I doesn't have to get up early.\n2. He don't have to help me.\n3. She doesn't has to cook today.\n4. They not have to come early.",
+          {
+            answer:
+              "1. I don't have to get up early.\n2. He doesn't have to help me.\n3. She doesn't have to cook today.\n4. They don't have to come early.",
+          },
+        ),
+        task(
+          "speak-1",
+          "Что тебе не нужно делать",
+          "speak",
+          "~2 мин",
+          "Скажи 3 предложения о том, что тебе или твоим близким не обязательно делать: в воскресенье, на каникулах, после школы.",
+          {
+            audio: ["I don't have to get up early on Sunday.", "He doesn't have to help me.", "We don't have to wear a uniform."],
+          },
+        ),
+      ],
+    },
+    {
+      itemId: "a2-rules-advice-05",
+      title: "Советы с should / shouldn't в конкретных ситуациях",
+      summary: "Даём советы об учёбе, друзьях и покупках: You should talk to your teacher. You shouldn't buy it if it's too expensive.",
+      blocks: [
+        p(
+          "Should и shouldn't используем, когда даём совет: «тебе стоит…», «тебе не стоит…». Это рекомендация, а не строгий приказ. После should / shouldn't — глагол без to, форма не меняется по лицам: he should, they should.",
+        ),
+        table(
+          ["Ситуация", "Совет", "Перевод"],
+          [
+            ["Учёба: не понимаешь тему", "You should talk to your teacher.", "Тебе стоит поговорить с учителем."],
+            ["Учёба: скоро тест", "You should study a bit every day.", "Тебе стоит заниматься немного каждый день."],
+            ["Друзья: друг грустный", "You should call your friend and listen to him.", "Тебе стоит позвонить другу и выслушать его."],
+            ["Покупки: вещь слишком дорогая", "You shouldn't buy it if it's too expensive.", "Тебе не стоит покупать её, если она слишком дорогая."],
+            ["Здоровье: поздно ложишься", "You shouldn't go to bed so late.", "Тебе не стоит ложиться спать так поздно."],
+          ],
+        ),
+        note(
+          "Should не меняется: I should, she should, they should. После should нет to: You should talk… (не should to talk). Вопрос: Should I…? — Should I buy this game?",
+        ),
+        list([
+          "You should talk to your teacher. — Тебе стоит поговорить с учителем.",
+          "You shouldn't buy it if it's too expensive. — Тебе не стоит покупать это, если оно слишком дорогое.",
+          "He should say sorry to his friend. — Ему стоит извиниться перед другом.",
+        ]),
+        quiz(
+          [
+            q(
+              "Ты не понимаешь новую тему. Что посоветовать?",
+              [
+                "You should talk to your teacher.",
+                "You should to talk to your teacher.",
+                "You shouldn't talk to your teacher.",
+                "You should talks to your teacher.",
+              ],
+              0,
+              "Совет: should + глагол без to.",
+            ),
+            q(
+              "Куртка слишком дорогая. Выбери совет.",
+              [
+                "You shouldn't buy it if it's too expensive.",
+                "You should buy it if it's too expensive.",
+                "You shouldn't to buy it if it's too expensive.",
+                "You don't should buy it if it's too expensive.",
+              ],
+              0,
+              "Отрицательный совет: shouldn't + глагол без to.",
+            ),
+            q(
+              "Твой друг грустный. Что ему сказать?",
+              [
+                "You should call your friend and listen to him.",
+                "You should to call your friend.",
+                "You shouldn't call your friend.",
+                "You should calls your friend.",
+              ],
+              0,
+              "Совет с should + глагол без to.",
+            ),
+          ],
+          "Проверь себя",
+        ),
+      ],
+      tasks: [
+        task(
+          "write-1",
+          "Дай советы в ситуациях",
+          "write",
+          "~3 мин",
+          "Напиши совет с should или shouldn't:\n1. I don't understand the new topic. (talk to your teacher)\n2. This jacket is too expensive. (buy it)\n3. I'm always tired. (go to bed earlier)\n4. My friend is sad. (call him and listen to him)\n5. I want to pass the test. (study a bit every day)",
+          {
+            answer:
+              "1. You should talk to your teacher.\n2. You shouldn't buy it.\n3. You should go to bed earlier.\n4. You should call him and listen to him.\n5. You should study a bit every day.",
+          },
+        ),
+        task(
+          "speak-1",
+          "Советы другу",
+          "speak",
+          "~2 мин",
+          "Дай 3 совета другу в конкретных ситуациях: он не понимает тему, хочет купить слишком дорогую вещь, скоро тест. Используй should и shouldn't.",
+          {
+            audio: ["You should talk to your teacher.", "You shouldn't buy it if it's too expensive.", "You should study a bit every day."],
+          },
+        ),
+        task(
+          "listen-1",
+          "Совет или запрет?",
+          "listen",
+          "~2 мин",
+          "Послушай предложения и определи: это совет (advice) или строгий запрет (rule)?",
+          {
+            audio: [
+              "You should talk to your teacher.",
+              "You mustn't smoke here.",
+              "You shouldn't buy it if it's too expensive.",
+              "Students mustn't run in the corridor.",
+            ],
+            answer: "1. совет\n2. запрет\n3. совет\n4. запрет",
+          },
+        ),
+      ],
+    },
+    {
+      itemId: "a2-rules-advice-06",
+      title: "Спрашиваем совета: What should I do? / Should I…?",
+      summary: "Спрашиваем совета и отвечаем: What should I do? — You should ask your parents. Should I buy this game? — I don't think so.",
       blocks: [
         p(
           "Когда не знаешь, как поступить, спроси совета: What should I do? или Should I…? В ответ используй You should… / You shouldn't… или I think so. / I don't think so.",
@@ -583,11 +459,11 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
         table(
           ["Вопрос", "Ответ", "Перевод"],
           [
-            ["What should I do?", "You should ask your teacher.", "Что мне делать? — Тебе стоит спросить учителя."],
-            ["Should I buy this game?", "I don't think so. It's expensive.", "Мне стоит купить эту игру? — Я думаю, нет. Она дорогая."],
-            ["Should I go to bed?", "Yes, you should. You look tired.", "Мне стоит лечь спать? — Да, стоит. Ты выглядишь уставшим."],
-            ["I have a headache. What should I do?", "You should rest and drink some water.", "У меня болит голова. Что мне делать? — Тебе стоит отдохнуть и попить воды."],
-            ["I don't understand this rule. What should I do?", "You should ask your teacher for help.", "Я не понимаю это правило. Что мне делать? — Тебе стоит попросить учителя о помощи."],
+            ["What should I do?", "You should ask your parents.", "Что мне делать? — Тебе стоит спросить родителей."],
+            ["Should I buy this game?", "I don't think so. It's too expensive.", "Мне стоит купить эту игру? — Я думаю, нет. Она слишком дорогая."],
+            ["Should I talk to my teacher?", "Yes, you should. She can help you.", "Мне стоит поговорить с учителем? — Да, стоит. Она может помочь."],
+            ["I have a problem with maths. What should I do?", "You should ask your teacher for help.", "У меня проблемы с математикой. Что мне делать? — Тебе стоит попросить учителя о помощи."],
+            ["Should we invite Anna to the party?", "Yes, I think so. She is our friend.", "Нам стоит пригласить Анну на праздник? — Да, думаю, стоит. Она наш друг."],
           ],
         ),
         note(
@@ -633,8 +509,8 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
           "Диалог-совет",
           "speak",
           "~3 мин",
-          "Разыграй два коротких диалога: в первом спроси совета (What should I do?), во втором — Should I…? и ответь Yes, you should. / No, you shouldn't.",
-          { audio: ["What should I do?", "You should ask your teacher.", "Should I buy this game?", "I don't think so."] },
+          "Разыграй два коротких диалога: в первом спроси совета (What should I do?), во втором — Should I…? и ответь Yes, you should. / No, you shouldn't. / I don't think so.",
+          { audio: ["What should I do?", "You should ask your parents.", "Should I buy this game?", "I don't think so."] },
         ),
         task(
           "write-1",
@@ -661,19 +537,108 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
       ],
     },
     {
-      itemId: "a2-rules-advice-09",
-      title: "Пишу правила для класса или лагеря",
-      summary: "Собираем всё вместе: пишем 5–6 правил для класса или лагеря с must, mustn't, should и don't.",
+      itemId: "a2-rules-advice-07",
+      title: "Правила в школе, дома и на улице: must / mustn't / can't",
+      summary: "Рассказываем о правилах вокруг нас: At school we must be on time. You can't park here. We mustn't run in the corridor.",
       blocks: [
         p(
-          "Правила для класса или лагеря — это короткие предложения с must, mustn't, should и don't. Их пишут так, чтобы все поняли, что можно, что нужно и чего нельзя.",
+          "Правила окружают нас везде. В школе, дома и на улице есть свои обязанности и запреты. Для обязанностей используем must и have to, для запретов — mustn't и can't. Can't в значении «нельзя» часто встречается на табличках и в разговоре.",
+        ),
+        table(
+          ["Где", "Правило", "Перевод"],
+          [
+            ["В школе", "At school we must be on time. We mustn't run in the corridor.", "В школе мы должны приходить вовремя. Нам нельзя бегать в коридоре."],
+            ["Дома", "We have to tidy our rooms and do the chores.", "Мы должны убирать свои комнаты и делать дела по дому."],
+            ["На улице", "You can't park here. You mustn't cross the road at a red light.", "Здесь нельзя парковаться. Нельзя переходить дорогу на красный свет."],
+            ["В машине", "You must wear a seat belt.", "В машине нужно пристёгиваться ремнём безопасности."],
+            ["В библиотеке", "You mustn't talk loudly. You should be quiet.", "Нельзя громко разговаривать. Стоит вести себя тихо."],
+          ],
+        ),
+        note(
+          "Can't = cannot — «нельзя, не могу». На табличках пишут коротко: No parking — «Парковка запрещена», No smoking — «Не курить». В разговоре о правилах можно сказать и You can't park here, и You mustn't park here.",
+        ),
+        list([
+          "At school we must be on time. — В школе мы должны приходить вовремя.",
+          "You can't park here. — Здесь нельзя парковаться.",
+          "We mustn't run in the corridor. — Нам нельзя бегать в коридоре.",
+          "At home I have to do my chores: wash the dishes and tidy my room. — Дома я должен делать дела по дому: мыть посуду и убирать комнату.",
+        ]),
+        quiz(
+          [
+            q(
+              "Какое правило подходит для школы?",
+              [
+                "Students mustn't run in the corridor.",
+                "Students must run in the corridor.",
+                "Students don't have to be on time.",
+                "Students should break the rules.",
+              ],
+              0,
+              "В школе нельзя бегать в коридоре → mustn't run.",
+            ),
+            q(
+              "Ты видишь табличку «No parking». Что она означает?",
+              ["You can't park here.", "You don't have to park here.", "You should park here.", "You have to park here."],
+              0,
+              "Запрет на табличке: You can't park here. — Здесь нельзя парковаться.",
+            ),
+            q("At school we ___ be on time. It's a rule.", ["must", "mustn't", "can't", "don't have to"], 0, "Обязанность по правилам → must be on time."),
+          ],
+          "Проверь себя",
+        ),
+      ],
+      tasks: [
+        task(
+          "write-1",
+          "Правила трёх мест",
+          "write",
+          "~4 мин",
+          "Напиши по 2 правила для школы, дома и улицы. Используй must, mustn't, can't, have to, should.",
+          {
+            answer:
+              "Образец: At school we must be on time. We mustn't run in the corridor. At home we have to tidy our rooms. We mustn't play with fire. On the street you can't park here. You mustn't cross the road at a red light.",
+          },
+        ),
+        task(
+          "speak-1",
+          "Расскажи о правилах",
+          "speak",
+          "~2 мин",
+          "Расскажи вслух о 4 правилах: 2 в школе и 2 дома или на улице. Используй must, mustn't и can't.",
+          { audio: ["At school we must be on time.", "You can't park here.", "We mustn't run in the corridor."] },
+        ),
+        task(
+          "listen-1",
+          "Где это правило?",
+          "listen",
+          "~2 мин",
+          "Послушай правила и скажи, где они действуют: at school, at home, in the car или in the library.",
+          {
+            audio: [
+              "You must be quiet.",
+              "You must wear a seat belt.",
+              "You mustn't run in the corridor.",
+              "You have to wash the dishes.",
+            ],
+            answer: "1. in the library\n2. in the car\n3. at school\n4. at home",
+          },
+        ),
+      ],
+    },
+    {
+      itemId: "a2-rules-advice-08",
+      title: "Пишу короткие правила для класса, лагеря или дома",
+      summary: "Собираем всё вместе: пишем 5–6 правил для класса, лагеря или дома с must, mustn't, can't, should и don't.",
+      blocks: [
+        p(
+          "Правила для класса, лагеря или дома — это короткие предложения с must, mustn't, can't, should и don't. Их пишут так, чтобы все поняли, что нужно делать, что нельзя и что советуют.",
         ),
         list(
           [
             "1) Начни с обязанностей: You must… / You have to…",
-            "2) Добавь запреты: You mustn't… / Don't…",
+            "2) Добавь запреты: You mustn't… / You can't… / Don't…",
             "3) Дай полезные советы: You should…",
-            "4) Проверь: после must / mustn't / should — глагол без to?",
+            "4) Проверь: после must / mustn't / can't / should — глагол без to?",
             "5) Проверь: не перепутал(а) mustn't и don't have to?",
           ],
           true,
@@ -733,10 +698,10 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
       tasks: [
         task(
           "write-1",
-          "Напиши правила для класса или лагеря",
+          "Напиши правила для класса, лагеря или дома",
           "write",
           "~5 мин",
-          "Напиши 5–6 правил для класса или лагеря. Используй must, mustn't, should и don't. Не забудь про глагол без to после must / mustn't / should. Затем проверь себя: нет ли ошибок вроде must to, mustn't to или should to и не перепутан ли mustn't с don't have to.",
+          "Напиши 5–6 правил для класса, лагеря или дома. Используй must, mustn't, can't, should и don't. Не забудь про глагол без to после must / mustn't / can't / should. Затем проверь себя: нет ли ошибок вроде must to, mustn't to или should to и не перепутан ли mustn't с don't have to.",
           {
             answer:
               "Образец: You must listen to the teacher. You must be on time. You mustn't run in the corridor. Don't be late for the lesson. You should bring a notebook. You should be careful on the stairs.",
@@ -747,7 +712,7 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
           "Проверь правила с преподавателем",
           "teacher",
           "~5 мин",
-          "Покажи свои правила преподавателю. Обсудите: все ли правила понятны, правильно ли выбраны must, mustn't, should и don't have to.",
+          "Покажи свои правила преподавателю. Обсудите: все ли правила понятны, правильно ли выбраны must, mustn't, can't, should и don't have to.",
         ),
         task(
           "repeat-1",
@@ -756,6 +721,103 @@ export const RULES_ADVICE_LESSON: CourseLesson = {
           "~2 мин за подход",
           "Через день прочитай свои правила вслух по памяти. Через 3 дня составь 3 новых правила для лагеря.",
           { repeat: "2 подхода: через 1 и 3 дня." },
+        ),
+      ],
+    },
+    {
+      itemId: "a2-rules-advice-09",
+      title: "Диалог: прошу разрешения и объясняю правило",
+      summary: "Разыгрываем диалог: спрашиваем разрешения (Can I…? / Could I…?), получаем согласие или отказ и объясняем правило.",
+      blocks: [
+        p(
+          "Чтобы попросить разрешения, используем Can I…? или Could I…? (Could I…? звучит вежливее). Ответить можно коротко: Yes, you can. / No, you can't. Если вы отказываете, полезно объяснить причину или правило: You have to finish your project. You mustn't leave the class early.",
+        ),
+        table(
+          ["Реплика", "Пример", "Перевод"],
+          [
+            ["Просьба и отказ", "— Can I go home early? — No, you can't. You have to finish your project.", "— Можно мне уйти домой пораньше? — Нет, нельзя. Ты должен закончить проект."],
+            ["Согласие", "— Can I open the window? — Yes, you can.", "— Можно открыть окно? — Да, можно."],
+            ["Вежливая просьба", "— Could I use your phone, please? — Of course.", "— Можно воспользоваться твоим телефоном, пожалуйста? — Конечно."],
+            ["Объяснение правила", "— Can I park here? — No, you can't. You mustn't park here.", "— Здесь можно припарковаться? — Нет, нельзя. Здесь парковаться запрещено."],
+            ["Реакция", "— OK, I understand. Thank you.", "— Хорошо, я понимаю. Спасибо."],
+          ],
+        ),
+        note(
+          "Can I…? — «Можно мне…?»; ответ: Yes, you can. / No, you can't. Could I…? — более вежливый вариант. Не говорите Can I to go…? — после can / could глагол без to.",
+        ),
+        list([
+          "— Can I go home early? — No, you can't. You have to finish your project. — OK, I understand.",
+          "— Can I take a photo? — Yes, you can.",
+          "— Could I ask a question? — Of course.",
+        ]),
+        quiz(
+          [
+            q(
+              "Ты хочешь вежливо попросить разрешения. Выбери вопрос.",
+              [
+                "Could I use your phone, please?",
+                "Could I to use your phone, please?",
+                "I could use your phone, please?",
+                "Do I could use your phone, please?",
+              ],
+              0,
+              "Вежливая просьба: Could I + глагол без to?",
+            ),
+            q(
+              "— Can I go home early? — No, you can't. ___",
+              [
+                "You have to finish your project.",
+                "You don't have to finish your project.",
+                "You should go home early.",
+                "You mustn't finish your project.",
+              ],
+              0,
+              "Отказ объясняем правилом: You have to finish your project.",
+            ),
+            q("— Can I open the window? — Yes, ___.", ["you can", "you can't", "I can", "you do"], 0, "Краткий ответ на Can I…?: Yes, you can."),
+          ],
+          "Проверь себя",
+        ),
+      ],
+      tasks: [
+        task(
+          "speak-1",
+          "Разыграй диалог",
+          "speak",
+          "~3 мин",
+          "Разыграй два диалога: в первом попроси разрешения (Can I go home early?) и получи отказ с объяснением правила, во втором — вежливо попроси разрешения (Could I…?) и получи согласие. Минимум 4 реплики в каждом диалоге.",
+          {
+            audio: [
+              "Can I go home early?",
+              "No, you can't. You have to finish your project.",
+              "OK, I understand.",
+              "Could I ask a question?",
+              "Of course.",
+            ],
+            answer: "Образец: — Can I go home early? — No, you can't. You have to finish your project. — OK, I understand.",
+          },
+        ),
+        task(
+          "write-1",
+          "Допиши диалоги",
+          "write",
+          "~3 мин",
+          "Закончи диалоги:\n1. — Can I go home early? — No, you can't. You ___ (finish your project).\n2. — Can I open the window? — Yes, ___ (you).\n3. — Could I use your phone, please? — Of course. Here you are.\n4. — Can I park here? — No, you can't. You ___ (mustn't) park here.",
+          {
+            answer:
+              "1. You have to finish your project.\n2. Yes, you can.\n3. Of course. Here you are.\n4. You mustn't park here.",
+          },
+        ),
+        task(
+          "check-1",
+          "Найди ошибки в диалоге",
+          "check",
+          "~3 мин",
+          "Исправь ошибки:\n1. — Can I to go home early? — No, you can't.\n2. — Could I to ask a question? — Of course.\n3. — Can I open the window? — Yes, you can to.\n4. — No, you can't. You have to finishing your project.",
+          {
+            answer:
+              "1. — Can I go home early? — No, you can't.\n2. — Could I ask a question? — Of course.\n3. — Can I open the window? — Yes, you can.\n4. — No, you can't. You have to finish your project.",
+          },
         ),
       ],
     },

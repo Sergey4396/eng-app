@@ -4,7 +4,7 @@ import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FEELINGS_PEOPLE_TOPIC: DictionaryTopicData = {
   slug: "feelings-people",
-  title: "Люди и чувства",
+  title: "Чувства и настроение",
   description:
     "Чувства, эмоции и характер: как говорить о настроении, переживаниях и о том, каким кажется человек.",
   words: [

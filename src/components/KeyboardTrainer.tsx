@@ -18,7 +18,7 @@ import {
   isKeyboardLayoutId,
   type KeyboardLayoutId,
 } from "@/lib/keyboard";
-import { supabase } from "@/lib/supabase";
+import { apiGetProfile, apiUpdateProfile } from "@/lib/api";
 
 const MAX_TEXT_LENGTH = 400;
 
@@ -55,31 +55,32 @@ export default function KeyboardTrainer() {
 
   // Загрузка раскладки из профиля пользователя (и перенос гостевого выбора в профиль).
   useEffect(() => {
-    if (!user || !supabase) {
+    if (!user) {
       return;
     }
 
     layoutTouchedRef.current = false;
     let cancelled = false;
-    const client = supabase;
     const userId = user.id;
+    void userId;
 
     async function loadRemoteLayout() {
-      const { data, error } = await client
-        .from("profiles")
-        .select("keyboard_layout")
-        .eq("user_id", userId)
-        .maybeSingle();
+      let profile;
+      try {
+        ({ profile } = await apiGetProfile());
+      } catch (err) {
+        console.error(
+          "Не удалось загрузить раскладку клавиатуры:",
+          err instanceof Error ? err.message : String(err),
+        );
+        return;
+      }
 
       if (cancelled || layoutTouchedRef.current) {
         return;
       }
-      if (error) {
-        console.error("Не удалось загрузить раскладку клавиатуры:", error.message);
-        return;
-      }
 
-      const remote = data?.keyboard_layout;
+      const remote = profile.keyboardLayout;
       if (isKeyboardLayoutId(remote)) {
         setRemoteLayout(remote);
         storeKeyboardLayout(remote);
@@ -92,11 +93,13 @@ export default function KeyboardTrainer() {
       if (!local) {
         return;
       }
-      const { error: saveError } = await client
-        .from("profiles")
-        .upsert({ user_id: userId, keyboard_layout: local }, { onConflict: "user_id" });
-      if (saveError) {
-        console.error("Не удалось сохранить раскладку клавиатуры:", saveError.message);
+      try {
+        await apiUpdateProfile(local);
+      } catch (err) {
+        console.error(
+          "Не удалось сохранить раскладку клавиатуры:",
+          err instanceof Error ? err.message : String(err),
+        );
       }
     }
 
@@ -114,21 +117,17 @@ export default function KeyboardTrainer() {
     layoutTouchedRef.current = true;
     storeKeyboardLayout(next);
 
-    if (!user || !supabase) {
+    if (!user) {
       return;
     }
 
     setRemoteLayout(next);
-    const client = supabase;
-    const userId = user.id;
-    void client
-      .from("profiles")
-      .upsert({ user_id: userId, keyboard_layout: next }, { onConflict: "user_id" })
-      .then(({ error }) => {
-        if (error) {
-          console.error("Не удалось сохранить раскладку клавиатуры:", error.message);
-        }
-      });
+    void apiUpdateProfile(next).catch((err) => {
+      console.error(
+        "Не удалось сохранить раскладку клавиатуры:",
+        err instanceof Error ? err.message : String(err),
+      );
+    });
   }
 
   useEffect(() => {

@@ -9,19 +9,29 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { User } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase";
+import {
+  ApiError,
+  apiLogin,
+  apiLogout,
+  apiMe,
+  apiRegister,
+  getToken,
+  setToken,
+  type AuthUser,
+} from "@/lib/api";
 
 /** Тариф пользователя. Пока у всех "free"; "premium" появится вместе с подписками. */
 export type Plan = "free" | "premium";
 
 type AuthContextValue = {
-  user: User | null;
+  user: AuthUser | null;
   loading: boolean;
   plan: Plan;
   isPremium: boolean;
   /** Имя для приветствия: из регистрации, иначе email. */
   displayName: string;
+  signIn: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string, displayName: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -33,62 +43,86 @@ function getPlan(): Plan {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState<boolean>(() => Boolean(supabase));
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
+  // При загрузке страницы проверяем сохранённый токен сессии.
   useEffect(() => {
-    if (!supabase) {
-      return;
+    let active = true;
+    const token = getToken();
+    if (!token) {
+      // Откладываем обновление состояния на следующий тик, чтобы не делать setState синхронно в эффекте.
+      const timer = window.setTimeout(() => {
+        if (active) {
+          setLoading(false);
+        }
+      }, 0);
+      return () => {
+        active = false;
+        window.clearTimeout(timer);
+      };
     }
 
-    let active = true;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) {
-        return;
-      }
-      setUser(data.session?.user ?? null);
-      setLoading(false);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
+    apiMe()
+      .then(({ user: remoteUser }) => {
+        if (active) {
+          setUser(remoteUser);
+        }
+      })
+      .catch((err: unknown) => {
+        if (err instanceof ApiError && err.status === 401) {
+          setToken(null);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
 
     return () => {
       active = false;
-      subscription.unsubscribe();
     };
   }, []);
 
+  const signIn = useCallback(async (email: string, password: string) => {
+    const result = await apiLogin({ email, password });
+    setToken(result.token);
+    setUser(result.user);
+  }, []);
+
+  const signUp = useCallback(async (email: string, password: string, displayName: string) => {
+    const result = await apiRegister({ email, password, displayName });
+    setToken(result.token);
+    setUser(result.user);
+  }, []);
+
   const signOut = useCallback(async () => {
-    if (!supabase) {
-      return;
+    try {
+      await apiLogout();
+    } catch {
+      // даже если сервер недоступен, выходим локально
     }
-    await supabase.auth.signOut();
+    setToken(null);
+    setUser(null);
   }, []);
 
   // Экраны уже читают plan/isPremium — останется подставить реальный план из БД.
   const plan: Plan = getPlan();
 
-  const value = useMemo<AuthContextValue>(() => {
-    const metadataName =
-      typeof user?.user_metadata?.display_name === "string"
-        ? user.user_metadata.display_name.trim()
-        : "";
-
-    return {
+  const value = useMemo<AuthContextValue>(
+    () => ({
       user,
       loading,
       plan,
       isPremium: plan === "premium",
-      displayName: metadataName || user?.email || "",
+      displayName: user ? user.displayName || user.email : "",
+      signIn,
+      signUp,
       signOut,
-    };
-  }, [user, loading, plan, signOut]);
+    }),
+    [user, loading, plan, signIn, signUp, signOut],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
@@ -96,7 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error("useAuth must be used inside <AuthProvider>");
+    throw new Error("useAuth must be used inside an AuthProvider");
   }
   return context;
 }

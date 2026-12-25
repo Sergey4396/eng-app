@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { useAuth } from "@/components/AuthProvider";
+import { ApiError } from "@/lib/api";
 
 export type AuthMode = "signin" | "signup";
 
@@ -16,41 +17,36 @@ const inputClass =
 const primaryButtonClass =
   "w-full rounded-lg bg-foreground px-4 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60";
 
-function translateAuthError(message: string): string {
-  const text = message.toLowerCase();
-
-  if (text.includes("invalid login credentials")) {
-    return "Неверный email или пароль.";
+function translateAuthError(error: unknown): string {
+  if (error instanceof ApiError) {
+    switch (error.code) {
+      case "invalid_credentials":
+        return "Неверный email или пароль.";
+      case "email_taken":
+        return "Пользователь с таким email уже зарегистрирован. Попробуйте войти.";
+      case "weak_password":
+        return "Пароль должен быть не короче 6 символов.";
+      case "invalid_email":
+        return "Похоже, email указан с ошибкой.";
+      case "invalid_name":
+        return "Введите имя.";
+      case "network_error":
+        return "Не удалось связаться с сервером. Проверьте подключение к интернету.";
+      default:
+        return error.message || "Не удалось выполнить запрос. Попробуйте ещё раз.";
+    }
   }
-  if (text.includes("email not confirmed")) {
-    return "Email ещё не подтверждён. Проверьте почту и перейдите по ссылке из письма.";
-  }
-  if (text.includes("user already registered")) {
-    return "Пользователь с таким email уже зарегистрирован. Попробуйте войти.";
-  }
-  if (text.includes("password should be at least") || text.includes("signup requires a valid password")) {
-    return "Пароль должен быть не короче 6 символов.";
-  }
-  if (text.includes("unable to validate email") || text.includes("invalid email")) {
-    return "Похоже, email указан с ошибкой.";
-  }
-  if (text.includes("rate limit") || text.includes("too many")) {
-    return "Слишком много попыток. Подождите немного и попробуйте снова.";
-  }
-  if (text.includes("failed to fetch") || text.includes("network")) {
-    return "Не удалось связаться с сервером. Проверьте подключение к интернету.";
-  }
-
-  return message;
+  void error;
+  return "Не удалось выполнить запрос. Попробуйте ещё раз.";
 }
 
 export default function AuthDialog({ initialMode, onClose }: AuthDialogProps) {
+  const { signIn, signUp } = useAuth();
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -67,59 +63,25 @@ export default function AuthDialog({ initialMode, onClose }: AuthDialogProps) {
   function switchMode(nextMode: AuthMode) {
     setMode(nextMode);
     setError(null);
-    setNotice(null);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
-    setNotice(null);
-
-    if (!isSupabaseConfigured || !supabase) {
-      setError("Авторизация пока не настроена: не заданы ключи Supabase.");
-      return;
-    }
-
     setSubmitting(true);
     try {
       const cleanEmail = email.trim();
 
       if (mode === "signin") {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email: cleanEmail,
-          password,
-        });
-        if (signInError) {
-          throw signInError;
-        }
+        await signIn(cleanEmail, password);
         onClose();
         return;
       }
 
-      const cleanName = name.trim();
-      const { data, error: signUpError } = await supabase.auth.signUp({
-        email: cleanEmail,
-        password,
-        options: {
-          data: { display_name: cleanName },
-          emailRedirectTo: window.location.origin,
-        },
-      });
-      if (signUpError) {
-        throw signUpError;
-      }
-
-      if (data.session) {
-        onClose();
-      } else {
-        setPassword("");
-        setNotice(
-          `Мы отправили письмо на ${cleanEmail}. Перейдите по ссылке из него, чтобы подтвердить аккаунт, а затем войдите.`,
-        );
-      }
+      await signUp(cleanEmail, password, name.trim());
+      onClose();
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      setError(translateAuthError(message));
+      setError(translateAuthError(err));
     } finally {
       setSubmitting(false);
     }
@@ -230,15 +192,6 @@ export default function AuthDialog({ initialMode, onClose }: AuthDialogProps) {
               className="rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400"
             >
               {error}
-            </p>
-          )}
-
-          {notice && (
-            <p
-              role="status"
-              className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-400"
-            >
-              {notice}
             </p>
           )}
 

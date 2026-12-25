@@ -5,7 +5,7 @@ import Link from "next/link";
 import AuthDialog, { type AuthMode } from "@/components/AuthDialog";
 import { useAuth } from "@/components/AuthProvider";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
-import { supabase } from "@/lib/supabase";
+import { apiGetProfile, apiRegisterVisit } from "@/lib/api";
 
 const secondaryButtonClass =
   "rounded-full border border-foreground/15 px-4 py-2 text-sm font-medium transition-colors hover:bg-foreground/5 disabled:cursor-not-allowed disabled:opacity-60";
@@ -50,13 +50,11 @@ export default function HomeScreen() {
       return;
     }
 
-    if (!supabase || visitCheckedForRef.current === userId) {
+    if (visitCheckedForRef.current === userId) {
       return;
     }
     visitCheckedForRef.current = userId;
     const currentUserId = userId;
-
-    const client = supabase;
 
     async function registerVisit() {
       const now = Date.now();
@@ -65,26 +63,27 @@ export default function HomeScreen() {
 
       if (lastVisitAt > 0 && now - lastVisitAt < VISIT_WINDOW_MS) {
         // Заход уже учтён — просто показываем сохранённое значение.
-        const { data, error } = await client
-          .from("profiles")
-          .select("visit_count")
-          .eq("user_id", currentUserId)
-          .maybeSingle();
-        if (!error && data) {
-          setVisitStats({ userId: currentUserId, count: data.visit_count });
+        try {
+          const { profile } = await apiGetProfile();
+          setVisitStats({ userId: currentUserId, count: profile.visitCount });
+        } catch (err) {
+          console.error(
+            "Не удалось загрузить профиль:",
+            err instanceof Error ? err.message : String(err),
+          );
         }
         return;
       }
 
-      const { data, error } = await client.rpc("register_visit");
-      if (error) {
-        console.error("register_visit failed:", error.message);
-        return;
-      }
-
-      window.localStorage.setItem(key, String(now));
-      if (typeof data === "number") {
-        setVisitStats({ userId: currentUserId, count: data });
+      try {
+        const { profile } = await apiRegisterVisit();
+        window.localStorage.setItem(key, String(now));
+        setVisitStats({ userId: currentUserId, count: profile.visitCount });
+      } catch (err) {
+        console.error(
+          "register_visit failed:",
+          err instanceof Error ? err.message : String(err),
+        );
       }
     }
 

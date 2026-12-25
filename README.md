@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# English App
 
-## Getting Started
+Учебное веб-приложение по английскому языку (Next.js static export + собственный API на Timeweb Cloud).
 
-First, run the development server:
+## Разделы
+
+- `/a0/`, `/a1/`, `/a2/` — курсы по уровням: чек-лист тем, уроки, словарь с озвучкой, итоговый тест, прогресс в аккаунте.
+- `/kids/` — «Английский для детей»: словарь, тесты с морковками, игры.
+- `/paint/` — раскраски (порт english Paint): слои, кисти, палитра, сохранение картинок.
+- `/poems/`, `/english-poems/` — стихи ABC и English Poems.
+- `/level-test/`, `/trainer/` — тест на уровень и клавиатурный тренажёр.
+
+## Разработка
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # статическая сборка в out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Переменные окружения (`.env.local`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_API_URL=https://eng.109.73.194.197.sslip.io
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Backend и база данных
 
-## Learn More
+Аккаунты, сессии, профиль (счётчик заходов, раскладка клавиатуры), прогресс чек-листов/словаря и уроков
+хранятся в PostgreSQL на том же сервере Timeweb, что и API (Express + pg). Supabase больше не используется.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Исходники API: `server/` (CommonJS, Node 22+, Express 5, pg, bcryptjs).
+- Прод-развёртывание: `/opt/eng-app-api`, systemd-сервис `eng-app-api`, `/etc/eng-app-api.env`,
+  PostgreSQL `eng_app` (127.0.0.1:5432), reverse proxy Caddy: `https://eng.109.73.194.197.sslip.io`.
+- Основные методы API: `/api/auth/*`, `/api/profile`, `/api/profile/visit`, `/api/checklist`, `/api/learning`, `/health`.
+- Схема БД создаётся автоматически при старте API (`server/schema.js`).

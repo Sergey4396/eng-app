@@ -1,0 +1,15 @@
+{
+  "name": "eng-app-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API и база данных для eng-app (аккаунты, прогресс, профиль)",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}

@@ -3,12 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SKIP_STEP_ID, progressKey, type LearningMarks } from "@/lib/learningMarks";
-import { supabase } from "@/lib/supabase";
+import {
+  apiBulkLearning,
+  apiDeleteLearning,
+  apiGetLearning,
+  apiPutLearning,
+} from "@/lib/api";
 
 // Прогресс по шагам учебных материалов: ключ «itemId::stepId» → true (сделано).
-// Гостям — localStorage, вошедшим — таблица Supabase learning_progress.
+// Гостям — localStorage, вошедшим — профиль на сервере (learning_progress).
 const STORAGE_KEY = "eng-app:a0-learn-progress";
-const TABLE = "learning_progress";
 
 export { SKIP_STEP_ID, progressKey };
 export type { LearningMarks };
@@ -63,56 +67,52 @@ export function useLearningProgress() {
       setMarks(local);
       setLoaded(true);
 
-      if (!user || !supabase) {
-        return;
-      }
-      const client = supabase;
-
-      const { data, error } = await client
-        .from(TABLE)
-        .select("item_id, step_id")
-        .eq("user_id", user.id)
-        .eq("done", true);
-      if (cancelled) {
-        return;
-      }
-      if (error) {
-        console.error("Не удалось загрузить прогресс материалов:", error.message);
+      if (!user) {
         return;
       }
 
-      const remote: LearningMarks = {};
-      for (const row of (data ?? []) as Array<{ item_id: string; step_id: string }>) {
-        remote[progressKey(row.item_id, row.step_id)] = true;
-      }
-
-      const merged: LearningMarks = { ...local, ...remote };
-      const toPush = Object.entries(local).filter(([key]) => remote[key] === undefined);
-      if (toPush.length > 0) {
-        const { error: pushError } = await client.from(TABLE).upsert(
-          toPush.map(([key]) => {
-            const [itemId, stepId] = key.split("::");
-            return {
-              user_id: user.id,
-              item_id: itemId,
-              step_id: stepId,
-              done: true,
-              updated_at: new Date().toISOString(),
-            };
-          }),
-          { onConflict: "user_id,item_id,step_id" },
-        );
-        if (pushError) {
-          console.error("Не удалось перенести прогресс материалов в профиль:", pushError.message);
+      try {
+        const { items } = await apiGetLearning();
+        if (cancelled) {
+          return;
         }
-      }
-      if (cancelled) {
-        return;
-      }
 
-      marksRef.current = merged;
-      setMarks(merged);
-      writeLocalMarks(merged);
+        const remote: LearningMarks = {};
+        for (const row of items) {
+          remote[progressKey(row.itemId, row.stepId)] = true;
+        }
+
+        const merged: LearningMarks = { ...local, ...remote };
+        const toPush = Object.keys(local)
+          .filter((key) => remote[key] === undefined)
+          .map((key) => {
+            const [itemId, stepId] = key.split("::");
+            return { itemId, stepId };
+          })
+          .filter((item) => Boolean(item.itemId && item.stepId));
+        if (toPush.length > 0) {
+          try {
+            await apiBulkLearning(toPush);
+          } catch (err) {
+            console.error(
+              "Не удалось перенести прогресс материалов в профиль:",
+              err instanceof Error ? err.message : String(err),
+            );
+          }
+        }
+        if (cancelled) {
+          return;
+        }
+
+        marksRef.current = merged;
+        setMarks(merged);
+        writeLocalMarks(merged);
+      } catch (err) {
+        console.error(
+          "Не удалось загрузить прогресс материалов:",
+          err instanceof Error ? err.message : String(err),
+        );
+      }
     }
 
     void load();
@@ -134,42 +134,20 @@ export function useLearningProgress() {
       setMarks(next);
       writeLocalMarks(next);
 
-      if (!user || !supabase) {
+      if (!user) {
         return;
       }
-      const client = supabase;
-      const userId = user.id;
 
+      const onError = (err: unknown) => {
+        console.error(
+          "Не удалось сохранить шаг материала:",
+          err instanceof Error ? err.message : String(err),
+        );
+      };
       if (done) {
-        void client
-          .from(TABLE)
-          .upsert(
-            {
-              user_id: userId,
-              item_id: itemId,
-              step_id: stepId,
-              done: true,
-              updated_at: new Date().toISOString(),
-            },
-            { onConflict: "user_id,item_id,step_id" },
-          )
-          .then(({ error }) => {
-            if (error) {
-              console.error("Не удалось сохранить шаг материала:", error.message);
-            }
-          });
+        void apiPutLearning(itemId, stepId).catch(onError);
       } else {
-        void client
-          .from(TABLE)
-          .delete()
-          .eq("user_id", userId)
-          .eq("item_id", itemId)
-          .eq("step_id", stepId)
-          .then(({ error }) => {
-            if (error) {
-              console.error("Не удалось снять отметку шага:", error.message);
-            }
-          });
+        void apiDeleteLearning(itemId, stepId).catch(onError);
       }
     },
     [user],

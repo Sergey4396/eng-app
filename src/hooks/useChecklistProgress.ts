@@ -2,13 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
-import { supabase } from "@/lib/supabase";
+import {
+  apiBulkChecklist,
+  apiDeleteChecklist,
+  apiGetChecklist,
+  apiPutChecklist,
+} from "@/lib/api";
 import { isConfidence, type ChecklistMarks, type Confidence } from "@/lib/checklist";
 
-// Гостям прогресс хранится в браузере; вошедшим — в таблице Supabase checklist_progress
-// (тогда он доступен на всех устройствах).
+// Гостям прогресс хранится в браузере; вошедшим — в профиле на сервере (checklist_progress),
+// тогда он доступен на всех устройствах.
 const STORAGE_KEY = "eng-app:a0-checklist-progress";
-const TABLE = "checklist_progress";
 
 function readLocalMarks(): ChecklistMarks {
   try {
@@ -60,54 +64,51 @@ export function useChecklistProgress() {
       setMarks(local);
       setLoaded(true);
 
-      if (!user || !supabase) {
-        return;
-      }
-      const client = supabase;
-
-      const { data, error } = await client
-        .from(TABLE)
-        .select("item_id, confidence")
-        .eq("user_id", user.id);
-      if (cancelled) {
-        return;
-      }
-      if (error) {
-        console.error("Не удалось загрузить прогресс чек-листа:", error.message);
+      if (!user) {
         return;
       }
 
-      const remote: ChecklistMarks = {};
-      for (const row of (data ?? []) as Array<{ item_id: string; confidence: number }>) {
-        if (isConfidence(row.confidence)) {
-          remote[row.item_id] = row.confidence;
+      try {
+        const { items } = await apiGetChecklist();
+        if (cancelled) {
+          return;
         }
-      }
 
-      // Серверные отметки главнее, а локальные (гостевые), которых ещё нет в профиле, переносим.
-      const merged: ChecklistMarks = { ...local, ...remote };
-      const toPush = Object.entries(local).filter(([itemId]) => remote[itemId] === undefined);
-      if (toPush.length > 0) {
-        const { error: pushError } = await client.from(TABLE).upsert(
-          toPush.map(([itemId, confidence]) => ({
-            user_id: user.id,
-            item_id: itemId,
-            confidence,
-            updated_at: new Date().toISOString(),
-          })),
-          { onConflict: "user_id,item_id" },
+        const remote: ChecklistMarks = {};
+        for (const row of items) {
+          if (isConfidence(row.confidence)) {
+            remote[row.itemId] = row.confidence;
+          }
+        }
+
+        // Серверные отметки главнее, а локальные (гостевые), которых ещё нет в профиле, переносим.
+        const merged: ChecklistMarks = { ...local, ...remote };
+        const toPush = Object.entries(local)
+          .filter(([itemId]) => remote[itemId] === undefined)
+          .map(([itemId, confidence]) => ({ itemId, confidence }));
+        if (toPush.length > 0) {
+          try {
+            await apiBulkChecklist(toPush);
+          } catch (err) {
+            console.error(
+              "Не удалось перенести отметки в профиль:",
+              err instanceof Error ? err.message : String(err),
+            );
+          }
+        }
+        if (cancelled) {
+          return;
+        }
+
+        marksRef.current = merged;
+        setMarks(merged);
+        writeLocalMarks(merged);
+      } catch (err) {
+        console.error(
+          "Не удалось загрузить прогресс чек-листа:",
+          err instanceof Error ? err.message : String(err),
         );
-        if (pushError) {
-          console.error("Не удалось перенести отметки в профиль:", pushError.message);
-        }
       }
-      if (cancelled) {
-        return;
-      }
-
-      marksRef.current = merged;
-      setMarks(merged);
-      writeLocalMarks(merged);
     }
 
     void load();
@@ -128,40 +129,17 @@ export function useChecklistProgress() {
       setMarks(next);
       writeLocalMarks(next);
 
-      if (!user || !supabase) {
+      if (!user) {
         return;
       }
-      const client = supabase;
-      const userId = user.id;
 
+      const onError = (err: unknown) => {
+        console.error("Не удалось сохранить отметку:", err instanceof Error ? err.message : String(err));
+      };
       if (confidence === null) {
-        void client
-          .from(TABLE)
-          .delete()
-          .eq("user_id", userId)
-          .eq("item_id", itemId)
-          .then(({ error }) => {
-            if (error) {
-              console.error("Не удалось убрать отметку:", error.message);
-            }
-          });
+        void apiDeleteChecklist(itemId).catch(onError);
       } else {
-        void client
-          .from(TABLE)
-          .upsert(
-            {
-              user_id: userId,
-              item_id: itemId,
-              confidence,
-              updated_at: new Date().toISOString(),
-            },
-            { onConflict: "user_id,item_id" },
-          )
-          .then(({ error }) => {
-            if (error) {
-              console.error("Не удалось сохранить отметку:", error.message);
-            }
-          });
+        void apiPutChecklist(itemId, confidence).catch(onError);
       }
     },
     [user],

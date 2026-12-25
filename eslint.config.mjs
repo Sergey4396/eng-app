@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Отдельный Node-API (CommonJS) на Timeweb — не часть Next.js-приложения.
+    "server/**",
   ]),
 ]);
 

@@ -36,6 +36,13 @@ import {
   B1B_GROUP_DICTIONARY_TOPICS,
 } from "@/content/b1bDictionary";
 import { B1B_LESSONS } from "@/content/b1bLessons";
+import { B2A_GROUPS, B2A_TOTAL_ITEMS } from "@/content/b2a";
+import {
+  B2A_DICTIONARY_TOPICS,
+  B2A_DICTIONARY_TOTAL_WORDS,
+  B2A_GROUP_DICTIONARY_TOPICS,
+} from "@/content/b2aDictionary";
+import { B2A_LESSONS } from "@/content/b2aLessons";
 import type { CourseConfig, CourseId } from "@/content/courseTypes";
 import { buildFinalTestBank } from "@/lib/course";
 
@@ -301,6 +308,7 @@ const B1B_COURSE: CourseConfig = defineCourse({
   related: [
     { href: "/b1", label: "← B1" },
     { href: "/b1a", label: "← Повторить B1.1" },
+    { href: "/b2", label: "Уровень B2 →" },
   ],
   groups: B1B_GROUPS,
   totalItems: B1B_TOTAL_ITEMS,
@@ -310,12 +318,67 @@ const B1B_COURSE: CourseConfig = defineCourse({
   groupDictionaryTopics: B1B_GROUP_DICTIONARY_TOPICS,
 });
 
+const B2A_COURSE: CourseConfig = defineCourse({
+  id: "b2a",
+  level: "B2.1",
+  hub: {
+    eyebrow: "Уровень B2.1 · первая ступень B2",
+    title: "Английский B2.1: продвинутая грамматика и лексика",
+    intro:
+      "B2.1 — первая половина уровня B2: {groups} тем о сложной грамматике, богатой лексике и точной речи. Здесь {items} пунктов: Third Conditional и mixed conditionals, I wish и If only, Future Continuous и Future Perfect, пассив и have something done, reporting verbs, причастные обороты, инверсия и эмфаза, сложные относительные конструкции, модальные глаголы в прошлом, тонкости gerund и infinitive, фразовые глаголы, словообразование, устойчивые сочетания и идиомы, связки текста, эссе с мнением и дискуссия — плюс около 500 новых слов. Отмечай каждый пункт честно: «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю».",
+    completeMessage:
+      "Курс B2.1 пройден: все уроки, словарь и чек-лист — на твёрдую. Отличная работа! Дальше — B2.2.",
+    finalTestCardText:
+      "Случайные вопросы из всех {lessons} уроков: результат по темам и разбор ошибок. Вопросы и варианты каждый раз новые.",
+    dictionaryCardText:
+      "Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю» и повторяй то, в чём ещё не уверен(а).",
+  },
+  dictionary: {
+    intro:
+      "Все слова курса B2.1 по 16 темам: Third Conditional и mixed conditionals, I wish и If only, Future Continuous и Future Perfect, пассив и have something done, reporting verbs, причастные обороты, инверсия и эмфаза, сложные относительные конструкции, модальные глаголы в прошлом, gerund и infinitive, фразовые глаголы, словообразование, устойчивые сочетания и идиомы, связки текста, эссе с мнением и формальный стиль, дискуссия и убеждение. У каждого слова — транскрипция, перевод, пример с переводом и озвучка.",
+  },
+  finalTest: {
+    storageKey: "eng-app:b2a-final-test-result",
+    title: "Итоговый тест B2.1",
+    intro:
+      "Проверь, как усвоен курс B2.1: {length} случайных вопросов из всех {topics} тем курса — из каждой темы хотя бы один вопрос. Варианты ответа каждый раз перемешиваются. В конце — результат по темам и разбор ошибок со ссылками на уроки.",
+    levels: {
+      excellent: {
+        title: "Отлично! Курс B2.1 освоен",
+        description:
+          "Ты уверенно отвечаешь почти на все вопросы по всем темам. Если хочешь проверить себя ещё раз — пройди тест заново: вопросы и порядок вариантов каждый раз новые.",
+      },
+      good: {
+        title: "Хороший результат!",
+        description:
+          "Большинство тем уже на хорошем уровне. Ниже видно, где есть ошибки: загляни в уроки по этим темам и попробуй пройти тест ещё раз — новый набор вопросов будет другим.",
+      },
+      "keep-going": {
+        title: "Есть над чем поработать",
+        description:
+          "Не переживай: тест охватывает весь курс B2.1 целиком. Начни с тем, где были ошибки, — уроки, словарь и чек-лист помогут подтянуть материал, а тест можно пройти ещё раз.",
+      },
+    },
+  },
+  related: [
+    { href: "/b2", label: "← B2" },
+    { href: "/b1b", label: "← Повторить B1.2" },
+  ],
+  groups: B2A_GROUPS,
+  totalItems: B2A_TOTAL_ITEMS,
+  lessons: B2A_LESSONS,
+  dictionaryTopics: B2A_DICTIONARY_TOPICS,
+  dictionaryTotalWords: B2A_DICTIONARY_TOTAL_WORDS,
+  groupDictionaryTopics: B2A_GROUP_DICTIONARY_TOPICS,
+});
+
 export const COURSES: Record<CourseId, CourseConfig> = {
   a0: A0_COURSE,
   a1: A1_COURSE,
   a2: A2_COURSE,
   b1a: B1A_COURSE,
   b1b: B1B_COURSE,
+  b2a: B2A_COURSE,
 };
 
 export function getCourse(id: CourseId): CourseConfig {

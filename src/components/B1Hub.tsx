@@ -163,6 +163,12 @@ export default function B1Hub() {
             <Link href="/a2" className="underline decoration-foreground/20 underline-offset-2 hover:text-foreground">
               A2
             </Link>
+            <span className="ml-auto">
+              Следующий уровень:{" "}
+              <Link href="/b2" className="font-medium text-foreground/80 underline decoration-foreground/20 underline-offset-2 hover:text-foreground">
+                B2 →
+              </Link>
+            </span>
           </div>
         </div>
       </div>

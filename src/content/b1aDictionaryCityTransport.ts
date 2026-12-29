@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Город и транспорт» (city-transport).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const CITY_TRANSPORT_TOPIC: DictionaryTopicData = {
+  slug: "city-transport",
+  title: "Город и транспорт",
+  description: "Городской транспорт, дорожные объекты, пробки и аварии, поездки по маршруту и ориентирование в городе.",
+  words: [
+    word("taxi-rank", "taxi rank", "/ˈtæksi ræŋk/", "стоянка такси", "You can find a taxi rank outside the station.", "Стоянка такси есть у вокзала.", "AmE: taxi stand"),
+    word("roundabout", "roundabout", "/ˈraʊndəbaʊt/", "круговой перекрёсток, кольцо", "At the roundabout, take the second exit.", "На круговом перекрёстке сверните на второй выезд.", "AmE: traffic circle; ещё одно значение — «карусель»"),
+    word("rush-hour", "rush hour", "/ˈrʌʃ aʊə/", "час пик", "The metro is always crowded during rush hour.", "В метро всегда полно народу в час пик.", "in / during rush hour — без артикля the"),
+    word("accident", "accident", "/ˈæksɪdənt/", "авария, ДТП", "There was a car accident on the motorway this morning.", "Сегодня утром на трассе произошла авария.", "a car / road accident; by accident — случайно"),
+    word("roadworks", "roadworks", "/ˈrəʊdwɜːks/", "дорожные работы", "The roadworks caused a long queue of cars.", "Из-за дорожных работ образовалась длинная пробка.", "только множественное число: the roadworks are…"),
+    word("detour", "detour", "/ˈdiːtʊə/", "объезд, крюк", "We had to make a detour because the bridge was closed.", "Нам пришлось сделать объезд, потому что мост был закрыт.", "make a detour — сделать объезд"),
+    word("get-stuck-in-traffic", "get stuck in traffic", "/ɡet ˌstʌk ɪn ˈtræfɪk/", "застрять в пробке", "We got stuck in traffic and arrived late.", "Мы застряли в пробке и приехали поздно.", "get stuck — застрять; форма stuck не меняется"),
+    word("travel-card", "travel card", "/ˈtrævl kɑːd/", "проездной билет (на день, неделю и т. д.)", "A travel card is cheaper than buying tickets every day.", "Проездной дешевле, чем покупать билеты каждый день.", "также travelcard; a day travel card"),
+    word("fare", "fare", "/feə/", "плата за проезд, тариф", "Taxi fares are higher at night.", "Тарифы такси ночью выше.", "bus fare, train fare, taxi fare; не путай с fee — плата за услугу"),
+    word("change-trains", "change trains", "/ˌtʃeɪndʒ ˈtreɪnz/", "делать пересадку", "Change trains at the city centre and take the red line.", "Сделайте пересадку в центре города и пересядьте на красную ветку.", "change trains / buses — множественное число; change at + станция"),
+    word("get-on", "get on", "/ɡet ˈɒn/", "садиться (на автобус, поезд, самолёт)", "Get on the tram at the theatre stop.", "Садитесь на трамвай на остановке у театра.", "get on a bus / train / plane; get in a car / taxi"),
+    word("get-off", "get off", "/ɡet ˈɒf/", "выходить (из автобуса, поезда)", "Get off at the third stop and turn left.", "Выйдите на третьей остановке и поверните налево.", "get off the bus / train; get out of the car"),
+    word("passenger", "passenger", "/ˈpæsɪndʒə/", "пассажир", "The passengers waited for the delayed train.", "Пассажиры ждали задержанный поезд.", "driver — водитель; passenger — пассажир"),
+    word("route", "route", "/ruːt/", "маршрут", "This is the shortest route to the airport.", "Это самый короткий маршрут до аэропорта.", "BrE /ruːt/, AmE также /raʊt/"),
+    word("schedule", "schedule", "/ˈʃedjuːl/", "расписание", "The bus schedule changes at the weekend.", "Расписание автобусов меняется в выходные.", "BrE /ˈʃedjuːl/, AmE /ˈskedʒuːl/; on schedule — по расписанию"),
+    word("commute", "commute", "/kəˈmjuːt/", "ездить на работу или учёбу (регулярно)", "I commute to work by train every day.", "Я каждый день езжу на работу на поезде.", "глагол и существительное: a long commute; commuter — тот, кто ежедневно ездит на работу"),
+    word("underground", "underground", "/ˈʌndəɡraʊnd/", "метро (в Лондоне)", "In London, the underground is often faster than a bus.", "В Лондоне метро часто быстрее автобуса.", "the Underground (с заглавной) — лондонское метро; AmE: subway"),
+    word("double-decker", "double-decker", "/ˌdʌbl ˈdekə/", "двухэтажный автобус", "We took a double-decker to see the whole city.", "Мы поехали на двухэтажном автобусе, чтобы увидеть весь город.", "a double-decker bus; в Лондоне это красные автобусы"),
+    word("traffic-warden", "traffic warden", "/ˈtræfɪk ˌwɔːdn/", "инспектор, следящий за парковкой", "A traffic warden gave him a ticket for parking in the wrong place.", "Инспектор выписал ему штраф за парковку в неположенном месте.", "ticket здесь — штрафная квитанция; AmE: parking enforcement officer"),
+    word("one-way-street", "one-way street", "/ˌwʌn ˈweɪ striːt/", "улица с односторонним движением", "You can't drive down here — it's a one-way street.", "Здесь нельзя ехать — это улица с односторонним движением.", "one-way ticket — билет в одну сторону"),
+    word("zebra-crossing", "zebra crossing", "/ˌzebrə ˈkrɒsɪŋ/", "пешеходный переход («зебра»)", "Drivers must stop at a zebra crossing.", "Водители должны останавливаться у пешеходного перехода.", "назван так из-за белых полос; AmE: crosswalk"),
+    word("pedestrian", "pedestrian", "/pəˈdestriən/", "пешеход", "A pedestrian was waiting to cross the road.", "Пешеход ждал, чтобы перейти дорогу.", "прилагательное: a pedestrian crossing, a pedestrian zone"),
+    word("cycle-lane", "cycle lane", "/ˈsaɪkl leɪn/", "велодорожка", "There is a cycle lane along the river.", "Вдоль реки есть велодорожка.", "cycle — велосипед (BrE); cyclist — велосипедист"),
+    word("speed-limit", "speed limit", "/ˈspiːd ˌlɪmɪt/", "ограничение скорости", "The speed limit in the town centre is 30 miles an hour.", "Ограничение скорости в центре города — 30 миль в час.", "a speed camera — камера контроля скорости"),
+    word("parking-fine", "parking fine", "/ˈpɑːkɪŋ faɪn/", "штраф за парковку", "He left his car on the pavement and got a parking fine.", "Он оставил машину на тротуаре и получил штраф за парковку.", "fine — штраф; get / pay a fine"),
+    word("take-a-shortcut", "take a shortcut", "/ˌteɪk ə ˈʃɔːtkʌt/", "пойти или поехать короткой дорогой", "Let's take a shortcut through the park.", "Давай срежем путь через парк.", "take a shortcut through… — срезать через…"),
+    word("miss-your-stop", "miss your stop", "/ˌmɪs jɔː ˈstɒp/", "проехать свою остановку", "I was reading and missed my stop.", "Я читал и проехал свою остановку.", "miss a stop / a bus / a train — пропустить, опоздать"),
+    word("get-stuck-in-a-jam", "get stuck in a jam", "/ɡet ˌstʌk ɪn ə ˈdʒæm/", "застрять в пробке", "We got stuck in a jam for an hour.", "Мы на час застряли в пробке.", "jam — разговорное сокращение от traffic jam; ср. get stuck in traffic"),
+    word("driving-licence", "driving licence", "/ˈdraɪvɪŋ ˌlaɪsns/", "водительские права", "You need a driving licence to drive a car.", "Чтобы водить машину, нужны водительские права.", "AmE: driver's license; licence с c — существительное, license — глагол"),
+    word("petrol-station", "petrol station", "/ˈpetrəl ˌsteɪʃn/", "заправка", "We stopped at a petrol station to fill up the tank.", "Мы остановились на заправке, чтобы заправить бак.", "AmE: gas station; fill up — заправить"),
+  ],
+};

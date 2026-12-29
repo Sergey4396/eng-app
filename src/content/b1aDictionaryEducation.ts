@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Учёба и образование».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const EDUCATION_TOPIC: DictionaryTopicData = {
+  slug: "education",
+  title: "Учёба и образование",
+  description: "Ступени образования, экзамены и оценки, учёба в вузе и способы изучения языков — слова для рассказов об учёбе.",
+  words: [
+    word("secondary-school", "secondary school", "/ˌsekəndri ˈskuːl/", "средняя школа", "In Britain, children go to secondary school at the age of eleven.", "В Британии дети идут в среднюю школу в одиннадцать лет.", "primary school — начальная школа; без артикля: at secondary school"),
+    word("higher-education", "higher education", "/ˌhaɪər edʒuˈkeɪʃn/", "высшее образование", "She wants to get higher education in another city.", "Она хочет получить высшее образование в другом городе.", "неисчисляемое: get / receive higher education"),
+    word("degree", "degree", "/dɪˈɡriː/", "диплом о высшем образовании; учёная степень", "My brother is studying for a degree in Economics.", "Мой брат учится на экономиста и получает диплом.", "a degree in something; do a degree — учиться в вузе"),
+    word("bachelors-degree", "bachelor's degree", "/ˌbætʃələz dɪˈɡriː/", "степень бакалавра", "After four years at university she got a bachelor's degree.", "После четырёх лет в университете она получила степень бакалавра.", "первая ступень высшего образования"),
+    word("masters-degree", "master's degree", "/ˌmɑːstəz dɪˈɡriː/", "степень магистра", "He is doing a master's degree in Computer Science.", "Он учится в магистратуре по информатике.", "вторая ступень после бакалавриата: do a master's degree"),
+    word("graduate", "graduate", "/ˈɡrædʒueɪt/", "оканчивать вуз; выпускник", "I want to graduate from university with good marks.", "Я хочу окончить университет с хорошими оценками.", "глагол: /ˈɡrædʒueɪt/; существительное: /ˈɡrædʒuət/; graduate from"),
+    word("pass-an-exam", "pass an exam", "/ˌpɑːs ən ɪɡˈzæm/", "сдать экзамен", "If you revise every day, you will pass the exam easily.", "Если будешь повторять каждый день, легко сдашь экзамен.", "антоним — fail an exam — провалить экзамен"),
+    word("fail-an-exam", "fail an exam", "/ˌfeɪl ən ɪɡˈzæm/", "завалить экзамен", "He was upset because he failed his driving exam.", "Он был расстроен, потому что провалил экзамен по вождению.", "fail an exam — провалиться; not pass — не сдать"),
+    word("revise-for-a-test", "revise for a test", "/rɪˌvaɪz fər ə ˈtest/", "готовиться к контрольной, повторять материал", "I usually revise for a test two or three days before it.", "Обычно я готовлюсь к контрольной за два-три дня.", "revise for something — повторять к экзамену; revise something — повторять тему"),
+    word("take-notes", "take notes", "/ˌteɪk ˈnəʊts/", "конспектировать, вести записи", "During lessons I always take notes in a special notebook.", "На уроках я всегда веду записи в отдельной тетради.", "take notes — вести записи; make notes — делать краткие пометки"),
+    word("memorise", "memorise", "/ˈmeməraɪz/", "запоминать наизусть", "Some pupils try to memorise every word of the text.", "Некоторые ученики стараются запомнить каждое слово текста.", "заучивать на память; AmE: memorize"),
+    word("pronunciation", "pronunciation", "/prəˌnʌnsiˈeɪʃn/", "произношение", "Listening to songs helps me improve my pronunciation.", "Прослушивание песен помогает мне улучшать произношение.", "глагол — pronounce, но существительное — pronunciation (без o в середине)"),
+    word("fluency", "fluency", "/ˈfluːənsi/", "беглость (речи)", "Reading aloud every day helps you develop fluency.", "Ежедневное чтение вслух помогает развить беглость речи.", "прилагательное — fluent: fluent in English"),
+    word("revision", "revision", "/rɪˈvɪʒn/", "повторение пройденного", "I need two more hours of revision before the exam.", "Мне нужно ещё два часа повторения перед экзаменом.", "неисчисляемое: do some revision — немного позаниматься повторением"),
+    word("assignment", "assignment", "/əˈsaɪnmənt/", "учебное задание, работа", "Our teacher gave us an assignment for the weekend.", "Наш учитель дал нам задание на выходные.", "a written assignment — письменная работа"),
+    word("essay", "essay", "/ˈeseɪ/", "эссе, сочинение", "I have to write an essay about my favourite book.", "Мне нужно написать сочинение о моей любимой книге.", "write / hand in an essay — написать / сдать сочинение"),
+    word("term", "term", "/tɜːm/", "семестр, учебная четверть", "We have tests at the end of each term.", "В конце каждой четверти у нас контрольные.", "в британской школе учебный год делится на три term"),
+    word("semester", "semester", "/sɪˈmestə/", "семестр (в вузе)", "In the first semester we studied five subjects.", "В первом семестре мы изучали пять предметов.", "в университете; в школе чаще term"),
+    word("scholarship", "scholarship", "/ˈskɒləʃɪp/", "стипендия", "She won a scholarship and went to study in London.", "Она выиграла стипендию и поехала учиться в Лондон.", "win / get a scholarship — получить стипендию"),
+    word("attendance", "attendance", "/əˈtendəns/", "посещаемость", "Good attendance is important at our college.", "Хорошая посещаемость важна в нашем колледже.", "attend — посещать (занятия)"),
+    word("knowledge", "knowledge", "/ˈnɒlɪdʒ/", "знания", "He has a good knowledge of history.", "У него хорошие знания по истории.", "неисчисляемое: много знаний — a lot of knowledge; k не читается"),
+    word("distance-learning", "distance learning", "/ˌdɪstəns ˈlɜːnɪŋ/", "дистанционное обучение", "Distance learning is useful for people who work.", "Дистанционное обучение полезно для работающих людей.", "антоним — face-to-face learning — очное обучение"),
+    word("online-course", "online course", "/ˌɒnlaɪn ˈkɔːs/", "онлайн-курс", "I'm taking an online course in photography.", "Я прохожу онлайн-курс по фотографии.", "take / do an online course — пройти онлайн-курс"),
+    word("research", "research", "/rɪˈsɜːtʃ/", "исследование; исследовать", "Students often do research in the library or online.", "Студенты часто проводят исследование в библиотеке или в интернете.", "do research — проводить исследование; неисчисляемое"),
+    word("marks", "marks", "/mɑːks/", "оценки (в школе)", "She always gets good marks in Maths.", "Она всегда получает хорошие оценки по математике.", "обычно мн. ч.; get good / bad marks in a subject"),
+    word("concentrate", "concentrate", "/ˈkɒnsntreɪt/", "сосредоточиться, сконцентрироваться", "It's hard to concentrate when your phone is ringing.", "Трудно сосредоточиться, когда звонит телефон.", "concentrate on something — сосредоточиться на чём-либо; синоним focus on"),
+    word("look-up-words", "look up words", "/ˌlʊk ʌp ˈwɜːdz/", "искать слова (в словаре)", "When I see a new word, I look it up in a dictionary.", "Когда я вижу новое слово, я ищу его в словаре.", "look up a word — искать слово; look for — «искать» вообще"),
+    word("make-notes", "make notes", "/ˌmeɪk ˈnəʊts/", "делать записи, пометки", "I make notes in the margins of my textbook.", "Я делаю пометки на полях учебника.", "make notes — делать краткие пометки; take notes — конспектировать"),
+    word("hand-in-an-essay", "hand in an essay", "/ˌhænd ɪn ən ˈeseɪ/", "сдать сочинение", "We must hand in our essays by Friday.", "Мы должны сдать сочинения до пятницы.", "hand in something — сдать работу; hand in an essay to somebody"),
+    word("deadline", "deadline", "/ˈdedlaɪn/", "крайний срок", "The deadline for the assignment is next Monday.", "Крайний срок сдачи задания — следующий понедельник.", "meet / miss a deadline — уложиться в срок / пропустить срок"),
+  ],
+};

@@ -1,0 +1,42 @@
+// Словарь B1.1 · Тема «Работа и карьера».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const WORK_CAREER_TOPIC: DictionaryTopicData = {
+  slug: "work-career",
+  title: "Работа и карьера",
+  description: "Профессии и обязанности, условия труда, собеседование и резюме, опыт работы и карьерный рост.",
+  words: [
+    word("career", "career", "/kəˈrɪə/", "карьера", "She wants to build a career in medicine.", "Она хочет построить карьеру в медицине.", "to build / make a career — строить карьеру"),
+    word("salary", "salary", "/ˈsæləri/", "зарплата, оклад", "His new job offers a higher salary.", "На новой работе ему предлагают более высокую зарплату.", "обычно о ежемесячном окладе; почасовая оплата — wages"),
+    word("colleague", "colleague", "/ˈkɒliːɡ/", "коллега", "I get on well with my colleagues.", "Я хорошо лажу со своими коллегами.", "любой коллега по работе; teammate — член одной команды"),
+    word("boss", "boss", "/bɒs/", "начальник", "My boss is strict but fair.", "Мой начальник строгий, но справедливый."),
+    word("manager", "manager", "/ˈmænɪdʒə/", "менеджер, управляющий", "She is the manager of a small hotel.", "Она управляющая небольшого отеля."),
+    word("employee", "employee", "/ɪmˈplɔɪiː/", "работник, сотрудник", "The company has more than two hundred employees.", "В компании работает более двухсот сотрудников.", "employee — тот, кого наняли; employer — тот, кто нанимает"),
+    word("employer", "employer", "/ɪmˈplɔɪə/", "работодатель", "My employer pays for my training courses.", "Мой работодатель оплачивает мои учебные курсы."),
+    word("job-interview", "job interview", "/ˈdʒɒb ˌɪntəvjuː/", "собеседование при приёме на работу", "I have a job interview at a bank tomorrow.", "Завтра у меня собеседование в банке.", "to have a job interview — проходить собеседование; be invited to a job interview — получить приглашение на собеседование"),
+    word("cv", "CV", "/ˌsiː ˈviː/", "резюме", "Send your CV to the email address on our website.", "Отправьте своё резюме на адрес электронной почты на нашем сайте.", "CV (curriculum vitae) — британский вариант; в Америке — résumé /ˈrezjumeɪ/"),
+    word("qualification", "qualification", "/ˌkwɒlɪfɪˈkeɪʃn/", "квалификация, диплом", "You need a special qualification to work as an accountant.", "Чтобы работать бухгалтером, нужна специальная квалификация."),
+    word("apply-for-a-job", "apply for a job", "/əˈplaɪ fər ə ˈdʒɒb/", "подавать заявление о приёме на работу", "She applied for a job at a design studio.", "Она подала заявление о приёме на работу в дизайн-студию.", "apply for + работа/должность; apply to + организация/вуз"),
+    word("full-time", "full-time", "/ˌfʊl ˈtaɪm/", "на полную ставку", "He works full-time in a hospital.", "Он работает на полную ставку в больнице."),
+    word("part-time", "part-time", "/ˌpɑːt ˈtaɪm/", "на неполный рабочий день", "Many students have a part-time job.", "Многие студенты подрабатывают — работают на неполный день."),
+    word("shift", "shift", "/ʃɪft/", "смена", "My mum works night shifts at the factory.", "Моя мама работает в ночные смены на заводе.", "to work shifts — работать посменно"),
+    word("overtime", "overtime", "/ˈəʊvətaɪm/", "сверхурочная работа", "We often work overtime before big projects.", "Мы часто работаем сверхурочно перед крупными проектами.", "to work overtime — работать сверхурочно, без артикля"),
+    word("get-promoted", "get promoted", "/ɡet prəˈməʊtɪd/", "получить повышение", "He got promoted to manager last month.", "В прошлом месяце его повысили до менеджера.", "повышение — a promotion /prəˈməʊʃn/"),
+    word("workplace", "workplace", "/ˈwɜːkpleɪs/", "рабочее место, место работы", "Our workplace is modern and comfortable.", "Наше рабочее место современное и удобное."),
+    word("job-offer", "job offer", "/ˈdʒɒb ˌɒfə/", "предложение о работе", "She got a job offer from a big company.", "Она получила предложение о работе от крупной компании.", "to accept / turn down a job offer — принять / отклонить предложение"),
+    word("meeting", "meeting", "/ˈmiːtɪŋ/", "совещание, встреча", "We have a team meeting every Monday morning.", "У нас собрание команды каждое утро в понедельник.", "to have a meeting — проводить совещание; to attend a meeting — присутствовать на совещании"),
+    word("staff", "staff", "/stɑːf/", "персонал, штат сотрудников", "The hotel staff are always polite.", "Персонал отеля всегда вежлив.", "staff — собирательное слово: без -s, обычно с глаголом во множественном числе: The staff are…"),
+    word("department", "department", "/dɪˈpɑːtmənt/", "отдел", "She works in the sales department.", "Она работает в отделе продаж."),
+    word("manage", "manage", "/ˈmænɪdʒ/", "руководить, управлять", "She manages a team of ten people.", "Она руководит командой из десяти человек.", "manage + команда/компания; manage to do — суметь сделать (другое значение)"),
+    word("be-responsible-for", "be responsible for", "/bi rɪˈspɒnsəbl fə/", "отвечать за", "He is responsible for new projects.", "Он отвечает за новые проекты.", "после for — существительное или глагол с -ing: responsible for training new staff"),
+    word("run-a-company", "run a company", "/rʌn ə ˈkʌmpəni/", "руководить компанией", "My aunt runs a small travel company.", "Моя тётя руководит небольшой туристической компанией."),
+    word("work-from-home", "work from home", "/wɜːk frəm ˈhəʊm/", "работать из дома", "More and more people work from home.", "Всё больше людей работают из дома.", "без артикля; разговорное сокращение — WFH"),
+    word("lawyer", "lawyer", "/ˈlɔɪə/", "юрист, адвокат", "The lawyer explained the contract to us.", "Юрист объяснил нам договор."),
+    word("designer", "designer", "/dɪˈzaɪnə/", "дизайнер", "She is a designer and creates websites for small businesses.", "Она дизайнер и создаёт сайты для небольших компаний."),
+    word("accountant", "accountant", "/əˈkaʊntənt/", "бухгалтер", "An accountant works with numbers and financial reports.", "Бухгалтер работает с цифрами и финансовыми отчётами."),
+    word("architect", "architect", "/ˈɑːkɪtekt/", "архитектор", "The architect designed a new school building.", "Архитектор спроектировал новое здание школы."),
+    word("work-experience", "work experience", "/ˈwɜːk ɪkˌspɪəriəns/", "опыт работы", "Do you have any work experience with children?", "У тебя есть опыт работы с детьми?", "experience в значении «опыт» неисчисляемое: без a"),
+    word("unemployed", "unemployed", "/ˌʌnɪmˈplɔɪd/", "безработный", "He has been unemployed since January.", "Он безработный с января.", "to be unemployed — быть безработным; мягче: between jobs"),
+  ],
+};

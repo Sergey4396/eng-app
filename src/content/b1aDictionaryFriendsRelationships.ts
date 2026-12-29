@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Друзья и отношения».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const FRIENDS_RELATIONSHIPS_TOPIC: DictionaryTopicData = {
+  slug: "friends-relationships",
+  title: "Друзья и отношения",
+  description: "Дружба, ссоры и примирение, этапы отношений и качества настоящего друга — слова и фразы для рассказов о близких людях.",
+  words: [
+    word("friendship", "friendship", "/ˈfrendʃɪp/", "дружба", "Their friendship has lasted for ten years.", "Их дружба длится уже десять лет.", "неисчисляемое существительное"),
+    word("close-friend", "close friend", "/ˌkləʊs ˈfrend/", "близкий друг", "Kate is my close friend; I can tell her everything.", "Катя — мой близкий друг; я могу рассказать ей всё.", "close здесь /kləʊs/ — «близкий»; не путай с close /kləʊz/ — «закрывать»"),
+    word("mate", "mate", "/meɪt/", "приятель, дружище", "Thanks for your help, mate!", "Спасибо за помощь, приятель!", "разговорное, особенно в британском английском; classmates — одноклассники"),
+    word("keep-in-touch", "keep in touch", "/ˌkiːp ɪn ˈtʌtʃ/", "поддерживать связь", "We live in different cities, but we keep in touch online.", "Мы живём в разных городах, но поддерживаем связь в интернете.", "keep in touch with somebody — поддерживать связь с кем-либо"),
+    word("fall-out", "fall out", "/ˌfɔːl ˈaʊt/", "поссориться, раздружиться", "They fell out over a small thing, but then made up.", "Они поссорились из-за мелочи, но потом помирились.", "fall out with somebody — поссориться с кем-либо"),
+    word("make-up", "make up", "/ˌmeɪk ˈʌp/", "помириться", "After the argument, they made up and went to the cinema together.", "После ссоры они помирились и вместе пошли в кино.", "make up with somebody — помириться с кем-либо; не путай с make up — «выдумывать»"),
+    word("apologise", "apologise", "/əˈpɒlədʒaɪz/", "извиняться", "You should apologise to your sister for being rude.", "Тебе следует извиниться перед сестрой за грубость.", "apologise to somebody for something; AmE: apologize"),
+    word("argument", "argument", "/ˈɑːɡjumənt/", "ссора, спор", "My parents rarely have an argument.", "Мои родители редко ссорятся.", "have an argument (with somebody) — поссориться, поспорить"),
+    word("trust", "trust", "/trʌst/", "доверять; доверие", "I trust my friends because they never lie to me.", "Я доверяю своим друзьям, потому что они никогда мне не врут.", "глагол состояния: I trust him (не I am trusting him)"),
+    word("supportive", "supportive", "/səˈpɔːtɪv/", "поддерживающий, готовый помочь", "My parents are very supportive: they always believe in me.", "Мои родители меня очень поддерживают: они всегда в меня верят."),
+    word("loyal", "loyal", "/ˈlɔɪəl/", "верный, преданный", "A loyal friend never talks about you behind your back.", "Верный друг никогда не говорит о тебе за твоей спиной.", "loyal to somebody — верный кому-либо"),
+    word("have-a-lot-in-common", "have a lot in common", "/hæv ə ˌlɒt ɪn ˈkɒmən/", "иметь много общего", "We have a lot in common: we both love music and sport.", "У нас много общего: мы оба любим музыку и спорт.", "have nothing in common — не иметь ничего общего"),
+    word("go-out-with", "go out with", "/ˌɡəʊ ˈaʊt wɪð/", "встречаться с кем-либо", "Dan and Mary have gone out with each other for a year.", "Дэн и Мэри встречаются уже год.", "go out with somebody — встречаться, быть в романтических отношениях"),
+    word("get-married", "get married", "/ˌɡet ˈmærid/", "пожениться, выйти замуж", "They are going to get married next summer.", "Они собираются пожениться следующим летом.", "get married to somebody — жениться на ком-то / выйти замуж за кого-то"),
+    word("break-up", "break up", "/ˌbreɪk ˈʌp/", "расстаться, порвать отношения", "They decided to break up after three years together.", "Они решили расстаться после трёх лет вместе.", "break up with somebody — расстаться с кем-либо"),
+    word("relationship", "relationship", "/rɪˈleɪʃnʃɪp/", "отношения", "She has a good relationship with her parents.", "У неё хорошие отношения с родителями.", "a relationship with somebody — отношения с кем-либо"),
+    word("couple", "couple", "/ˈkʌpl/", "пара", "A young couple moved into the flat next door.", "В соседнюю квартиру въехала молодая пара.", "a couple of… — «пара, несколько»: a couple of days"),
+    word("partner", "partner", "/ˈpɑːtnə/", "партнёр, спутник жизни", "She came to the party with her partner.", "Она пришла на вечеринку со своим партнёром."),
+    word("fall-in-love", "fall in love", "/ˌfɔːl ɪn ˈlʌv/", "влюбиться", "They met at university and fell in love at once.", "Они познакомились в университете и сразу влюбились друг в друга.", "fall in love with somebody; прошедшее время: fell in love"),
+    word("meet-up", "meet up", "/ˌmiːt ˈʌp/", "встречаться, собираться", "Let's meet up on Saturday and talk about the project.", "Давай встретимся в субботу и поговорим о проекте.", "meet up with somebody — встретиться с кем-либо"),
+    word("hang-out", "hang out", "/ˌhæŋ ˈaʊt/", "тусоваться, проводить время", "We often hang out at the park after school.", "Мы часто тусуемся в парке после школы.", "разговорное; hang out with somebody"),
+    word("be-there-for-someone", "be there for someone", "/bi ˈðeə fə ˌsʌmwʌn/", "быть рядом, поддержать в трудную минуту", "A real friend is always there for you.", "Настоящий друг всегда рядом в трудную минуту."),
+    word("trust-each-other", "trust each other", "/ˌtrʌst iːtʃ ˈʌðə/", "доверять друг другу", "Good friends trust each other and keep their promises.", "Хорошие друзья доверяют друг другу и сдерживают обещания.", "each other — друг друга (после глагола не ставим them)"),
+    word("make-friends", "make friends", "/ˌmeɪk ˈfrendz/", "заводить друзей, знакомиться", "It is easy to make friends at a new school if you are friendly.", "Легко завести друзей в новой школе, если ты дружелюбный.", "make friends with somebody — подружиться с кем-либо"),
+    word("have-an-argument", "have an argument", "/hæv ən ˈɑːɡjumənt/", "поссориться, поспорить", "We had an argument about money, but we are friends again now.", "Мы поссорились из-за денег, но теперь снова друзья.", "have an argument with somebody about something"),
+    word("keep-a-secret", "keep a secret", "/ˌkiːp ə ˈsiːkrət/", "хранить секрет", "Can you keep a secret? I have great news!", "Ты умеешь хранить секреты? У меня отличные новости!", "tell somebody a secret — рассказать секрет"),
+    word("rely-on", "rely on", "/rɪˈlaɪ ɒn/", "полагаться на", "You can always rely on him in difficult situations.", "На него всегда можно положиться в трудной ситуации.", "rely on somebody to do something"),
+    word("look-up-to", "look up to", "/ˌlʊk ˈʌp tuː/", "равняться на, уважать", "I look up to my older brother because he works very hard.", "Я равняюсь на старшего брата, потому что он очень много работает.", "антоним — look down on somebody — смотреть свысока"),
+    word("lose-touch-with", "lose touch with", "/ˌluːz ˈtʌtʃ wɪð/", "потерять связь с", "After school we lost touch with each other for years.", "После школы мы на несколько лет потеряли связь друг с другом.", "lose touch with somebody — потерять связь с кем-либо"),
+    word("get-back-together", "get back together", "/ɡet ˌbæk təˈɡeðə/", "снова сойтись (о паре)", "They broke up in May, but they got back together in the summer.", "Они расстались в мае, но летом снова сошлись."),
+  ],
+};

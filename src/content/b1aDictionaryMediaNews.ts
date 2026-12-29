@@ -1,0 +1,42 @@
+// Словарь B1.1 · Тема «Медиа и новости».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const MEDIA_NEWS_TOPIC: DictionaryTopicData = {
+  slug: "media-news",
+  title: "Медиа и новости",
+  description: "Новости и СМИ, части новости и работа журналистов, надёжность информации и медиапривычки.",
+  words: [
+    word("news", "news", "/njuːz/", "новости", "I watch the news every evening.", "Я смотрю новости каждый вечер.", "неисчисляемое: the news is…; одна новость — a piece of news"),
+    word("newspaper", "newspaper", "/ˈnjuːzpeɪpə/", "газета", "My grandfather still buys a newspaper every morning.", "Мой дедушка до сих пор каждое утро покупает газету."),
+    word("headline", "headline", "/ˈhedlaɪn/", "заголовок", "The headline was so shocking that I bought the magazine.", "Заголовок был таким шокирующим, что я купил журнал."),
+    word("article", "article", "/ˈɑːtɪkl/", "статья", "I read an interesting article about space travel.", "Я прочитал интересную статью о космических путешествиях.", "перед словом ставим an: an article"),
+    word("interview", "interview", "/ˈɪntəvjuː/", "интервью", "The singer gave an interview to a popular TV channel.", "Певица дала интервью популярному телеканалу.", "give an interview — давать интервью; do an interview with — брать интервью у"),
+    word("report", "report", "/rɪˈpɔːt/", "репортаж, отчёт", "Did you read the report about the new school?", "Ты читал репортаж о новой школе?", "a report on / about something; to report — сообщать"),
+    word("journalist", "journalist", "/ˈdʒɜːnəlɪst/", "журналист", "A good journalist always checks the facts.", "Хороший журналист всегда проверяет факты."),
+    word("reporter", "reporter", "/rɪˈpɔːtə/", "репортёр", "A reporter asked the actor about his new film.", "Репортёр спросил актёра о его новом фильме."),
+    word("editor", "editor", "/ˈedɪtə/", "редактор", "The editor read the article and changed the headline.", "Редактор прочитал статью и изменил заголовок."),
+    word("publish", "publish", "/ˈpʌblɪʃ/", "публиковать", "The magazine will publish my story next month.", "Журнал опубликует мой рассказ в следующем месяце."),
+    word("broadcast", "broadcast", "/ˈbrɔːdkɑːst/", "транслировать, передавать в эфир", "The channel will broadcast the final match live.", "Канал будет транслировать финальный матч в прямом эфире.", "неправильный глагол: broadcast — broadcast — broadcast (без -ed)"),
+    word("channel", "channel", "/ˈtʃænl/", "канал (телеканал)", "This TV channel shows a lot of nature programmes.", "Этот телеканал показывает много программ о природе."),
+    word("radio", "radio", "/ˈreɪdiəʊ/", "радио", "I usually listen to the radio in the car.", "Я обычно слушаю радио в машине.", "on the radio — по радио; listen to the radio"),
+    word("press", "press", "/pres/", "пресса", "The press wrote a lot about the new film.", "Пресса много писала о новом фильме.", "the press — собирательно, с глаголом во множественном числе: The press were…"),
+    word("mass-media", "mass media", "/ˌmæs ˈmiːdiə/", "СМИ, масс-медиа", "Mass media influence the opinions of millions of people.", "СМИ влияют на мнение миллионов людей."),
+    word("fake-news", "fake news", "/ˌfeɪk ˈnjuːz/", "фейковые новости", "Don't believe fake news — check the facts first.", "Не верь фейковым новостям — сначала проверь факты."),
+    word("reliable-source", "reliable source", "/rɪˌlaɪəbl ˈsɔːs/", "надёжный источник", "This website is not a reliable source of information.", "Этот сайт — ненадёжный источник информации.", "reliable — надёжный; противоположное — unreliable"),
+    word("rumour", "rumour", "/ˈruːmə/", "слух", "There was a rumour that our teacher was leaving.", "Ходил слух, что наш учитель уходит.", "AmE: rumor; there is a rumour that… — ходят слухи, что…"),
+    word("check-the-facts", "check the facts", "/tʃek ðə ˈfækts/", "проверять факты", "Always check the facts before you share a post.", "Всегда проверяй факты, прежде чем делиться записью."),
+    word("tabloid", "tabloid", "/ˈtæblɔɪd/", "бульварная газета", "Tabloids often write about the private lives of celebrities.", "Бульварные газеты часто пишут о частной жизни знаменитостей."),
+    word("go-viral", "go viral", "/ɡəʊ ˈvaɪrəl/", "стать вирусным, разойтись по сети", "The video of the dancing cat went viral in one day.", "Видео с танцующим котом разошлось по сети за один день.", "прошедшее время — went viral"),
+    word("clickbait", "clickbait", "/ˈklɪkbeɪt/", "кликбейт, «заманиловка»", "The headline looked interesting, but it was just clickbait.", "Заголовок выглядел интересно, но это был просто кликбейт."),
+    word("subscribe", "subscribe", "/səbˈskraɪb/", "подписываться", "Subscribe to our channel to see new videos.", "Подпишись на наш канал, чтобы видеть новые видео.", "subscribe to + канал, журнал, газета"),
+    word("subscription", "subscription", "/səbˈskrɪpʃn/", "подписка", "My subscription to the magazine ends in May.", "Моя подписка на журнал заканчивается в мае."),
+    word("comment", "comment", "/ˈkɒment/", "комментарий", "She left an angry comment under the article.", "Она оставила сердитый комментарий под статьёй.", "leave a comment — оставить комментарий; to comment on — комментировать"),
+    word("influence", "influence", "/ˈɪnfluəns/", "влиять", "Bloggers can influence how young people spend money.", "Блогеры могут влиять на то, как молодые люди тратят деньги.", "influence + кого/что (без предлога); существительное: an influence on…"),
+    word("advertisement", "advertisement", "/ədˈvɜːtɪsmənt/", "реклама, рекламное объявление", "I saw an advertisement for a new pizza restaurant in the newspaper.", "Я увидел рекламу новой пиццерии в газете.", "разговорное сокращение — an ad /æd/; глагол — to advertise"),
+    word("announcement", "announcement", "/əˈnaʊnsmənt/", "объявление, заявление", "The company made an announcement about its new phone.", "Компания сделала заявление о своём новом телефоне."),
+    word("coverage", "coverage", "/ˈkʌvərɪdʒ/", "освещение (в СМИ)", "The match got a lot of coverage on TV and online.", "Матч широко освещался по телевизору и в интернете.", "live coverage — прямая трансляция; не путай с cover — обложка"),
+    word("breaking-news", "breaking news", "/ˌbreɪkɪŋ ˈnjuːz/", "срочные новости", "We interrupt this programme with breaking news.", "Мы прерываем программу, чтобы сообщить срочные новости."),
+    word("front-page", "front page", "/ˌfrʌnt ˈpeɪdʒ/", "первая полоса, обложка газеты", "The story was on the front page of every newspaper.", "Эта история попала на первые полосы всех газет."),
+  ],
+};

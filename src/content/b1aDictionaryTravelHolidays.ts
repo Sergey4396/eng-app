@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Путешествия и отдых» (travel-holidays).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const TRAVEL_HOLIDAYS_TOPIC: DictionaryTopicData = {
+  slug: "travel-holidays",
+  title: "Путешествия и отдых",
+  description: "Виды отдыха и размещения, подготовка к поездке, документы и проблемы в пути, впечатления от путешествия.",
+  words: [
+    word("beach-holiday", "beach holiday", "/ˌbiːtʃ ˈhɒlədeɪ/", "отпуск на пляже, пляжный отдых", "We spent a week on a beach holiday in Greece.", "Мы неделю отдыхали на пляже в Греции.", "holiday в британском английском — «отпуск»; AmE: vacation"),
+    word("sightseeing", "sightseeing", "/ˈsaɪtsiːɪŋ/", "осмотр достопримечательностей", "On the first day we went sightseeing in the city centre.", "В первый день мы осматривали достопримечательности в центре города.", "go sightseeing — осматривать достопримечательности; без to и артикля"),
+    word("cruise", "cruise", "/kruːz/", "круиз", "They went on a cruise around the Mediterranean.", "Они отправились в круиз по Средиземному морю.", "go on a cruise; cruise ship — круизный лайнер"),
+    word("guided-tour", "guided tour", "/ˌɡaɪdɪd ˈtʊə/", "экскурсия с гидом", "We joined a guided tour of the old castle.", "Мы присоединились к экскурсии по старому замку с гидом.", "tour guide — гид, экскурсовод"),
+    word("hostel", "hostel", "/ˈhɒstl/", "хостел", "We stayed in a youth hostel to save money.", "Мы остановились в хостеле, чтобы сэкономить деньги.", "youth hostel — молодёжный хостел"),
+    word("guest-house", "guest house", "/ˈɡest haʊs/", "гостевой дом", "The guest house had only six rooms and a lovely garden.", "В гостевом доме было всего шесть комнат и прекрасный сад.", "не путай с hotel: guest house меньше и часто семейный"),
+    word("campsite", "campsite", "/ˈkæmpsaɪt/", "кемпинг, место для палаток", "We put up our tent at a campsite near the lake.", "Мы поставили палатку на кемпинге у озера.", "BrE campsite = AmE campground; put up a tent — поставить палатку"),
+    word("backpacking", "backpacking", "/ˈbækpækɪŋ/", "путешествие с рюкзаком, бэкпекинг", "Backpacking around Europe is popular with young people.", "Путешествия с рюкзаком по Европе популярны среди молодёжи.", "go backpacking; backpack — рюкзак"),
+    word("resort", "resort", "/rɪˈzɔːt/", "курорт", "This seaside resort is full of tourists in summer.", "Этот морской курорт летом полон туристов.", "a seaside resort, a ski resort — горнолыжный курорт"),
+    word("destination", "destination", "/ˌdestɪˈneɪʃn/", "пункт назначения, место поездки", "Our final destination was a small island in the south.", "Нашим конечным пунктом назначения был небольшой остров на юге.", "a popular tourist destination — популярное место отдыха"),
+    word("itinerary", "itinerary", "/aɪˈtɪnərəri/", "маршрут, план поездки", "Our itinerary includes three cities in five days.", "Наш маршрут включает три города за пять дней.", "ударение на второй слог: aɪˈtɪnərəri"),
+    word("book-tickets", "book tickets", "/ˌbʊk ˈtɪkɪts/", "бронировать, покупать билеты", "We booked tickets for the ferry in advance.", "Мы заранее купили билеты на паром.", "book tickets in advance — заранее; book — бронировать"),
+    word("pack-a-suitcase", "pack a suitcase", "/ˌpæk ə ˈsuːtkeɪs/", "собрать чемодан", "I always pack my suitcase the night before I leave.", "Я всегда собираю чемодан накануне отъезда.", "pack a suitcase / a bag — уложить вещи"),
+    word("travel-insurance", "travel insurance", "/ˌtrævl ɪnˈʃʊərəns/", "страховка для путешествия", "Don't go abroad without travel insurance.", "Не уезжайте за границу без страховки путешественника.", "insurance — неисчисляемое: travel insurance без артикля a"),
+    word("visa", "visa", "/ˈviːzə/", "виза", "You need a visa to visit that country.", "Для поездки в эту страну нужна виза.", "a visa to / for a country; apply for a visa — подавать на визу"),
+    word("boarding-pass", "boarding pass", "/ˈbɔːdɪŋ pɑːs/", "посадочный талон", "Please show your boarding pass at the gate.", "Пожалуйста, покажите посадочный талон у выхода на посадку.", "также boarding card; gate — выход на посадку"),
+    word("hand-luggage", "hand luggage", "/ˈhænd ˌlʌɡɪdʒ/", "ручная кладь", "You can take one bag of hand luggage on the plane.", "В самолёт можно взять одну сумку ручной клади.", "неисчисляемое: hand luggage без -s; AmE: carry-on"),
+    word("departure-lounge", "departure lounge", "/dɪˈpɑːtʃə laʊndʒ/", "зал ожидания вылета", "We waited for the flight in the departure lounge.", "Мы ждали рейс в зале ожидания вылета.", "departure — отправление, вылет; arrival — прилёт"),
+    word("baggage-reclaim", "baggage reclaim", "/ˈbæɡɪdʒ rɪˌkleɪm/", "выдача багажа", "Our suitcases arrived on the belt at baggage reclaim.", "Наши чемоданы приехали на ленте в зоне выдачи багажа.", "baggage = luggage (неисчисляемое); AmE: baggage claim"),
+    word("check-in", "check-in", "/ˈtʃek ɪn/", "регистрация (в аэропорту, отеле)", "Check-in starts two hours before the flight.", "Регистрация начинается за два часа до вылета.", "существительное check-in — через дефис; глагол: We checked in online."),
+    word("check-out", "check out", "/ˌtʃek ˈaʊt/", "выписаться из отеля", "We have to check out by eleven o'clock.", "Мы должны выписаться из отеля до одиннадцати часов.", "глагол check out пишется раздельно; существительное checkout — слитно"),
+    word("delayed-flight", "delayed flight", "/dɪˌleɪd ˈflaɪt/", "задержанный рейс", "Our delayed flight left three hours late.", "Наш задержанный рейс вылетел на три часа позже.", "delay — задержка (сущ.): a three-hour delay"),
+    word("lost-luggage", "lost luggage", "/ˌlɒst ˈlʌɡɪdʒ/", "потерянный багаж", "They filled in a form about their lost luggage.", "Они заполнили бланк о потерянном багаже.", "lose — lost — lost; lost luggage — неисчисляемое"),
+    word("missed-train", "missed train", "/ˌmɪst ˈtreɪn/", "пропущенный поезд", "Two missed trains in one day — what a nightmare!", "Два пропущенных поезда за один день — какой кошмар!", "miss a train / a bus / a flight — опоздать на поезд, автобус, самолёт"),
+    word("flat-tyre", "flat tyre", "/ˌflæt ˈtaɪə/", "спущенное колесо", "We stopped because the car had a flat tyre.", "Мы остановились, потому что у машины было спущено колесо.", "BrE tyre = AmE tire; flat — спущенный"),
+    word("run-out-of-petrol", "run out of petrol", "/ˌrʌn ˈaʊt əv ˈpetrəl/", "закончился бензин", "We ran out of petrol in the middle of nowhere.", "У нас закончился бензин посреди глуши.", "run out of + существительное — закончиться; BrE petrol = AmE gas"),
+    word("lose-your-way", "lose your way", "/ˌluːz jɔː ˈweɪ/", "заблудиться, сбиться с пути", "Take a map so you don't lose your way.", "Возьми карту, чтобы не заблудиться.", "синоним get lost; lose — lost — lost"),
+    word("breathtaking", "breathtaking", "/ˈbreθteɪkɪŋ/", "захватывающий дух", "The view from the top of the mountain was breathtaking.", "Вид с вершины горы захватывал дух.", "говорят о виде, пейзаже; не о человеке"),
+    word("unforgettable", "unforgettable", "/ˌʌnfəˈɡetəbl/", "незабываемый", "Our holiday in Italy was an unforgettable experience.", "Наш отпуск в Италии стал незабываемым опытом.", "un- + forget + -able; антоним forgettable"),
+    word("souvenir", "souvenir", "/ˌsuːvəˈnɪə/", "сувенир", "I bought a small model of the tower as a souvenir.", "Я купил маленькую модель башни в качестве сувенира.", "a souvenir from / of somewhere; ударение на последний слог"),
+  ],
+};

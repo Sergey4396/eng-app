@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Деньги и покупки».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const MONEY_SHOPPING_TOPIC: DictionaryTopicData = {
+  slug: "money-shopping",
+  title: "Деньги и покупки",
+  description: "Банк и наличные, долги и накопления, цены и выгода, покупки в магазине и онлайн.",
+  words: [
+    word("bank-account", "bank account", "/ˈbæŋk əˌkaʊnt/", "банковский счёт", "I opened a bank account at a local bank.", "Я открыл банковский счёт в местном банке.", "open / close a bank account — открыть / закрыть счёт"),
+    word("cash-machine", "cash machine", "/ˈkæʃ məˌʃiːn/", "банкомат", "The cash machine is next to the supermarket.", "Банкомат рядом с супермаркетом.", "брит. cash machine = ATM (AmE) = cashpoint"),
+    word("loan", "loan", "/ləʊn/", "кредит, заём", "They took out a loan to buy a car.", "Они взяли кредит, чтобы купить машину.", "take out a loan — взять кредит; pay back a loan — погасить кредит"),
+    word("withdraw-cash", "withdraw cash", "/wɪðˌdrɔː ˈkæʃ/", "снимать наличные", "You can withdraw cash at any cash machine.", "Наличные можно снять в любом банкомате.", "прошедшее время — withdrew /wɪðˈdruː/, третья форма — withdrawn"),
+    word("borrow-money", "borrow money", "/ˌbɒrəʊ ˈmʌni/", "брать деньги в долг", "Can I borrow some money from you?", "Можно я одолжу у тебя денег?", "borrow — взять в долг (from somebody); lend — дать в долг (to somebody)"),
+    word("lend-money", "lend money", "/ˌlend ˈmʌni/", "давать деньги в долг", "I never lend money to friends.", "Я никогда не даю друзьям деньги в долг.", "lend somebody money / lend money to somebody; прошедшее время — lent"),
+    word("owe-money", "owe money", "/ˌəʊ ˈmʌni/", "быть должным деньги", "He owes me twenty pounds.", "Он должен мне двадцать фунтов.", "owe + сумма + человеку: I owe you 5 pounds."),
+    word("save-money", "save money", "/ˌseɪv ˈmʌni/", "копить, экономить деньги", "I'm saving money for a new bike.", "Я коплю деньги на новый велосипед.", "save money for something — копить на что-то; save money on something — экономить на чём-то"),
+    word("save-up", "save up", "/ˌseɪv ˈʌp/", "накопить, копить", "She saved up for two years to buy a laptop.", "Она копила два года, чтобы купить ноутбук.", "save up for something — копить на что-то"),
+    word("pocket-money", "pocket money", "/ˈpɒkɪt ˌmʌni/", "карманные деньги", "I get pocket money from my parents every week.", "Я каждую неделю получаю карманные деньги от родителей."),
+    word("budget", "budget", "/ˈbʌdʒɪt/", "бюджет", "Our family budget for food is quite small.", "Наш семейный бюджет на еду довольно небольшой.", "to plan a budget — планировать бюджет; on a budget — с ограниченным бюджетом"),
+    word("expenses", "expenses", "/ɪkˈspensɪz/", "расходы", "She writes down all her expenses in a notebook.", "Она записывает все свои расходы в блокнот.", "обычно во множественном числе: living expenses — расходы на жизнь"),
+    word("income", "income", "/ˈɪnkʌm/", "доход", "His income is higher than last year.", "Его доход выше, чем в прошлом году.", "антоним по смыслу — expenses (расходы)"),
+    word("debt", "debt", "/det/", "долг", "He is trying to pay off his debts.", "Он пытается расплатиться с долгами.", "буква b не читается: /det/; to be in debt — быть в долгах"),
+    word("currency", "currency", "/ˈkʌrənsi/", "валюта", "The euro is the currency of many European countries.", "Евро — валюта многих европейских стран."),
+    word("exchange-rate", "exchange rate", "/ɪksˈtʃeɪndʒ reɪt/", "курс обмена валюты", "What is the exchange rate for dollars today?", "Какой сегодня курс доллара?"),
+    word("contactless", "contactless", "/ˈkɒntæktləs/", "бесконтактный (о платеже)", "Can I pay contactless here?", "Здесь можно заплатить бесконтактно?", "pay contactless — платить бесконтактно, не прикладывая карту"),
+    word("pay-by-card", "pay by card", "/ˌpeɪ baɪ ˈkɑːd/", "платить картой", "Do you want to pay by card or in cash?", "Вы хотите заплатить картой или наличными?", "by card — без артикля; in cash — наличными"),
+    word("pay-back", "pay back", "/ˌpeɪ ˈbæk/", "вернуть долг", "I'll pay you back on Friday.", "Я верну тебе деньги в пятницу.", "pay somebody back; pay back a loan — погасить кредит"),
+    word("bargain", "bargain", "/ˈbɑːɡən/", "выгодная покупка", "This coat was a real bargain — only thirty pounds!", "Это пальто — настоящая находка, всего тридцать фунтов!", "a good / real bargain; to bargain — торговаться"),
+    word("special-offer", "special offer", "/ˌspeʃl ˈɒfə/", "специальное предложение, акция", "The shop has a special offer on trainers this week.", "На этой неделе в магазине акция на кроссовки.", "to be on special offer — продаваться по акции"),
+    word("get-a-refund", "get a refund", "/ɡet ə ˈriːfʌnd/", "получить возврат денег", "If the jumper doesn't fit, you can get a refund.", "Если свитер не подойдёт, вы можете получить деньги обратно.", "refund произносится с ударением на первый слог: /ˈriːfʌnd/"),
+    word("cost-a-fortune", "cost a fortune", "/ˌkɒst ə ˈfɔːtʃuːn/", "стоить целое состояние", "That new phone costs a fortune!", "Этот новый телефон стоит целое состояние!", "to cost peanuts — стоить копейки (противоположное по смыслу)"),
+    word("be-worth-it", "be worth it", "/bi ˈwɜːθ ɪt/", "стоить того", "The tickets are expensive, but the show is worth it.", "Билеты дорогие, но шоу того стоит.", "worth + существительное или -ing: It's worth buying."),
+    word("afford", "afford", "/əˈfɔːd/", "позволить себе (по деньгам)", "We can't afford a new car this year.", "Мы не можем позволить себе новую машину в этом году.", "can / can't afford + существительное или to + глагол: I can't afford to buy it."),
+    word("price-tag", "price tag", "/ˈpraɪs tæɡ/", "ценник", "There was no price tag on the jacket.", "На куртке не было ценника."),
+    word("value-for-money", "value for money", "/ˌvælju fə ˈmʌni/", "выгода, соотношение цены и качества", "The hotel was simple but good value for money.", "Отель был простой, но за эти деньги отличный."),
+    word("shopping-list", "shopping list", "/ˈʃɒpɪŋ lɪst/", "список покупок", "I always make a shopping list before I go to the supermarket.", "Я всегда составляю список покупок перед походом в супермаркет."),
+    word("item", "item", "/ˈaɪtəm/", "товар, предмет", "You can return any item within 30 days.", "Вы можете вернуть любой товар в течение 30 дней.", "в магазине — единица товара; в списке — пункт"),
+    word("order-online", "order online", "/ˌɔːdə ɒnˈlaɪn/", "заказывать онлайн", "I often order online because it's cheaper.", "Я часто заказываю онлайн, потому что это дешевле.", "order + товар + online; online shop — интернет-магазин"),
+  ],
+};

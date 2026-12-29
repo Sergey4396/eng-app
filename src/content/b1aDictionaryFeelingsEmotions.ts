@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Чувства и эмоции».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const FEELINGS_EMOTIONS_TOPIC: DictionaryTopicData = {
+  slug: "feelings-emotions",
+  title: "Чувства и эмоции",
+  description: "Тонкие оттенки чувств, пары прилагательных на -ed и -ing, полезные фразы с предлогами и выражения для описания настроения.",
+  words: [
+    word("embarrassed", "embarrassed", "/ɪmˈbærəst/", "смущённый, испытывающий неловкость", "I was embarrassed when I forgot my friend's name.", "Я испытал неловкость, когда забыл имя своего друга.", "о человеке: I felt embarrassed"),
+    word("embarrassing", "embarrassing", "/ɪmˈbærəsɪŋ/", "неловкий, вызывающий смущение", "It was an embarrassing situation, and nobody knew what to say.", "Это была неловкая ситуация, и никто не знал, что сказать.", "о ситуации, событии: an embarrassing mistake"),
+    word("disappointed", "disappointed", "/ˌdɪsəˈpɔɪntɪd/", "разочарованный", "We were disappointed with the film because it was so boring.", "Мы были разочарованы фильмом, потому что он был очень скучным.", "disappointed with / by somebody or something"),
+    word("disappointing", "disappointing", "/ˌdɪsəˈpɔɪntɪŋ/", "разочаровывающий", "The result of the game was disappointing for our team.", "Результат игры был разочаровывающим для нашей команды.", "о результате, новости, фильме"),
+    word("grateful", "grateful", "/ˈɡreɪtfl/", "благодарный, признательный", "I'm really grateful to you for your help.", "Я очень вам благодарен за помощь.", "grateful to somebody for something; сильнее, чем thankful: «глубоко признателен»"),
+    word("anxious", "anxious", "/ˈæŋkʃəs/", "тревожный, беспокойный", "She felt anxious before the interview and couldn't sleep.", "Она чувствовала тревогу перед собеседованием и не могла уснуть.", "anxious about something; anxious to do — «очень хочет»"),
+    word("furious", "furious", "/ˈfjʊəriəs/", "в ярости, взбешённый", "My dad was furious when he saw the broken window.", "Папа был в ярости, когда увидел разбитое окно.", "furious with somebody about something — очень сильный гнев"),
+    word("jealous", "jealous", "/ˈdʒeləs/", "ревнивый, завистливый", "He gets jealous when his girlfriend talks to other boys.", "Он ревнует, когда его девушка разговаривает с другими парнями.", "jealous of somebody; в британском английском так же говорят о зависти"),
+    word("relieved", "relieved", "/rɪˈliːvd/", "испытывающий облегчение", "I was relieved when I heard that the exam was cancelled.", "Я испытал облегчение, когда услышал, что экзамен отменили.", "relieved that… / relieved to hear… — с облегчением узнал"),
+    word("confusing", "confusing", "/kənˈfjuːzɪŋ/", "сбивающий с толку, непонятный", "The instructions were so confusing that we got lost.", "Инструкции были настолько запутанными, что мы заблудились.", "о вещах: confusing rules; о человеке — confused — в замешательстве"),
+    word("delighted", "delighted", "/dɪˈlaɪtɪd/", "восхищённый, очень довольный", "My parents were delighted with my exam results.", "Мои родители были в восторге от моих результатов на экзаменах.", "delighted with / by something — в восторге от"),
+    word("annoyed", "annoyed", "/əˈnɔɪd/", "раздражённый, недовольный", "Mum was annoyed because I forgot to call her.", "Мама была недовольна, потому что я забыл ей позвонить.", "annoyed with somebody / by something — слабее, чем angry"),
+    word("annoying", "annoying", "/əˈnɔɪɪŋ/", "раздражающий, надоедливый", "The noise from the street is really annoying.", "Шум с улицы действительно раздражает.", "о вещах или людях: an annoying habit"),
+    word("frightened", "frightened", "/ˈfraɪtnd/", "испуганный", "Our dog is frightened of thunder.", "Наша собака боится грома.", "frightened of somebody or something"),
+    word("terrified", "terrified", "/ˈterɪfaɪd/", "в ужасе, очень напуганный", "I'm terrified of spiders — I can't even look at them.", "Я до ужаса боюсь пауков — даже смотреть на них не могу.", "terrified of something — намного сильнее, чем frightened"),
+    word("ashamed", "ashamed", "/əˈʃeɪmd/", "пристыженный, стыдящийся", "He was ashamed of his behaviour at the party.", "Он стыдился своего поведения на вечеринке.", "ashamed of somebody or something; be ashamed to do something"),
+    word("calm-down", "calm down", "/ˌkɑːm ˈdaʊn/", "успокаиваться, успокаивать", "Take a deep breath and calm down.", "Сделай глубокий вдох и успокойся.", "переходный и непереходный: calm down — успокоиться; calm somebody down — успокоить кого-то"),
+    word("cheer-up", "cheer up", "/ˌtʃɪər ˈʌp/", "взбодриться; подбодрить", "Cheer up! The holidays are coming soon.", "Не унывай! Скоро каникулы.", "cheer up — взбодриться; cheer somebody up — подбодрить кого-то"),
+    word("get-angry", "get angry", "/ˌɡet ˈæŋɡri/", "разозлиться, рассердиться", "She got angry when she heard the news.", "Она рассердилась, когда услышала новость.", "get + прилагательное = стать, сделаться; get angry with somebody about something"),
+    word("in-tears", "in tears", "/ɪn ˈtɪəz/", "в слезах", "I found my little sister in tears because she had lost her toy.", "Я застал младшую сестру в слезах: она потеряла свою игрушку.", "tears /tɪəz/ — слёзы; в единственном числе tear /tɪə/ — слеза"),
+    word("feel-down", "feel down", "/ˌfiːl ˈdaʊn/", "быть в подавленном настроении, хандрить", "I feel down when it rains for many days.", "Мне становится грустно, когда много дней идёт дождь.", "разговорное; синоним feel sad / feel low"),
+    word("make-me-feel", "make me feel", "/ˌmeɪk mi ˈfiːl/", "заставлять меня чувствовать", "Loud music makes me feel annoyed.", "Громкая музыка меня раздражает.", "make + somebody + feel + прилагательное: makes me feel happy"),
+    word("a-bit-anxious", "a bit anxious", "/ə ˌbɪt ˈæŋkʃəs/", "немного тревожно, слегка беспокоюсь", "I'm a bit anxious about the test tomorrow.", "Я немного тревожусь из-за завтрашней контрольной.", "a bit — «немного»; перед прилагательным: a bit tired, a bit anxious"),
+    word("delighted-with", "delighted with", "/dɪˈlaɪtɪd wɪð/", "в восторге от", "She is delighted with her new bike.", "Она в восторге от своего нового велосипеда.", "delighted with / by something; delighted to do something"),
+    word("surprised-at", "surprised at", "/səˈpraɪzd æt/", "удивлённый чем-либо", "We were surprised at the news about their wedding.", "Мы были удивлены новостью об их свадьбе.", "surprised at / by something; surprised to see somebody"),
+    word("grateful-for", "grateful for", "/ˈɡreɪtfl fɔː/", "благодарный за", "I'm grateful for everything you have done for me.", "Я благодарен за всё, что вы для меня сделали.", "grateful for something; grateful to somebody"),
+    word("jealous-of", "jealous of", "/ˈdʒeləs əv/", "ревнующий кого-либо; завидующий кому-либо", "He is jealous of his brother's success.", "Он завидует успеху брата.", "jealous of somebody or something"),
+    word("relieved-that", "relieved that", "/rɪˈliːvd ðæt/", "с облегчением (что…)", "I was relieved that nobody was hurt in the accident.", "Я с облегчением узнал, что в аварии никто не пострадал.", "relieved that + придаточное предложение: I was relieved that…"),
+    word("fed-up-with", "fed up with", "/ˌfed ˈʌp wɪð/", "сыт по горло, надоело", "I'm fed up with this rainy weather.", "Мне надоела эта дождливая погода.", "разговорное; fed up with something or somebody"),
+    word("burst-into-tears", "burst into tears", "/ˌbɜːst ɪntə ˈtɪəz/", "разрыдаться, расплакаться", "When she heard the news, she burst into tears.", "Услышав новость, она разрыдалась.", "прошедшее время: burst — форма не меняется"),
+  ],
+};

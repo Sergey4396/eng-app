@@ -1,0 +1,43 @@
+// Словарь B1.1 · Тема «Технологии и гаджеты».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const TECHNOLOGY_GADGETS_TOPIC: DictionaryTopicData = {
+  slug: "technology-gadgets",
+  title: "Технологии и гаджеты",
+  description: "Устройства и их детали, программы и данные, технические проблемы, умные технологии и работа с гаджетами.",
+  words: [
+    word("hardware", "hardware", "/ˈhɑːdweə/", "аппаратное обеспечение, «железо»", "The hardware includes the screen, the keyboard and the processor.", "Аппаратное обеспечение включает экран, клавиатуру и процессор.", "неисчисляемое: hardware без -s"),
+    word("software", "software", "/ˈsɒftweə/", "программное обеспечение", "We use special software to edit videos.", "Мы используем специальное программное обеспечение для монтажа видео.", "неисчисляемое: some software, a piece of software"),
+    word("update", "update", "/ˌʌpˈdeɪt/", "обновлять", "You should update the app to get new features.", "Тебе стоит обновить приложение, чтобы получить новые функции.", "глагол — update /ˌʌpˈdeɪt/, существительное — an update /ˈʌpdeɪt/"),
+    word("install", "install", "/ɪnˈstɔːl/", "устанавливать (программу)", "It takes five minutes to install this programme.", "Установка этой программы занимает пять минут."),
+    word("uninstall", "uninstall", "/ˌʌnɪnˈstɔːl/", "удалять (программу)", "You can uninstall games you don't play anymore.", "Ты можешь удалить игры, в которые больше не играешь."),
+    word("repair", "repair", "/rɪˈpeə/", "ремонтировать", "It costs a lot to repair an old laptop.", "Ремонт старого ноутбука стоит дорого.", "repair — официальное «ремонтировать»; fix — разговорное"),
+    word("broken", "broken", "/ˈbrəʊkən/", "сломанный", "My headphones are broken, so I can't listen to music.", "Мои наушники сломаны, поэтому я не могу слушать музыку.", "прилагательное: be broken; глагол break — broke — broken"),
+    word("wireless", "wireless", "/ˈwaɪələs/", "беспроводной", "A wireless mouse is more convenient for travelling.", "Беспроводная мышь удобнее в поездках."),
+    word("bluetooth", "Bluetooth", "/ˈbluːtuːθ/", "блютус", "Turn on Bluetooth to connect your headphones.", "Включи Bluetooth, чтобы подключить наушники.", "как название технологии пишется с большой буквы: Bluetooth"),
+    word("backup", "backup", "/ˈbækʌp/", "резервная копия", "Always make a backup of your files before an update.", "Всегда делай резервную копию файлов перед обновлением.", "to make / do a backup; глагол — to back up"),
+    word("virus", "virus", "/ˈvaɪrəs/", "вирус", "A virus can delete all the photos on your computer.", "Вирус может удалить все фотографии на компьютере."),
+    word("hacker", "hacker", "/ˈhækə/", "хакер", "A hacker tried to get into my email account.", "Хакер пытался взломать мою почту."),
+    word("settings", "settings", "/ˈsetɪŋz/", "настройки", "You can change the language in the settings.", "Язык можно изменить в настройках.", "обычно во множественном числе: the settings"),
+    word("cable", "cable", "/ˈkeɪbl/", "кабель, провод", "I need a cable to charge my camera.", "Мне нужен кабель, чтобы зарядить камеру."),
+    word("storage", "storage", "/ˈstɔːrɪdʒ/", "хранилище, память для данных", "This phone has 128 gigabytes of storage.", "В этом телефоне 128 гигабайт памяти."),
+    word("processor", "processor", "/ˈprəʊsesə/", "процессор", "A faster processor means the laptop works faster.", "С более быстрым процессором ноутбук работает быстрее."),
+    word("portable", "portable", "/ˈpɔːtəbl/", "портативный, переносной", "A portable speaker is easy to take to the beach.", "Портативную колонку легко взять с собой на пляж."),
+    word("gadget", "gadget", "/ˈɡædʒɪt/", "гаджет, устройство", "A smart speaker is a useful gadget for music lovers.", "Умная колонка — полезный гаджет для любителей музыки."),
+    word("reboot", "reboot", "/ˌriːˈbuːt/", "перезагрузить", "Reboot your computer if it doesn't respond.", "Перезагрузи компьютер, если он не реагирует."),
+    word("restart", "restart", "/ˌriːˈstɑːt/", "перезапустить", "Restart the app and try again.", "Перезапусти приложение и попробуй снова."),
+    word("crash", "crash", "/kræʃ/", "зависнуть, аварийно завершить работу", "My laptop crashed and I lost my homework.", "Мой ноутбук завис, и я потерял домашнюю работу.", "о компьютере crash — внезапно перестать работать, а не «упасть»"),
+    word("power-button", "power button", "/ˈpaʊə ˌbʌtn/", "кнопка включения", "Press and hold the power button for five seconds.", "Нажми и удерживай кнопку включения пять секунд."),
+    word("volume", "volume", "/ˈvɒljuːm/", "громкость", "Please turn down the volume — I'm studying.", "Пожалуйста, убавь громкость — я занимаюсь.", "turn up / turn down the volume — прибавить / убавить громкость"),
+    word("microphone", "microphone", "/ˈmaɪkrəfəʊn/", "микрофон", "The microphone doesn't work, so people can't hear me.", "Микрофон не работает, поэтому меня не слышно."),
+    word("camera", "camera", "/ˈkæmərə/", "камера", "This phone has a very good camera for night photos.", "У этого телефона очень хорошая камера для ночных снимков."),
+    word("smart-home", "smart home", "/ˌsmɑːt ˈhəʊm/", "умный дом", "With a smart home system, you can control the lights from your phone.", "С системой «умный дом» можно управлять светом с телефона."),
+    word("voice-assistant", "voice assistant", "/ˈvɔɪs əˌsɪstənt/", "голосовой помощник", "I ask my voice assistant about the weather every morning.", "Каждое утро я спрашиваю голосового помощника о погоде."),
+    word("stream", "stream", "/striːm/", "смотреть или слушать онлайн, стримить", "You can stream the concert live on the internet.", "Концерт можно смотреть в прямой трансляции в интернете.", "streaming — потоковая передача; stream a film / music"),
+    word("user", "user", "/ˈjuːzə/", "пользователь", "The app has more than a million users.", "У приложения больше миллиона пользователей."),
+    word("username", "username", "/ˈjuːzəneɪm/", "имя пользователя, логин", "Choose a username that is easy to remember.", "Выбери имя пользователя, которое легко запомнить."),
+    word("printer", "printer", "/ˈprɪntə/", "принтер", "The printer isn't working because there is no paper.", "Принтер не работает, потому что нет бумаги."),
+    word("screen-freezes", "screen freezes", "/ˈskriːn ˌfriːzɪz/", "экран зависает", "My phone is old and the screen freezes all the time.", "Мой телефон старый, и экран всё время зависает.", "freeze /friːz/ — зависать; прошедшее время — froze /frəʊz/"),
+  ],
+};

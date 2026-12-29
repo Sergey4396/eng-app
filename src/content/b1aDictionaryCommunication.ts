@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Общение и связь» (communication).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const COMMUNICATION_TOPIC: DictionaryTopicData = {
+  slug: "communication",
+  title: "Общение и связь",
+  description: "Телефон, письма и сообщения, вежливые просьбы и косвенные вопросы, жесты и тон — слова для общения на уровне B1.",
+  words: [
+    word("phone-call", "phone call", "/ˈfəʊn kɔːl/", "телефонный звонок", "I made a phone call to my grandmother yesterday.", "Вчера я позвонил бабушке.", "amE: phone call; BrE также: ring — give somebody a ring"),
+    word("voicemail", "voicemail", "/ˈvɔɪsmeɪl/", "голосовая почта, автоответчик", "I wasn't at home, so I left him a voicemail.", "Меня не было дома, поэтому я оставил ему голосовое сообщение.", "leave a voicemail — оставить голосовое сообщение"),
+    word("hold-on", "hold on", "/ˌhəʊld ˈɒn/", "оставаться на линии, подождать", "Hold on a moment, please. I'll check if Mr Brown is in.", "Оставайтесь на линии, пожалуйста. Я проверю, на месте ли мистер Браун.", "в телефонном разговоре = не вешайте трубку; синоним: hang on"),
+    word("call-back", "call back", "/ˌkɔːl ˈbæk/", "перезвонить", "I can't talk now. Can I call you back in ten minutes?", "Я сейчас не могу говорить. Могу я перезвонить через десять минут?", "call somebody back — перезвонить кому-то"),
+    word("get-through", "get through", "/ˌɡet ˈθruː/", "дозвониться", "I tried to get through to the doctor all morning.", "Я всё утро пытался дозвониться до врача.", "get through to somebody — дозвониться до кого-то"),
+    word("engaged", "engaged", "/ɪnˈɡeɪdʒd/", "занятый (о телефонной линии)", "The line is engaged. Try again later.", "Линия занята. Попробуйте позже.", "о линии: busy (AmE) / engaged (BrE); о человеке «занят» — busy"),
+    word("leave-a-message", "leave a message", "/ˌliːv ə ˈmesɪdʒ/", "оставить сообщение", "Please leave a message after the beep.", "Пожалуйста, оставьте сообщение после звукового сигнала.", "beep — короткий звуковой сигнал"),
+    word("speak-up", "speak up", "/ˌspiːk ˈʌp/", "говорить громче; высказать мнение", "Could you speak up, please? I can't hear you.", "Не могли бы вы говорить громче? Я вас не слышу.", "также: speak up about something — открыто высказаться о чём-то"),
+    word("connection", "connection", "/kəˈnekʃn/", "связь, соединение", "The connection is really bad. I can barely hear you.", "Связь очень плохая. Я тебя едва слышу.", "a poor / bad / good connection — плохая / хорошая связь"),
+    word("signal", "signal", "/ˈsɪɡnəl/", "сигнал (связи)", "There's no signal in the basement, so I can't call you from there.", "В подвале нет сигнала, поэтому я не смогу тебе оттуда позвонить.", "no signal — нет сети / сигнала"),
+    word("letter", "letter", "/ˈletə/", "письмо", "I wrote a letter to my pen friend and sent it by post.", "Я написал письмо другу по переписке и отправил его почтой.", "письмо на бумаге; электронное письмо — email"),
+    word("envelope", "envelope", "/ˈenvələʊp/", "конверт", "Don't forget to write the address on the envelope.", "Не забудь написать адрес на конверте.", "an envelope /ˈenvələʊp/, не «энвелоп»"),
+    word("stamp", "stamp", "/stæmp/", "почтовая марка", "You need a stamp to send this postcard.", "Чтобы отправить эту открытку, нужна марка."),
+    word("postcard", "postcard", "/ˈpəʊstkɑːd/", "открытка (почтовая)", "I always send my friends a postcard when I travel.", "Я всегда отправляю друзьям открытку, когда путешествую."),
+    word("greeting", "greeting", "/ˈɡriːtɪŋ/", "приветствие, пожелание", "We usually begin a letter with a friendly greeting.", "Обычно мы начинаем письмо с дружеского приветствия.", "send greetings — передавать привет; greetings — приветствия"),
+    word("formal", "formal", "/ˈfɔːml/", "официальный, формальный", "Letters to companies should be written in a formal style.", "Письма в компании следует писать в официальном стиле.", "formal letter — официальное письмо"),
+    word("informal", "informal", "/ɪnˈfɔːml/", "неформальный, неофициальный", "Messages to friends are usually short and informal.", "Сообщения друзьям обычно короткие и неформальные.", "informal style — разговорный стиль"),
+    word("request", "request", "/rɪˈkwest/", "просьба, запрос", "I sent them a request for more information.", "Я отправил им запрос с просьбой предоставить больше информации.", "make a request — обратиться с просьбой"),
+    word("reply", "reply", "/rɪˈplaɪ/", "ответ; отвечать", "I wrote to him last week, but he hasn't replied yet.", "Я написал ему на прошлой неделе, но он ещё не ответил.", "reply to a letter / an email — ответить на письмо; существительное reply — «ответ»: I'm waiting for your reply."),
+    word("invitation", "invitation", "/ˌɪnvɪˈteɪʃn/", "приглашение", "Thank you for your invitation to the party!", "Спасибо за приглашение на вечеринку!", "accept / decline an invitation — принять / отклонить приглашение"),
+    word("accept", "accept", "/əkˈsept/", "принимать, соглашаться", "She accepted my invitation to the cinema.", "Она приняла моё приглашение пойти в кино.", "не путать с except — «кроме»"),
+    word("decline", "decline", "/dɪˈklaɪn/", "вежливо отклонить, отказаться", "He declined the invitation because he was busy.", "Он отклонил приглашение, потому что был занят.", "вежливее, чем refuse; decline an offer / an invitation"),
+    word("conversation", "conversation", "/ˌkɒnvəˈseɪʃn/", "разговор, беседа", "We had a long conversation about our plans for the summer.", "У нас был долгий разговор о планах на лето.", "have a conversation with somebody — поговорить с кем-то"),
+    word("face-to-face", "face-to-face", "/ˌfeɪs tə ˈfeɪs/", "лично, с глазу на глаз", "It's easier to discuss such problems face-to-face.", "Такие проблемы легче обсуждать лично.", "наречие: meet face-to-face; прилагательное: a face-to-face meeting"),
+    word("body-language", "body language", "/ˈbɒdi ˌlæŋɡwɪdʒ/", "язык тела", "Body language can tell you more than words.", "Язык тела может сказать больше, чем слова.", "неисчисляемое: body language is…"),
+    word("tone", "tone", "/təʊn/", "тон (голоса)", "Don't speak to me in that tone! I was only joking.", "Не говори со мной таким тоном! Я просто пошутил.", "in a friendly / rude tone — дружелюбным / грубым тоном"),
+    word("could-you-tell-me", "Could you tell me…?", "/kʊd juː ˈtel miː/", "Не могли бы вы сказать…?", "Could you tell me where the nearest bank is?", "Не могли бы вы сказать, где ближайший банк?", "после Could you tell me…? — прямой порядок слов: where the bank is, без do / does"),
+    word("do-you-know", "Do you know…?", "/duː juː ˈnəʊ/", "Вы не знаете…? / Ты знаешь…?", "Do you know when the train leaves?", "Ты не знаешь, когда отправляется поезд?", "дальше — прямой порядок слов: when the train leaves"),
+    word("would-you-mind", "Would you mind…?", "/wʊd juː ˈmaɪnd/", "Вы не против…? / Не могли бы вы…?", "Would you mind opening the window?", "Не могли бы вы открыть окно?", "после Would you mind — глагол с -ing; согласие: Of course not. / Not at all."),
+    word("i-am-afraid", "I'm afraid…", "/aɪm əˈfreɪd/", "Боюсь, что… (вежливый отказ или плохая новость)", "I'm afraid I can't come to your party.", "Боюсь, что не смогу прийти на твою вечеринку.", "вежливое начало отказа или сообщения о плохой новости"),
+  ],
+};

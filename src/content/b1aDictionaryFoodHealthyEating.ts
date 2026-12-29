@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Еда и здоровое питание» (food-healthy-eating).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const FOOD_HEALTHY_EATING_TOPIC: DictionaryTopicData = {
+  slug: "food-healthy-eating",
+  title: "Еда и здоровое питание",
+  description: "Здоровый рацион, полезные и вредные продукты, способы приготовления и порции — слова для разговора о еде и питании.",
+  words: [
+    word("healthy-diet", "healthy diet", "/ˌhelθi ˈdaɪət/", "здоровое питание, здоровая диета", "A healthy diet includes a lot of vegetables and fruit.", "Здоровое питание включает много овощей и фруктов.", "eat a healthy diet — правильно питаться"),
+    word("balanced-meal", "balanced meal", "/ˌbælənst ˈmiːl/", "сбалансированное блюдо, полноценный приём пищи", "A balanced meal should have vegetables, some protein and a little carbohydrate.", "В сбалансированном приёме пищи должны быть овощи, немного белка и немного углеводов.", "balanced diet — сбалансированный рацион"),
+    word("dairy-products", "dairy products", "/ˈdeəri ˌprɒdʌkts/", "молочные продукты", "Milk, cheese and yoghurt are dairy products.", "Молоко, сыр и йогурт — молочные продукты.", "dairy — молочные продукты в целом (неисчисляемое)"),
+    word("protein", "protein", "/ˈprəʊtiːn/", "белок", "Chicken, fish and beans are rich in protein.", "Курица, рыба и бобы богаты белком.", "rich in protein — богатый белком; неисчисляемое"),
+    word("fibre", "fibre", "/ˈfaɪbə/", "клетчатка, пищевые волокна", "Wholegrain bread and vegetables give your body enough fibre.", "Цельнозерновой хлеб и овощи дают организму достаточно клетчатки.", "amE: fiber; неисчисляемое"),
+    word("vitamins", "vitamins", "/ˈvɪtəmɪnz/", "витамины", "Fresh fruit and vegetables are full of vitamins.", "Свежие фрукты и овощи богаты витаминами.", "обычно мн. ч.; vitamin C — витамин C"),
+    word("calories", "calories", "/ˈkæləriz/", "калории", "Fizzy drinks contain a lot of sugar and empty calories.", "В газировке много сахара и «пустых» калорий.", "обычно мн. ч.; low in calories — низкокалорийный"),
+    word("junk-food", "junk food", "/ˈdʒʌŋk fuːd/", "вредная еда (фастфуд, снеки)", "I try not to eat junk food more than once a week.", "Я стараюсь есть вредную еду не чаще раза в неделю.", "неисчисляемое: junk food is…"),
+    word("sugary-drinks", "sugary drinks", "/ˌʃʊɡəri ˈdrɪŋks/", "сладкие напитки", "Sugary drinks are bad for your teeth.", "Сладкие напитки вредны для зубов.", "sugary — сладкий, с большим количеством сахара"),
+    word("fizzy-drinks", "fizzy drinks", "/ˌfɪzi ˈdrɪŋks/", "газированные напитки", "She has decided to give up fizzy drinks.", "Она решила отказаться от газировки.", "amE: soda / soft drinks"),
+    word("cut-down-on", "cut down on", "/ˌkʌt ˈdaʊn ɒn/", "сократить потребление чего-либо", "You should cut down on salt and sugar.", "Тебе стоит сократить потребление соли и сахара.", "после on — существительное или глагол с -ing: cut down on eating sweets"),
+    word("give-up", "give up", "/ˌɡɪv ˈʌp/", "бросить, отказаться от чего-либо", "He gave up coffee and now he drinks green tea.", "Он отказался от кофе и теперь пьёт зелёный чай.", "give up smoking — бросить курить; give up + существительное / -ing"),
+    word("eat-out", "eat out", "/ˌiːt ˈaʊt/", "есть вне дома (в кафе, ресторане)", "We don't eat out very often because it's expensive.", "Мы не очень часто едим в кафе, потому что это дорого.", "eat out — есть в кафе / ресторане, не дома"),
+    word("vegetarian", "vegetarian", "/ˌvedʒəˈteəriən/", "вегетарианец; вегетарианский", "My aunt is a vegetarian, so she doesn't eat meat or fish.", "Моя тётя вегетарианка, поэтому она не ест мясо и рыбу.", "vegetarian food — вегетарианская еда"),
+    word("vegan", "vegan", "/ˈviːɡən/", "веган; веганский", "A vegan doesn't eat any food that comes from animals.", "Веган не ест никакой пищи животного происхождения.", "vegan /ˈviːɡən/ — без молока, яиц, мяса и рыбы"),
+    word("gluten-free", "gluten-free", "/ˌɡluːtn ˈfriː/", "без глютена", "This restaurant has a good menu for people who need gluten-free food.", "В этом ресторане хорошее меню для тех, кому нужна еда без глютена.", "gluten /ˈɡluːtən/ — клейковина"),
+    word("low-fat", "low-fat", "/ˌləʊ ˈfæt/", "обезжиренный, с низким содержанием жира", "I usually buy low-fat milk and yoghurt.", "Обычно я покупаю обезжиренное молоко и йогурт.", "low-fat food — маложирная еда; антоним: full-fat"),
+    word("organic", "organic", "/ɔːˈɡænɪk/", "органический, экологически чистый", "Organic vegetables are more expensive, but they taste better.", "Органические овощи дороже, но они вкуснее.", "organic food — экологически чистые продукты"),
+    word("portion", "portion", "/ˈpɔːʃn/", "порция", "Restaurant portions are often too big for me.", "Порции в ресторанах часто слишком большие для меня.", "a portion of chips — порция картофеля фри"),
+    word("serving", "serving", "/ˈsɜːvɪŋ/", "порция, подача (в рецепте, на упаковке)", "One serving of this cereal contains ten grams of sugar.", "В одной порции этих хлопьев десять граммов сахара.", "serving size — размер порции; serve — подавать"),
+    word("grill", "grill", "/ɡrɪl/", "готовить на гриле", "We often grill fish and vegetables in summer.", "Летом мы часто готовим рыбу и овощи на гриле.", "grilled — приготовленный на гриле"),
+    word("roast", "roast", "/rəʊst/", "запекать (в духовке, обычно мясо или овощи)", "My mum roasts chicken with potatoes every Sunday.", "Моя мама каждое воскресенье запекает курицу с картофелем.", "roast potatoes — запечённый картофель"),
+    word("stir-fry", "stir-fry", "/ˈstɜː fraɪ/", "быстро обжаривать, помешивая (в воке)", "Stir-fry the vegetables for three minutes and add the rice.", "Быстро обжарьте овощи, помешивая, три минуты и добавьте рис.", "stir-fried vegetables — овощи, обжаренные в воке"),
+    word("skip-breakfast", "skip breakfast", "/ˌskɪp ˈbrekfəst/", "пропускать завтрак", "You shouldn't skip breakfast — it gives you energy for the whole morning.", "Тебе не стоит пропускать завтрак — он даёт энергию на всё утро.", "skip a meal — пропустить приём пищи"),
+    word("nutrition", "nutrition", "/njuˈtrɪʃn/", "питание (как наука и процесс)", "Good nutrition is important for teenagers.", "Хорошее питание важно для подростков.", "неисчисляемое; nutritionist — диетолог, специалист по питанию"),
+    word("nutritious", "nutritious", "/njuˈtrɪʃəs/", "питательный, полезный", "Nuts and seeds are a nutritious snack.", "Орехи и семечки — питательный перекус.", "nutritious food — полезная, питательная еда"),
+    word("food-waste", "food waste", "/ˈfuːd weɪst/", "пищевые отходы", "We shouldn't throw away good food — food waste is a big problem.", "Не стоит выбрасывать хорошую еду — пищевые отходы — большая проблема.", "неисчисляемое; throw away food — выбрасывать еду"),
+    word("allergy", "allergy", "/ˈælədʒi/", "аллергия", "He has an allergy to nuts, so check the ingredients carefully.", "У него аллергия на орехи, поэтому внимательно проверяйте состав.", "be allergic to — иметь аллергию на; an allergy to… — аллергия на…"),
+    word("additives", "additives", "/ˈædətɪvz/", "пищевые добавки", "Ready meals often contain a lot of additives.", "Готовые блюда часто содержат много пищевых добавок.", "food additives — пищевые добавки"),
+    word("preservatives", "preservatives", "/prɪˈzɜːvətɪvz/", "консерванты", "This bread has no preservatives, so eat it quickly.", "В этом хлебе нет консервантов, поэтому съешьте его быстро.", "preserve — сохранять"),
+  ],
+};

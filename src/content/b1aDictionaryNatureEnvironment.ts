@@ -1,0 +1,43 @@
+// Словарь B1.1 · Тема «Природа и экология» (nature-environment).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const NATURE_ENVIRONMENT_TOPIC: DictionaryTopicData = {
+  slug: "nature-environment",
+  title: "Природа и экология",
+  description: "Экологические проблемы и способы их решения, природные зоны и ландшафты, дикие животные и исчезающие виды.",
+  words: [
+    word("deforestation", "deforestation", "/ˌdiːˌfɒrɪˈsteɪʃn/", "вырубка лесов", "Deforestation destroys the homes of many animals.", "Вырубка лесов разрушает дома многих животных.", "de- + forest + -ation; ударение на последний слог"),
+    word("endangered-species", "endangered species", "/ɪnˌdeɪndʒəd ˈspiːʃiːz/", "исчезающие виды", "The tiger is an endangered species.", "Тигр — исчезающий вид.", "to be in danger — быть в опасности; species — и ед., и мн. ч."),
+    word("air-pollution", "air pollution", "/ˈeə pəˌluːʃn/", "загрязнение воздуха", "Air pollution in big cities causes health problems.", "Загрязнение воздуха в больших городах вызывает проблемы со здоровьем.", "pollution — неисчисляемое: air pollution без артикля a"),
+    word("water-pollution", "water pollution", "/ˈwɔːtə pəˌluːʃn/", "загрязнение воды", "Water pollution kills fish in many rivers.", "Загрязнение воды убивает рыбу во многих реках."),
+    word("plastic-waste", "plastic waste", "/ˌplæstɪk ˈweɪst/", "пластиковый мусор, пластиковые отходы", "There is too much plastic waste in the sea.", "В море слишком много пластикового мусора.", "waste — неисчисляемое: much waste, a lot of waste"),
+    word("renewable-energy", "renewable energy", "/rɪˌnjuːəbl ˈenədʒi/", "возобновляемая энергия", "Renewable energy comes from the sun, the wind and the water.", "Возобновляемая энергия получается из солнца, ветра и воды.", "произносится /rɪˈnjuːəbl/"),
+    word("solar-power", "solar power", "/ˌsəʊlə ˈpaʊə/", "солнечная энергия", "Our school uses solar power for hot water.", "Наша школа использует солнечную энергию для нагрева воды.", "solar panels — солнечные панели; solar — солнечный"),
+    word("wind-power", "wind power", "/ˈwɪnd ˌpaʊə/", "энергия ветра", "Wind power is clean and never runs out.", "Энергия ветра чистая и никогда не заканчивается.", "wind здесь /wɪnd/, а не /waɪnd/"),
+    word("reuse", "reuse", "/ˌriːˈjuːz/", "использовать повторно", "You can reuse old glass jars to store food.", "Старые стеклянные банки можно использовать повторно для хранения еды.", "глагол reuse /ˌriːˈjuːz/; существительное reuse /ˌriːˈjuːs/"),
+    word("reduce", "reduce", "/rɪˈdjuːs/", "сокращать, уменьшать", "We should reduce the amount of plastic we buy.", "Нам следует сократить количество покупаемого пластика.", "reduce + существительное; reduce waste — сокращать отходы"),
+    word("pollute", "pollute", "/pəˈluːt/", "загрязнять", "Factories pollute the air and rivers.", "Заводы загрязняют воздух и реки.", "pollute — глагол; pollution — существительное; polluted — загрязнённый"),
+    word("save-energy", "save energy", "/ˌseɪv ˈenədʒi/", "экономить энергию", "Turn off the lights to save energy.", "Выключайте свет, чтобы экономить энергию.", "также save water, save electricity"),
+    word("save-water", "save water", "/ˌseɪv ˈwɔːtə/", "экономить воду", "Take a short shower to save water.", "Принимайте короткий душ, чтобы экономить воду."),
+    word("electricity", "electricity", "/ɪˌlekˈtrɪsəti/", "электричество", "Don't waste electricity — turn off the computer.", "Не трать электричество зря — выключай компьютер.", "неисчисляемое: much electricity; electrical — электрический (о приборах)"),
+    word("energy", "energy", "/ˈenədʒi/", "энергия", "The country needs more clean energy.", "Стране нужно больше чистой энергии.", "неисчисляемое; также об энергии человека: I don't have the energy."),
+    word("eco-friendly", "eco-friendly", "/ˌiːkəʊ ˈfrendli/", "экологичный, не вредящий природе", "This shop sells eco-friendly bags made of paper.", "Этот магазин продаёт экологичные сумки из бумаги.", "то же, что environmentally friendly; синоним green"),
+    word("environmentally-friendly", "environmentally friendly", "/ɪnˌvaɪrənˌmentəli ˈfrendli/", "экологически чистый", "Trains are more environmentally friendly than planes.", "Поезда экологичнее самолётов.", "наречие environmentally + прилагательное friendly"),
+    word("carbon-footprint", "carbon footprint", "/ˌkɑːbən ˈfʊtprɪnt/", "углеродный след", "Flying less is a good way to reduce your carbon footprint.", "Летать реже — хороший способ уменьшить свой углеродный след.", "a carbon footprint; reduce your carbon footprint"),
+    word("greenhouse-effect", "greenhouse effect", "/ˌɡriːnhaʊs ɪˈfekt/", "парниковый эффект", "Gases from cars and factories increase the greenhouse effect.", "Газы от машин и заводов усиливают парниковый эффект.", "greenhouse gas — парниковый газ; greenhouse — теплица"),
+    word("rainforest", "rainforest", "/ˈreɪnfɒrɪst/", "тропический лес, сельва", "The Amazon rainforest is home to millions of species.", "Тропический лес Амазонки — дом для миллионов видов.", "rain + forest; не путай с forest — обычный лес"),
+    word("savannah", "savannah", "/səˈvænə/", "саванна", "Lions and elephants live in the African savannah.", "Львы и слоны живут в африканской саванне.", "также пишется savanna"),
+    word("coastline", "coastline", "/ˈkəʊstlaɪn/", "береговая линия", "The country has a long coastline with beautiful beaches.", "У страны длинная береговая линия с красивыми пляжами.", "coast — берег, побережье; coastline — линия берега"),
+    word("glacier", "glacier", "/ˈɡlæsiə/", "ледник", "The glacier is melting because of global warming.", "Ледник тает из-за глобального потепления.", "to melt — таять; global warming — глобальное потепление"),
+    word("volcano", "volcano", "/vɒlˈkeɪnəʊ/", "вулкан", "The volcano hasn't erupted for a hundred years.", "Вулкан не извергался уже сто лет.", "мн. ч.: volcanoes /vɒlˈkeɪnəʊz/; to erupt — извергаться"),
+    word("tiger", "tiger", "/ˈtaɪɡə/", "тигр", "Tigers are in danger because people hunt them and cut down their forests.", "Тигры в опасности, потому что люди охотятся на них и вырубают их леса.", "to hunt — охотиться; to cut down — вырубать"),
+    word("elephant", "elephant", "/ˈelɪfənt/", "слон", "Elephants need a lot of water every day.", "Слонам каждый день нужно много воды."),
+    word("panda", "panda", "/ˈpændə/", "панда", "The giant panda eats bamboo for many hours a day.", "Большая панда ест бамбук много часов в день.", "giant panda — большая панда"),
+    word("polar-bear", "polar bear", "/ˌpəʊlə ˈbeə/", "белый медведь", "Polar bears hunt on the ice and are losing their habitat.", "Белые медведи охотятся на льду и теряют свою среду обитания.", "polar — полярный; the North Pole — Северный полюс"),
+    word("species", "species", "/ˈspiːʃiːz/", "вид (биологический)", "This species of bird lives only on one island.", "Этот вид птиц живёт только на одном острове.", "форма ед. и мн. ч. одинаковая: one species, many species"),
+    word("in-danger", "in danger", "/ɪn ˈdeɪndʒə/", "в опасности, под угрозой", "Many wild animals are in danger today.", "Многие дикие животные сегодня в опасности.", "in danger — без артикля; dangerous — опасный (о человеке или вещи)"),
+    word("become-extinct", "become extinct", "/bɪˌkʌm ɪkˈstɪŋkt/", "вымереть, исчезнуть как вид", "If we don't protect them, these animals will become extinct.", "Если мы их не защитим, эти животные вымрут.", "become — became — become; extinct — вымерший"),
+    word("habitat", "habitat", "/ˈhæbɪtæt/", "среда обитания", "Cutting down trees destroys the natural habitat of birds and animals.", "Вырубка деревьев разрушает естественную среду обитания птиц и животных.", "natural habitat — естественная среда обитания"),
+  ],
+};

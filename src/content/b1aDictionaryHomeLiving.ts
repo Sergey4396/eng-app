@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Дом и быт» (home-living).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const HOME_LIVING_TOPIC: DictionaryTopicData = {
+  slug: "home-living",
+  title: "Дом и быт",
+  description: "Аренда жилья, ремонт и поломки, бытовая техника и домашние обязанности — слова для разговора о доме и быте.",
+  words: [
+    word("landlord", "landlord", "/ˈlændlɔːd/", "арендодатель, домовладелец", "Our landlord lives on the ground floor and is very friendly.", "Наш арендодатель живёт на первом этаже, и он очень дружелюбный.", "женщина-арендодатель — landlady"),
+    word("tenant", "tenant", "/ˈtenənt/", "арендатор, жилец (съёмщик)", "The tenants must keep the flat clean and tidy.", "Арендаторы должны содержать квартиру в чистоте.", "a tenant rents a flat from a landlord"),
+    word("flatmate", "flatmate", "/ˈflætmeɪt/", "сосед по квартире", "My flatmate and I share the kitchen and the bathroom.", "Мы с соседом по квартире делим кухню и ванную.", "amE: roommate"),
+    word("rent", "rent", "/rent/", "арендная плата; арендовать", "The rent is quite high, but the flat is worth it.", "Арендная плата довольно высокая, но квартира того стоит.", "pay rent — платить за аренду; for rent — сдаётся в аренду"),
+    word("deposit", "deposit", "/dɪˈpɒzɪt/", "залог (при аренде)", "You usually have to pay a deposit before you move in.", "Обычно нужно внести залог, прежде чем въехать.", "get the deposit back — вернуть залог"),
+    word("furnished", "furnished", "/ˈfɜːnɪʃt/", "меблированный", "We are looking for a small furnished flat near the metro.", "Мы ищем небольшую меблированную квартиру рядом с метро.", "a furnished flat — квартира с мебелью"),
+    word("unfurnished", "unfurnished", "/ˌʌnˈfɜːnɪʃt/", "без мебели, немеблированный", "The house is unfurnished, so we need to buy a sofa and a bed.", "Дом без мебели, поэтому нам нужно купить диван и кровать.", "приставка un- = «не»"),
+    word("accommodation", "accommodation", "/əˌkɒməˈdeɪʃn/", "жильё, размещение", "Student accommodation in the city centre is quite expensive.", "Студенческое жильё в центре города довольно дорогое.", "в британском английском неисчисляемое: this accommodation is…"),
+    word("utility-bill", "utility bill", "/juːˈtɪləti ˌbɪl/", "счёт за коммунальные услуги", "Electricity and water are not included in the rent, so we pay the utility bills ourselves.", "Электричество и вода не входят в арендную плату, поэтому счета за коммунальные услуги мы оплачиваем сами.", "обычно во мн. ч.: utility bills"),
+    word("estate-agent", "estate agent", "/ɪˈsteɪt ˌeɪdʒənt/", "агент по недвижимости", "The estate agent showed us three flats last Saturday.", "В прошлую субботу агент по недвижимости показал нам три квартиры.", "amE: real estate agent / realtor"),
+    word("move-in", "move in", "/ˌmuːv ˈɪn/", "въезжать, переезжать (в жильё)", "We are moving in on the first of September.", "Мы въезжаем первого сентября.", "move into a flat / a house — въехать в квартиру / дом"),
+    word("move-out", "move out", "/ˌmuːv ˈaʊt/", "съезжать, выезжать", "They are moving out at the end of the month.", "Они съезжают в конце месяца.", "move out of the flat — съехать из квартиры"),
+    word("decorate", "decorate", "/ˈdekəreɪt/", "делать ремонт, красить и оклеивать", "We are going to decorate the living room this weekend.", "Мы собираемся в эти выходные сделать ремонт в гостиной.", "в британском английском также «красить стены и клеить обои»; amE: paint"),
+    word("renovation", "renovation", "/ˌrenəˈveɪʃn/", "ремонт, реставрация", "The building is closed for renovation until October.", "Здание закрыто на ремонт до октября.", "under renovation — на ремонте; renovate — ремонтировать, обновлять"),
+    word("plumber", "plumber", "/ˈplʌmə/", "сантехник", "The tap in the kitchen is leaking, so we need to call a plumber.", "На кухне течёт кран, поэтому нам нужно вызвать сантехника.", "b непроизносимая: /ˈplʌmə/"),
+    word("electrician", "electrician", "/ɪˌlekˈtrɪʃn/", "электрик", "The lights have gone out. Let's call an electrician.", "Свет погас. Давай вызовем электрика.", "an electrician — с артиклем an"),
+    word("leak", "leak", "/liːk/", "течь, протечка; протекать", "Water is coming from under the sink — there must be a leak.", "Из-под раковины идёт вода — должно быть, там протечка.", "a leaking tap — текущий кран; the roof is leaking — крыша протекает"),
+    word("tap", "tap", "/tæp/", "кран (водопроводный)", "Could you turn off the tap, please? The sink is full.", "Не мог бы ты закрыть кран? Раковина уже полная.", "amE: faucet; turn on / turn off the tap — открыть / закрыть кран"),
+    word("radiator", "radiator", "/ˈreɪdieɪtə/", "радиатор (отопления)", "The radiator in my bedroom isn't working, and the room is cold.", "Радиатор в моей спальне не работает, и в комнате холодно.", "включить / выключить: turn the radiator on / off"),
+    word("boiler", "boiler", "/ˈbɔɪlə/", "бойлер, котёл", "There is no hot water because the boiler is broken.", "Нет горячей воды, потому что сломался бойлер.", "boiler /ˈbɔɪlə/ — не «бойлер»"),
+    word("attic", "attic", "/ˈætɪk/", "чердак, мансарда", "We keep old boxes and suitcases in the attic.", "Мы храним старые коробки и чемоданы на чердаке.", "in the attic — на чердаке"),
+    word("basement", "basement", "/ˈbeɪsmənt/", "подвал, цокольный этаж", "Our bikes are in the basement of the building.", "Наши велосипеды стоят в подвале дома.", "в британском английском чаще cellar"),
+    word("bookcase", "bookcase", "/ˈbʊkkeɪs/", "книжный шкаф", "He put a big bookcase in his study.", "Он поставил большой книжный шкаф в кабинете.", "мн. ч.: bookcases /ˈbʊkkeɪsɪz/"),
+    word("washing-up", "washing-up", "/ˌwɒʃɪŋ ˈʌp/", "мытьё посуды", "I'll do the washing-up if you cook dinner.", "Я помою посуду, если ты приготовишь ужин.", "do the washing-up — мыть посуду; неисчисляемое"),
+    word("housework", "housework", "/ˈhaʊswɜːk/", "работа по дому", "We share the housework: I clean the rooms and my sister cooks.", "Мы делим работу по дому: я убираю комнаты, а сестра готовит.", "неисчисляемое: housework is…; do the housework — заниматься домашними делами"),
+    word("take-out-the-rubbish", "take out the rubbish", "/ˌteɪk aʊt ðə ˈrʌbɪʃ/", "выносить мусор", "It's your turn to take out the rubbish today.", "Сегодня твоя очередь выносить мусор.", "amE: take out the trash / garbage"),
+    word("do-the-ironing", "do the ironing", "/ˌduː ði ˈaɪənɪŋ/", "гладить (бельё)", "I usually do the ironing while I listen to music.", "Обычно я глажу под музыку.", "iron — утюг; to iron — гладить"),
+    word("vacuum-cleaner", "vacuum cleaner", "/ˈvækjuːm ˌkliːnə/", "пылесос", "The vacuum cleaner is in the cupboard under the stairs.", "Пылесос стоит в шкафу под лестницей.", "to vacuum — пылесосить"),
+    word("share-a-flat", "share a flat", "/ˌʃeə ə ˈflæt/", "снимать квартиру вместе, жить в одной квартире", "I share a flat with two students from my university.", "Я снимаю квартиру вместе с двумя студентами из моего университета.", "share a flat with somebody — делить квартиру с кем-то"),
+    word("pay-the-bills", "pay the bills", "/ˌpeɪ ðə ˈbɪlz/", "оплачивать счета", "My parents pay the bills, and I buy the food.", "Родители оплачивают счета, а я покупаю продукты.", "pay the bills / pay the rent — платить по счетам / за аренду"),
+  ],
+};

@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Спорт и фитнес» (sport-fitness).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const SPORT_FITNESS_TOPIC: DictionaryTopicData = {
+  slug: "sport-fitness",
+  title: "Спорт и фитнес",
+  description: "Виды спорта и инвентарь, тренировки и физическая форма, соревнования и результаты — слова для разговора о спорте.",
+  words: [
+    word("athletics", "athletics", "/æθˈletɪks/", "лёгкая атлетика", "Athletics includes running, jumping and throwing events.", "Лёгкая атлетика включает бег, прыжки и метания.", "в британском английском athletics = лёгкая атлетика; amE: track and field"),
+    word("gymnastics", "gymnastics", "/dʒɪmˈnæstɪks/", "гимнастика", "She started doing gymnastics when she was five.", "Она начала заниматься гимнастикой, когда ей было пять лет.", "неисчисляемое; gymnast — гимнаст(ка)"),
+    word("racket", "racket", "/ˈrækɪt/", "ракетка (теннисная, бадминтонная)", "I need a new tennis racket because my old one is broken.", "Мне нужна новая теннисная ракетка, потому что старая сломалась.", "в теннисе, бадминтоне, сквоше; в хоккее — stick"),
+    word("bat", "bat", "/bæt/", "бита (в бейсболе, крикете, настольном теннисе)", "He hit the ball with a baseball bat.", "Он ударил по мячу бейсбольной битой.", "a table tennis bat — ракетка для настольного тенниса"),
+    word("work-out", "work out", "/ˌwɜːk ˈaʊt/", "тренироваться, заниматься физкультурой", "I work out three times a week at the gym.", "Я тренируюсь три раза в неделю в спортзале.", "work out — глагол; workout — существительное"),
+    word("warm-up", "warm up", "/ˌwɔːm ˈʌp/", "разминаться (перед тренировкой)", "Always warm up before you start running.", "Всегда разминайся перед тем, как начать бегать.", "warm up — глагол; warm-up — существительное: a five-minute warm-up"),
+    word("cool-down", "cool down", "/ˌkuːl ˈdaʊn/", "остывать, восстанавливаться после нагрузки", "After the match, the players cooled down with some light stretching.", "После матча игроки восстановились с помощью лёгкой растяжки.", "cool down — глагол; cool-down — существительное"),
+    word("keep-fit", "keep fit", "/ˌkiːp ˈfɪt/", "поддерживать форму", "I go swimming twice a week to keep fit.", "Я дважды в неделю хожу плавать, чтобы поддерживать форму.", "keep fit — глагольная фраза; keep-fit — прилагательное: a keep-fit class"),
+    word("be-in-good-shape", "be in good shape", "/bi ɪn ˌɡʊd ˈʃeɪp/", "быть в хорошей форме", "After months of training, he is finally in good shape.", "После месяцев тренировок он наконец в хорошей форме.", "антоним: be out of shape — быть в плохой форме"),
+    word("gym", "gym", "/dʒɪm/", "спортзал, тренажёрный зал", "I joined a gym near my house last month.", "В прошлом месяце я записался в спортзал рядом с домом.", "join a gym — записаться в спортзал; go to the gym — ходить в спортзал"),
+    word("personal-trainer", "personal trainer", "/ˌpɜːsənl ˈtreɪnə/", "персональный тренер", "My personal trainer made a plan for my training.", "Мой персональный тренер составил план моих тренировок.", "тренер вообще — coach / trainer"),
+    word("tournament", "tournament", "/ˈtʊənəmənt/", "турнир", "Our team won the school basketball tournament.", "Наша команда выиграла школьный турнир по баскетболу.", "win / take part in a tournament — выиграть турнир / участвовать в турнире"),
+    word("championship", "championship", "/ˈtʃæmpiənʃɪp/", "чемпионат", "The world championship takes place every two years.", "Чемпионат мира проходит каждые два года.", "champion — чемпион; championships — соревнования по какому-либо виду спорта"),
+    word("race", "race", "/reɪs/", "гонка, забег", "He came second in the 100-metre race.", "Он занял второе место в забеге на 100 метров.", "come first / second — занять первое / второе место"),
+    word("marathon", "marathon", "/ˈmærəθən/", "марафон", "She is training for her first marathon in April.", "Она готовится к своему первому марафону в апреле.", "run a marathon — бежать марафон"),
+    word("referee", "referee", "/ˌrefəˈriː/", "судья (в спорте)", "The referee gave the player a yellow card.", "Судья показал игроку жёлтую карточку.", "в футболе и регби — referee; в теннисе и крикете — umpire"),
+    word("teammate", "teammate", "/ˈtiːmmeɪt/", "товарищ по команде", "My teammates always support me when I make a mistake.", "Товарищи по команде всегда поддерживают меня, когда я ошибаюсь.", "пишется слитно: teammate; team — команда"),
+    word("opponent", "opponent", "/əˈpəʊnənt/", "соперник, противник", "She played really well and beat her opponent in two sets.", "Она сыграла очень хорошо и победила соперницу в двух сетах.", "beat an opponent — победить соперника"),
+    word("fan", "fan", "/fæn/", "болельщик, поклонник", "My dad is a big fan of our local football club.", "Мой папа — большой болельщик нашего местного футбольного клуба.", "a fan of… — болельщик / поклонник чего-либо; support a team — болеть за команду"),
+    word("jogging", "jogging", "/ˈdʒɒɡɪŋ/", "бег трусцой", "I go jogging in the park every morning before school.", "Я каждое утро перед школой бегаю трусцой в парке.", "go jogging — бегать трусцой; jog — бежать трусцой"),
+    word("push-ups", "push-ups", "/ˈpʊʃ ʌps/", "отжимания", "He does fifty push-ups every day to build his arm muscles.", "Он каждый день делает пятьдесят отжиманий, чтобы укрепить мышцы рук.", "do push-ups — отжиматься; в BrE также press-ups"),
+    word("stretching", "stretching", "/ˈstretʃɪŋ/", "растяжка", "Stretching after exercise helps your muscles relax.", "Растяжка после упражнений помогает мышцам расслабиться.", "неисчисляемое; do stretching exercises — делать упражнения на растяжку"),
+    word("injury", "injury", "/ˈɪndʒəri/", "травма", "He missed three matches because of a knee injury.", "Он пропустил три матча из-за травмы колена.", "get an injury — получить травму; be injured — быть травмированным"),
+    word("score-a-goal", "score a goal", "/ˌskɔːr ə ˈɡəʊl/", "забить гол", "Our striker scored a goal in the last minute of the match.", "Наш нападающий забил гол на последней минуте матча.", "score a goal / a point — забить гол / набрать очко"),
+    word("break-a-record", "break a record", "/ˌbreɪk ə ˈrekɔːd/", "побить рекорд", "She broke the world record in the 200 metres.", "Она побила мировой рекорд на дистанции 200 метров.", "set a record — установить рекорд; break a record — побить рекорд"),
+    word("workout", "workout", "/ˈwɜːkaʊt/", "тренировка", "That was a really hard workout — I'm so tired!", "Это была очень тяжёлая тренировка — я так устал!", "a good / hard workout — хорошая / тяжёлая тренировка"),
+    word("fitness", "fitness", "/ˈfɪtnəs/", "физическая форма, фитнес", "Cycling to school is good for your fitness.", "Езда на велосипеде в школу полезна для физической формы.", "неисчисляемое; a fitness centre — фитнес-центр"),
+    word("strength", "strength", "/streŋθ/", "сила", "Weight training helps you build strength.", "Силовые тренировки помогают нарастить силу.", "build strength — наращивать силу; strong — сильный"),
+    word("endurance", "endurance", "/ɪnˈdjʊərəns/", "выносливость", "Long-distance running is a test of endurance.", "Бег на длинные дистанции — это проверка выносливости.", "неисчисляемое; endurance training — тренировка выносливости"),
+    word("train-hard", "train hard", "/ˌtreɪn ˈhɑːd/", "упорно тренироваться", "The team trains hard before every big match.", "Команда упорно тренируется перед каждым большим матчем.", "train hard — упорно тренироваться; hard — усердно, напряжённо"),
+  ],
+};

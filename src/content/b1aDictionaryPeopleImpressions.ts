@@ -1,0 +1,41 @@
+// Словарь B1.1 · Тема «Люди и первое впечатление».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const PEOPLE_IMPRESSIONS_TOPIC: DictionaryTopicData = {
+  slug: "people-impressions",
+  title: "Люди и первое впечатление",
+  description: "Черты характера, сильные и слабые стороны, манеры и первое впечатление — слова, чтобы описать человека на уровне B1.",
+  words: [
+    word("ambitious", "ambitious", "/æmˈbɪʃəs/", "целеустремлённый, амбициозный", "My cousin is ambitious: she wants to become a doctor.", "Моя двоюродная сестра целеустремлённая: она хочет стать врачом.", "от существительного ambition — стремление, цель"),
+    word("reliable", "reliable", "/rɪˈlaɪəbl/", "надёжный", "You can always ask Tom for help — he is very reliable.", "Ты всегда можешь попросить Тома о помощи — он очень надёжный.", "антоним — unreliable"),
+    word("stubborn", "stubborn", "/ˈstʌbən/", "упрямый", "He is a bit stubborn and never changes his mind.", "Он немного упрямый и никогда не меняет своего решения."),
+    word("sociable", "sociable", "/ˈsəʊʃəbl/", "общительный", "Anna is sociable: she makes friends easily.", "Анна общительная: она легко заводит друзей.", "не путай с social — «общественный, социальный»"),
+    word("modest", "modest", "/ˈmɒdɪst/", "скромный", "He never talks about his success — he is very modest.", "Он никогда не говорит о своих успехах — он очень скромный."),
+    word("selfish", "selfish", "/ˈselfɪʃ/", "эгоистичный", "A selfish person thinks only about himself.", "Эгоистичный человек думает только о себе.", "о человеке; о поступке — a selfish decision"),
+    word("optimistic", "optimistic", "/ˌɒptɪˈmɪstɪk/", "оптимистичный", "My grandma is optimistic and always smiles.", "Моя бабушка оптимистична и всегда улыбается.", "optimistic about the future — с оптимизмом смотреть в будущее"),
+    word("pessimistic", "pessimistic", "/ˌpesɪˈmɪstɪk/", "пессимистичный", "Don't be so pessimistic — everything will be fine!", "Не будь таким пессимистом — всё будет хорошо!"),
+    word("sensitive", "sensitive", "/ˈsensətɪv/", "чувствительный, чуткий", "She is very sensitive, so don't laugh at her mistakes.", "Она очень чувствительная, поэтому не смейся над её ошибками.", "sensitive to criticism — чувствительный к критике"),
+    word("laid-back", "laid-back", "/ˌleɪd ˈbæk/", "спокойный, непринуждённый", "My uncle is laid-back and never worries about small things.", "Мой дядя спокойный и никогда не переживает из-за мелочей.", "разговорное; синоним easy-going"),
+    word("impulsive", "impulsive", "/ɪmˈpʌlsɪv/", "импульсивный", "He is impulsive: he often makes decisions too quickly.", "Он импульсивный: он часто принимает решения слишком быстро."),
+    word("arrogant", "arrogant", "/ˈærəɡənt/", "высокомерный, заносчивый", "The new manager is arrogant and never listens to us.", "Новый менеджер высокомерный и никогда нас не слушает."),
+    word("humble", "humble", "/ˈhʌmbl/", "скромный, простой", "She is a famous writer, but she is very humble.", "Она известная писательница, но она очень скромная.", "в отличие от modest — подчёркивает, что человек не ставит себя выше других"),
+    word("attitude", "attitude", "/ˈætɪtjuːd/", "отношение, настрой", "I don't like his attitude to homework.", "Мне не нравится его отношение к домашней работе.", "attitude to / towards something — отношение к чему-либо"),
+    word("manner", "manner", "/ˈmænə/", "манера, способ поведения", "She spoke to us in a friendly manner.", "Она говорила с нами в дружелюбной манере.", "во мн. ч. manners — манеры: good manners"),
+    word("trait", "trait", "/treɪt/", "черта характера", "Patience is an important trait for a teacher.", "Терпение — важная черта характера для учителя.", "чаще о чертах характера: a character trait"),
+    word("first-impression", "first impression", "/ˌfɜːst ɪmˈpreʃn/", "первое впечатление", "My first impression of the city was wonderful.", "Моё первое впечатление о городе было чудесным.", "make a good first impression — произвести хорошее первое впечатление"),
+    word("small-talk", "small talk", "/ˌsmɔːl ˈtɔːk/", "светская беседа, разговор ни о чём", "At parties I find small talk difficult.", "На вечеринках мне трудно вести светские беседы.", "неисчисляемое: to make small talk — перекинуться парой фраз"),
+    word("unfriendly", "unfriendly", "/ʌnˈfrendli/", "недружелюбный", "The shop assistant was unfriendly and didn't smile.", "Продавец был недружелюбным и не улыбнулся.", "приставка un- + friendly"),
+    word("impolite", "impolite", "/ˌɪmpəˈlaɪt/", "невежливый", "It is impolite to ask people about their age.", "Спрашивать людей об их возрасте невежливо.", "приставка im- + polite; синоним rude"),
+    word("short-tempered", "short-tempered", "/ˌʃɔːt ˈtempəd/", "вспыльчивый", "My brother is short-tempered, but he calms down quickly.", "Мой брат вспыльчивый, но быстро успокаивается.", "синоним bad-tempered — с плохим характером"),
+    word("dishonest", "dishonest", "/dɪsˈɒnɪst/", "нечестный, лживый", "It is dishonest to tell lies about your friends.", "Нечестно рассказывать ложь о своих друзьях.", "приставка dis- + honest; h не читается: /dɪsˈɒnɪst/"),
+    word("unreliable", "unreliable", "/ˌʌnrɪˈlaɪəbl/", "ненадёжный", "He is often late — he is really unreliable.", "Он часто опаздывает — он действительно ненадёжный.", "приставка un- + reliable"),
+    word("insensitive", "insensitive", "/ɪnˈsensətɪv/", "бесчувственный, нетактичный", "It was insensitive to laugh at her problem.", "Это было бестактно — смеяться над её проблемой.", "приставка in- + sensitive"),
+    word("unkind", "unkind", "/ʌnˈkaɪnd/", "недобрый, злой", "It was unkind to laugh at the new pupil.", "Было некрасиво смеяться над новым учеником.", "приставка un- + kind"),
+    word("intolerant", "intolerant", "/ɪnˈtɒlərənt/", "нетерпимый", "He is intolerant of other people's opinions.", "Он нетерпимо относится к чужому мнению.", "intolerant of something — нетерпимый к чему-либо"),
+    word("make-an-impression", "make an impression", "/ˌmeɪk ən ɪmˈpreʃn/", "произвести впечатление", "She made a great impression on everyone at the party.", "Она произвела отличное впечатление на всех на вечеринке.", "make an impression on somebody — произвести впечатление на кого-либо"),
+    word("get-to-know", "get to know", "/ˌɡet tə ˈnəʊ/", "узнать поближе, познакомиться", "At first he seemed quiet, but when I got to know him, he was very funny.", "Сначала он казался тихим, но когда я узнал его поближе, он оказался очень забавным.", "get to know somebody — постепенно узнавать человека"),
+    word("in-person", "in person", "/ɪn ˈpɜːsn/", "лично, при личной встрече", "You look different in person, not like in your photos.", "В жизни ты выглядишь иначе, не так, как на фотографиях."),
+    word("sense-of-style", "sense of style", "/ˌsens əv ˈstaɪl/", "чувство стиля", "My sister has got a great sense of style.", "У моей сестры отличное чувство стиля.", "как и sense of humour — всегда с артиклем a"),
+  ],
+};

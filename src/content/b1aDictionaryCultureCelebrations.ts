@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Культура и праздники» (culture-celebrations).
+// Словарь B1.1 · Тема «Традиции, фестивали и искусство» (culture-celebrations).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const CULTURE_CELEBRATIONS_TOPIC: DictionaryTopicData = {
   slug: "culture-celebrations",
-  title: "Культура и праздники",
+  title: "Традиции, фестивали и искусство",
   description: "Праздники и обычаи, культурные события и места, традиции семьи и термины для относительных придаточных.",
   words: [
     word("public-holiday", "public holiday", "/ˌpʌblɪk ˈhɒlədeɪ/", "официальный выходной, государственный праздник", "New Year's Day is a public holiday in many countries.", "Новый год — официальный выходной во многих странах.", "в такие дни не работают школы, банки и офисы; AmE: federal holiday"),

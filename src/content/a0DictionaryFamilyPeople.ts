@@ -1,10 +1,10 @@
-// Словарь A0 · Тема «Семья и люди».
+// Словарь A0 · Тема «Семья и родственники».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FAMILY_PEOPLE_TOPIC: DictionaryTopicData = {
   slug: "family-people",
-  title: "Семья и люди",
+  title: "Семья и родственники",
   description:
     "Члены семьи, люди вокруг, профессии и слова, чтобы рассказать о своей семье.",
   words: [

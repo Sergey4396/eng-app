@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Наука и технологии» (science-technology).
+// Урок B1.2 · Тема «Наука и техника будущего» (science-technology).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const SCIENCE_TECHNOLOGY_LESSON: CourseLesson = {
   slug: "science-technology",
-  title: "Наука и технологии",
+  title: "Наука и техника будущего",
   subtitle:
     "Говорим о науке и технологиях: описываем научные процессы в пассиве, объясняем, как работает устройство, рассуждаем о будущем технологий, называем области науки и профессии и пишем текст «Как работает…».",
   sections: [

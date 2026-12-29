@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Учёба и образование» (education).
+// Урок B1.1 · Тема «Экзамены и изучение языков» (education).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const EDUCATION_LESSON: CourseLesson = {
   slug: "education",
-  title: "Учёба и образование",
+  title: "Экзамены и изучение языков",
   subtitle:
     "Говорим о школе, вузе, экзаменах и способах изучения языков, различаем Present Perfect и Past Simple, задаём вопросы Have you ever…? и Did you…? и пишем текст «Как я изучаю английский».",
   sections: [

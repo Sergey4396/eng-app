@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Природа и экология» (nature-environment).
+// Словарь B1.1 · Тема «Экология и забота о планете» (nature-environment).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const NATURE_ENVIRONMENT_TOPIC: DictionaryTopicData = {
   slug: "nature-environment",
-  title: "Природа и экология",
+  title: "Экология и забота о планете",
   description: "Экологические проблемы и способы их решения, природные зоны и ландшафты, дикие животные и исчезающие виды.",
   words: [
     word("deforestation", "deforestation", "/ˌdiːˌfɒrɪˈsteɪʃn/", "вырубка лесов", "Deforestation destroys the homes of many animals.", "Вырубка лесов разрушает дома многих животных.", "de- + forest + -ation; ударение на последний слог"),

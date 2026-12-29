@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Природа и экология» (nature-environment).
+// Урок B1.1 · Тема «Экология и забота о планете» (nature-environment).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const NATURE_ENVIRONMENT_LESSON: CourseLesson = {
   slug: "nature-environment",
-  title: "Природа и экология",
+  title: "Экология и забота о планете",
   subtitle:
     "Говорим об экологии: первое условное, модальные глаголы правил природы, проблемы и их причины, способы решения, природные зоны, исчезающие виды, личные привычки и призыв «Защитим планету».",
   sections: [

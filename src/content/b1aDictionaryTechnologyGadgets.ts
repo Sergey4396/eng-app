@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Технологии и гаджеты».
+// Словарь B1.1 · Тема «Устройства и инструкции».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const TECHNOLOGY_GADGETS_TOPIC: DictionaryTopicData = {
   slug: "technology-gadgets",
-  title: "Технологии и гаджеты",
+  title: "Устройства и инструкции",
   description: "Устройства и их детали, программы и данные, технические проблемы, умные технологии и работа с гаджетами.",
   words: [
     word("hardware", "hardware", "/ˈhɑːdweə/", "аппаратное обеспечение, «железо»", "The hardware includes the screen, the keyboard and the processor.", "Аппаратное обеспечение включает экран, клавиатуру и процессор.", "неисчисляемое: hardware без -s"),

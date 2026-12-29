@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Правила и обязанности» (rules-obligations).
+// Урок B1.2 · Тема «Обязанности и запреты» (rules-obligations).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const RULES_OBLIGATIONS_LESSON: CourseLesson = {
   slug: "rules-obligations",
-  title: "Правила и обязанности",
+  title: "Обязанности и запреты",
   subtitle:
     "Говорим о правилах, обязанностях и разрешениях: must и have to, mustn't и don't have to, should, be allowed to и слова для описания школьных, рабочих и домашних правил.",
   sections: [

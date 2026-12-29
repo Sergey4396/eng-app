@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Культура и праздники» (culture-celebrations).
+// Урок B1.1 · Тема «Традиции, фестивали и искусство» (culture-celebrations).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const CULTURE_CELEBRATIONS_LESSON: CourseLesson = {
   slug: "culture-celebrations",
-  title: "Культура и праздники",
+  title: "Традиции, фестивали и искусство",
   subtitle:
     "Говорим о культуре и праздниках: относительные местоимения who, which, that, where, whose и предлоги в придаточных, праздники и обычаи, культурные события, семейные традиции, описание праздника, рассказ и приглашение.",
   sections: [

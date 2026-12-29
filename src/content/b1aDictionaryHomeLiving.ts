@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Дом и быт» (home-living).
+// Словарь B1.1 · Тема «Аренда жилья и бытовые дела» (home-living).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const HOME_LIVING_TOPIC: DictionaryTopicData = {
   slug: "home-living",
-  title: "Дом и быт",
+  title: "Аренда жилья и бытовые дела",
   description: "Аренда жилья, ремонт и поломки, бытовая техника и домашние обязанности — слова для разговора о доме и быте.",
   words: [
     word("landlord", "landlord", "/ˈlændlɔːd/", "арендодатель, домовладелец", "Our landlord lives on the ground floor and is very friendly.", "Наш арендодатель живёт на первом этаже, и он очень дружелюбный.", "женщина-арендодатель — landlady"),

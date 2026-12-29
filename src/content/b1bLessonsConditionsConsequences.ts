@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Условия и последствия» (conditions-consequences).
+// Урок B1.2 · Тема «Условные предложения 0–2 и unless» (conditions-consequences).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const CONDITIONS_CONSEQUENCES_LESSON: CourseLesson = {
   slug: "conditions-consequences",
-  title: "Условия и последствия",
+  title: "Условные предложения 0–2 и unless",
   subtitle:
     "Говорим об условиях и их последствиях: zero, first и second conditional, unless вместо if not, совет If I were you, I would… и правило «никакого will после if, when, as soon as».",
   sections: [

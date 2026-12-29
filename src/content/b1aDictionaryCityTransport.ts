@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Город и транспорт» (city-transport).
+// Словарь B1.1 · Тема «Маршруты, билеты и пробки» (city-transport).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const CITY_TRANSPORT_TOPIC: DictionaryTopicData = {
   slug: "city-transport",
-  title: "Город и транспорт",
+  title: "Маршруты, билеты и пробки",
   description: "Городской транспорт, дорожные объекты, пробки и аварии, поездки по маршруту и ориентирование в городе.",
   words: [
     word("taxi-rank", "taxi rank", "/ˈtæksi ræŋk/", "стоянка такси", "You can find a taxi rank outside the station.", "Стоянка такси есть у вокзала.", "AmE: taxi stand"),

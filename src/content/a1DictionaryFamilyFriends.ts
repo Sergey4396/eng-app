@@ -1,10 +1,10 @@
-// Словарь A1 · Тема «Семья и друзья».
+// Словарь A1 · Тема «Внешность и характер близких».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FAMILY_FRIENDS_TOPIC: DictionaryTopicData = {
   slug: "family-friends",
-  title: "Семья и друзья",
+  title: "Внешность и характер близких",
   description: "Родственники, внешность, характер и отношения в семье — слова, чтобы рассказать о близких и друзьях.",
   words: [
     word("younger", "younger", "/ˈjʌŋɡə/", "младший", "I've got a younger brother.", "У меня есть младший брат.", "younger brother — младший брат, younger sister — младшая сестра"),

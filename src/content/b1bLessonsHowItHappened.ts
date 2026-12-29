@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Как это было» (how-it-happened).
+// Урок B1.2 · Тема «Past Perfect и narrative tenses» (how-it-happened).
 // Раздел на каждый пункт чек-листа: теория, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const HOW_IT_HAPPENED_LESSON: CourseLesson = {
   slug: "how-it-happened",
-  title: "Как это было",
+  title: "Past Perfect и narrative tenses",
   subtitle:
     "Учимся рассказывать истории в прошлом: Past Perfect и Past Perfect Continuous, выбор времени в рассказе, связки when, while, as soon as и by the time, а также структура устного и письменного рассказа.",
   sections: [

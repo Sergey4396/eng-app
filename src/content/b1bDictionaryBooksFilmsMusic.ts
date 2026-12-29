@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Книги, фильмы и музыка» (books-films-music).
+// Словарь B1.2 · Тема «Рецензии и обсуждение книг и фильмов» (books-films-music).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const BOOKS_FILMS_MUSIC_TOPIC: DictionaryTopicData = {
   slug: "books-films-music",
-  title: "Книги, фильмы и музыка",
+  title: "Рецензии и обсуждение книг и фильмов",
   description: "Слова и фразы, чтобы говорить о книгах, фильмах и музыке: жанры, сюжет, актёры, оценки, рецензии и рекомендации.",
   words: [
     word("novelist", "novelist", "/ˈnɒvəlɪst/", "романист, автор романов", "Agatha Christie is one of the most famous novelists in the world.", "Агата Кристи — одна из самых известных писательниц-романисток в мире.", "novel — роман; novelist — автор романов, а не «новеллист»"),

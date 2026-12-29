@@ -1,4 +1,4 @@
-// Урок A1 · Тема «Семья и друзья» (family-friends).
+// Урок A1 · Тема «Внешность и характер близких» (family-friends).
 // 9 разделов — по одному на каждый пункт чек-листа a1-family-friends-01…09.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const FAMILY_FRIENDS_LESSON: CourseLesson = {
   slug: "family-friends",
-  title: "Семья и друзья",
+  title: "Внешность и характер близких",
   subtitle:
     "Учимся рассказывать о семье и друзьях: называем родственников, используем 's и притяжательные местоимения, описываем внешность и характер, говорим об объектных местоимениях, возрасте, задаём вопросы и пишем сообщение о семье или друге.",
   sections: [

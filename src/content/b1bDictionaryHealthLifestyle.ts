@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Здоровье и образ жизни» (health-lifestyle).
+// Словарь B1.2 · Тема «Стресс, привычки и хорошее самочувствие» (health-lifestyle).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const HEALTH_LIFESTYLE_TOPIC: DictionaryTopicData = {
   slug: "health-lifestyle",
-  title: "Здоровье и образ жизни",
+  title: "Стресс, привычки и хорошее самочувствие",
   description: "Слова и фразы о здоровье, стрессе и полезных привычках: симптомы, лечение, отдых, режим дня и забота о себе.",
   words: [
     word("illness", "illness", "/ˈɪlnəs/", "болезнь, недомогание", "He missed two weeks of school because of a serious illness.", "Он пропустил две недели учёбы из-за серьёзной болезни.", "ill — больной (только с be: He is ill); illness — болезнь, недуг"),

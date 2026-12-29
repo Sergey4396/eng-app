@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Как это было».
+// Словарь B1.2 · Тема «Past Perfect и narrative tenses».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const HOW_IT_HAPPENED_TOPIC: DictionaryTopicData = {
   slug: "how-it-happened",
-  title: "Как это было",
+  title: "Past Perfect и narrative tenses",
   description: "Слова и связки для рассказа о прошлом: как соединить события, показать, что случилось раньше, и описать неожиданный поворот.",
   words: [
     word("narrative", "narrative", "/ˈnærətɪv/", "рассказ, повествование", "The teacher asked us to write a short narrative about a memorable day.", "Учитель попросил нас написать короткий рассказ о запомнившемся дне.", "прилагательное narrative — повествовательный: a narrative text"),

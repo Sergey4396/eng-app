@@ -4,7 +4,7 @@ import type { A0Lesson } from "./a0Lessons";
 
 export const FAMILY_PEOPLE_LESSON: A0Lesson = {
   slug: "family-people",
-  title: "Урок: семья и люди",
+  title: "Урок: семья и родственники",
   subtitle:
     "Полный курс по теме «Семья и люди»: члены семьи (mother, father, mum, dad, sister, brother, grandmother, grandfather…), фразы «У меня есть…» (I have got…), вопрос Have you got a brother? и краткие ответы, рассказ о семье, люди вокруг (friend, boy, girl, man, woman) и профессии (teacher, student, doctor…), «Это моя мама / мой друг» (This is my…). Таблицы с транскрипцией и озвучкой, интерактивные мини-тесты, упражнения с ответами и план повторения.",
   sections: [

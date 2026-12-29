@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Город и транспорт» (city-transport).
+// Урок B1.1 · Тема «Маршруты, билеты и пробки» (city-transport).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const CITY_TRANSPORT_LESSON: CourseLesson = {
   slug: "city-transport",
-  title: "Город и транспорт",
+  title: "Маршруты, билеты и пробки",
   subtitle:
     "Учимся говорить о городе и транспорте: степени сравнения и их усилители, время и расстояние в пути, виды транспорта, пробки, покупка билетов, маршрут и текст о транспорте в моём городе.",
   sections: [

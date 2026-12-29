@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Предсказания и вероятность» (predictions-probability).
+// Словарь B1.2 · Тема «Степень уверенности: may, might, probably» (predictions-probability).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const PREDICTIONS_PROBABILITY_TOPIC: DictionaryTopicData = {
   slug: "predictions-probability",
-  title: "Предсказания и вероятность",
+  title: "Степень уверенности: may, might, probably",
   description: "Слова и выражения о прогнозах, вероятности и уверенности: likely, chance, forecast, in the long run, time will tell.",
   words: [
     word("likely", "likely", "/ˈlaɪkli/", "вероятный, скорее всего", "The most likely result of the match is a draw.", "Наиболее вероятный результат матча — ничья.", "be likely to do something — вероятно сделать что-то; антоним — unlikely"),

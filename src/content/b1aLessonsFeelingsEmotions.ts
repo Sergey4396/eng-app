@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Чувства и эмоции» (feelings-emotions).
+// Урок B1.1 · Тема «Эмоции и переживания» (feelings-emotions).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const FEELINGS_EMOTIONS_LESSON: CourseLesson = {
   slug: "feelings-emotions",
-  title: "Чувства и эмоции",
+  title: "Эмоции и переживания",
   subtitle:
     "Расширяем словарь эмоций, различаем прилагательные на -ed и -ing, используем feel / get / become, предлоги после прилагательных, make me feel, because / so / that's why и учимся сочувствовать.",
   sections: [

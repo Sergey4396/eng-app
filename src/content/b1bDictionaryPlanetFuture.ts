@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Планета и будущее» (planet-future).
+// Словарь B1.2 · Тема «Глобальные проблемы и решения» (planet-future).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const PLANET_FUTURE_TOPIC: DictionaryTopicData = {
   slug: "planet-future",
-  title: "Планета и будущее",
+  title: "Глобальные проблемы и решения",
   description: "Слова и фразы о глобальных проблемах и будущем планеты: стихийные бедствия, выбросы, ресурсы, экология и призывы к действию.",
   words: [
     word("emissions", "emissions", "/ɪˈmɪʃnz/", "выбросы (вредных веществ)", "The government wants to reduce emissions from factories and cars.", "Правительство хочет сократить выбросы заводов и автомобилей.", "обычно во множественном числе: carbon / CO2 emissions; to cut / reduce emissions — сокращать выбросы"),

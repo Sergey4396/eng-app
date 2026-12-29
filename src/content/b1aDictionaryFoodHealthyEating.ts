@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Еда и здоровое питание» (food-healthy-eating).
+// Словарь B1.1 · Тема «Здоровое питание и диеты» (food-healthy-eating).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FOOD_HEALTHY_EATING_TOPIC: DictionaryTopicData = {
   slug: "food-healthy-eating",
-  title: "Еда и здоровое питание",
+  title: "Здоровое питание и диеты",
   description: "Здоровый рацион, полезные и вредные продукты, способы приготовления и порции — слова для разговора о еде и питании.",
   words: [
     word("healthy-diet", "healthy diet", "/ˌhelθi ˈdaɪət/", "здоровое питание, здоровая диета", "A healthy diet includes a lot of vegetables and fruit.", "Здоровое питание включает много овощей и фруктов.", "eat a healthy diet — правильно питаться"),

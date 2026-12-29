@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Друзья и отношения».
+// Словарь B1.1 · Тема «Отношения и конфликты».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FRIENDS_RELATIONSHIPS_TOPIC: DictionaryTopicData = {
   slug: "friends-relationships",
-  title: "Друзья и отношения",
+  title: "Отношения и конфликты",
   description: "Дружба, ссоры и примирение, этапы отношений и качества настоящего друга — слова и фразы для рассказов о близких людях.",
   words: [
     word("friendship", "friendship", "/ˈfrendʃɪp/", "дружба", "Their friendship has lasted for ten years.", "Их дружба длится уже десять лет.", "неисчисляемое существительное"),

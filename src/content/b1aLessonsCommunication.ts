@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Общение и связь» (communication).
+// Урок B1.1 · Тема «Телефон, письма и вежливые просьбы» (communication).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const COMMUNICATION_LESSON: CourseLesson = {
   slug: "communication",
-  title: "Общение и связь",
+  title: "Телефон, письма и вежливые просьбы",
   subtitle:
     "Учимся вежливо задавать вопросы и просить, говорить по телефону, писать официальные и дружеские письма, выбирать способ связи и договариваться о встрече.",
   sections: [

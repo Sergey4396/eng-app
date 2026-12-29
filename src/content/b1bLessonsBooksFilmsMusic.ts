@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Книги, фильмы и музыка» (books-films-music).
+// Урок B1.2 · Тема «Рецензии и обсуждение книг и фильмов» (books-films-music).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const BOOKS_FILMS_MUSIC_LESSON: CourseLesson = {
   slug: "books-films-music",
-  title: "Книги, фильмы и музыка",
+  title: "Рецензии и обсуждение книг и фильмов",
   subtitle:
     "Учимся говорить о книгах, фильмах и музыке: называем жанры, пересказываем сюжет, выражаем мнение и даём рекомендации, описываем и сравниваем произведения, обсуждаем их и пишем рецензию.",
   sections: [

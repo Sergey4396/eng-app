@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Деньги и покупки».
+// Словарь B1.1 · Тема «Личный бюджет и банк».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const MONEY_SHOPPING_TOPIC: DictionaryTopicData = {
   slug: "money-shopping",
-  title: "Деньги и покупки",
+  title: "Личный бюджет и банк",
   description: "Банк и наличные, долги и накопления, цены и выгода, покупки в магазине и онлайн.",
   words: [
     word("bank-account", "bank account", "/ˈbæŋk əˌkaʊnt/", "банковский счёт", "I opened a bank account at a local bank.", "Я открыл банковский счёт в местном банке.", "open / close a bank account — открыть / закрыть счёт"),

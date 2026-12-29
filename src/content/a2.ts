@@ -559,7 +559,7 @@ export const A2_GROUPS: A2Group[] = [
   },
   {
     slug: "shopping-online",
-    title: "Онлайн-покупки и количество",
+    title: "Онлайн-заказ и количество",
     description:
       "Покупаем онлайн и говорим о количестве: a few / a little, too much / too many, enough, заказ, доставка и отзывы.",
     items: [

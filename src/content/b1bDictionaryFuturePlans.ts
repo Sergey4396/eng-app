@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Планы и амбиции».
+// Словарь B1.2 · Тема «Будущие формы и жизненные цели».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FUTURE_PLANS_TOPIC: DictionaryTopicData = {
   slug: "future-plans",
-  title: "Планы и амбиции",
+  title: "Будущие формы и жизненные цели",
   description: "Слова о планах, целях и договорённостях: как говорить о намерениях, подготовке и будущих переменах на уровне B1.",
   words: [
     word("ambition", "ambition", "/æmˈbɪʃn/", "стремление, мечта, честолюбие", "Her ambition is to become a successful architect.", "Её цель — стать успешным архитектором.", "ambition to do something; прилагательное — ambitious"),

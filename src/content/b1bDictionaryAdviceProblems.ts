@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Советы и проблемы» (advice-problems).
+// Словарь B1.2 · Тема «Поддержка и что сказать в трудной ситуации» (advice-problems).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const ADVICE_PROBLEMS_TOPIC: DictionaryTopicData = {
   slug: "advice-problems",
-  title: "Советы и проблемы",
+  title: "Поддержка и что сказать в трудной ситуации",
   description: "Слова и фразы, чтобы дать совет, описать трудность, посочувствовать и поддержать: ought to, had better, to deal with, sympathy.",
   words: [
     word("suggestion", "suggestion", "/səˈdʒestʃən/", "предложение, совет", "Thanks for your suggestion — I'll think about it.", "Спасибо за предложение — я подумаю.", "make a suggestion — внести предложение"),

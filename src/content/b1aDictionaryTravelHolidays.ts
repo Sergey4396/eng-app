@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Путешествия и отдых» (travel-holidays).
+// Словарь B1.1 · Тема «Отпуск и проблемы в пути» (travel-holidays).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const TRAVEL_HOLIDAYS_TOPIC: DictionaryTopicData = {
   slug: "travel-holidays",
-  title: "Путешествия и отдых",
+  title: "Отпуск и проблемы в пути",
   description: "Виды отдыха и размещения, подготовка к поездке, документы и проблемы в пути, впечатления от путешествия.",
   words: [
     word("beach-holiday", "beach holiday", "/ˌbiːtʃ ˈhɒlədeɪ/", "отпуск на пляже, пляжный отдых", "We spent a week on a beach holiday in Greece.", "Мы неделю отдыхали на пляже в Греции.", "holiday в британском английском — «отпуск»; AmE: vacation"),

@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Советы и проблемы» (advice-problems).
+// Урок B1.2 · Тема «Поддержка и что сказать в трудной ситуации» (advice-problems).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const ADVICE_PROBLEMS_LESSON: CourseLesson = {
   slug: "advice-problems",
-  title: "Советы и проблемы",
+  title: "Поддержка и что сказать в трудной ситуации",
   subtitle:
     "Учимся давать советы (should, ought to, had better, Why don't you…?, How about…?, If I were you…), описывать трудности, сочувствовать, поддерживать и вежливо реагировать на совет.",
   sections: [

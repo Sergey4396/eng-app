@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Чувства и эмоции».
+// Словарь B1.1 · Тема «Эмоции и переживания».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FEELINGS_EMOTIONS_TOPIC: DictionaryTopicData = {
   slug: "feelings-emotions",
-  title: "Чувства и эмоции",
+  title: "Эмоции и переживания",
   description: "Тонкие оттенки чувств, пары прилагательных на -ed и -ing, полезные фразы с предлогами и выражения для описания настроения.",
   words: [
     word("embarrassed", "embarrassed", "/ɪmˈbærəst/", "смущённый, испытывающий неловкость", "I was embarrassed when I forgot my friend's name.", "Я испытал неловкость, когда забыл имя своего друга.", "о человеке: I felt embarrassed"),

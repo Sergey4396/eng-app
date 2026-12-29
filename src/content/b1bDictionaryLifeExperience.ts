@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Жизненный опыт и достижения».
+// Словарь B1.2 · Тема «Present Perfect Continuous: for, since, how long».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const LIFE_EXPERIENCE_TOPIC: DictionaryTopicData = {
   slug: "life-experience",
-  title: "Жизненный опыт и достижения",
+  title: "Present Perfect Continuous: for, since, how long",
   description: "Слова об опыте, целях и достижениях: как говорить об успехах, трудностях и этапах жизни на уровне B1.",
   words: [
     word("achieve", "to achieve", "/tə əˈtʃiːv/", "достигать, добиваться", "She worked hard and finally achieved her dream.", "Она много работала и наконец осуществила свою мечту.", "achieve + цель или результат: achieve a goal, achieve success"),

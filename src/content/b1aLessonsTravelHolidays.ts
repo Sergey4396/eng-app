@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Путешествия и отдых» (travel-holidays).
+// Урок B1.1 · Тема «Отпуск и проблемы в пути» (travel-holidays).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const TRAVEL_HOLIDAYS_LESSON: CourseLesson = {
   slug: "travel-holidays",
-  title: "Путешествия и отдых",
+  title: "Отпуск и проблемы в пути",
   subtitle:
     "Учимся рассказывать о поездках: Past Simple и Past Continuous, виды отдыха и размещения, подготовка к путешествию, проблемы в пути, впечатления, планы на отпуск и открытка другу.",
   sections: [

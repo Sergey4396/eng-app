@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Работа и карьера» (work-career).
+// Урок B1.1 · Тема «Карьера и собеседование» (work-career).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const WORK_CAREER_LESSON: CourseLesson = {
   slug: "work-career",
-  title: "Работа и карьера",
+  title: "Карьера и собеседование",
   subtitle:
     "Говорим о работе и карьере: Present Perfect с for и since, вопросы how long, профессии и обязанности, условия труда, навыки, собеседование и резюме, рассказ о работе близких и о профессии мечты.",
   sections: [

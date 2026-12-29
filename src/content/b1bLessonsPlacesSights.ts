@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Города и достопримечательности» (places-sights).
+// Урок B1.2 · Тема «Достопримечательности и архитектура» (places-sights).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const PLACES_SIGHTS_LESSON: CourseLesson = {
   slug: "places-sights",
-  title: "Города и достопримечательности",
+  title: "Достопримечательности и архитектура",
   subtitle:
     "Учимся описывать города и достопримечательности: defining и non-defining relative clauses с who, which, that, where и whose, лексика архитектуры и тексты о любимых местах.",
   sections: [

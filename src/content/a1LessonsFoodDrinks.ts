@@ -1,4 +1,4 @@
-// Урок A1 · Тема «Еда и напитки» (food-drinks).
+// Урок A1 · Тема «Кафе, меню и любимые блюда» (food-drinks).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const FOOD_DRINKS_LESSON: CourseLesson = {
   slug: "food-drinks",
-  title: "Еда и напитки",
+  title: "Кафе, меню и любимые блюда",
   subtitle:
     "Учимся называть продукты, блюда и напитки, различать исчисляемые и неисчисляемые существительные, использовать some / any и much / many / a lot of, говорить о вкусах и заказывать еду в кафе.",
   sections: [

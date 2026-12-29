@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Работа и карьера».
+// Словарь B1.1 · Тема «Карьера и собеседование».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const WORK_CAREER_TOPIC: DictionaryTopicData = {
   slug: "work-career",
-  title: "Работа и карьера",
+  title: "Карьера и собеседование",
   description: "Профессии и обязанности, условия труда, собеседование и резюме, опыт работы и карьерный рост.",
   words: [
     word("career", "career", "/kəˈrɪə/", "карьера", "She wants to build a career in medicine.", "Она хочет построить карьеру в медицине.", "to build / make a career — строить карьеру"),

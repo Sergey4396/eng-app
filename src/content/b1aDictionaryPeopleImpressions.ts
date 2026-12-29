@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Люди и первое впечатление».
+// Словарь B1.1 · Тема «Первое впечатление и разговор о людях».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const PEOPLE_IMPRESSIONS_TOPIC: DictionaryTopicData = {
   slug: "people-impressions",
-  title: "Люди и первое впечатление",
+  title: "Первое впечатление и разговор о людях",
   description: "Черты характера, сильные и слабые стороны, манеры и первое впечатление — слова, чтобы описать человека на уровне B1.",
   words: [
     word("ambitious", "ambitious", "/æmˈbɪʃəs/", "целеустремлённый, амбициозный", "My cousin is ambitious: she wants to become a doctor.", "Моя двоюродная сестра целеустремлённая: она хочет стать врачом.", "от существительного ambition — стремление, цель"),

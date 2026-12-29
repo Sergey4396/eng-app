@@ -19,7 +19,7 @@ export type B1AGroup = {
 export const B1A_GROUPS: B1AGroup[] = [
   {
     slug: "people-impressions",
-    title: "Люди и первое впечатление",
+    title: "Первое впечатление и разговор о людях",
     description:
       "Описываем характер и поведение людей, говорим о первом впечатлении и учимся задавать вопросы о людях.",
     items: [
@@ -72,7 +72,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "friends-relationships",
-    title: "Друзья и отношения",
+    title: "Отношения и конфликты",
     description:
       "Говорим о дружбе, отношениях и конфликтах; различаем Present Simple и Present Continuous, изучаем глаголы состояния.",
     items: [
@@ -125,7 +125,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "feelings-emotions",
-    title: "Чувства и эмоции",
+    title: "Эмоции и переживания",
     description:
       "Расширяем словарь эмоций и чувств: удивление, разочарование, благодарность, тревога; говорим о причинах чувств.",
     items: [
@@ -178,7 +178,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "education",
-    title: "Учёба и образование",
+    title: "Экзамены и изучение языков",
     description:
       "Говорим о школе, вузе, экзаменах и способах изучения языков; различаем Present Perfect и Past Simple.",
     items: [
@@ -231,7 +231,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "work-career",
-    title: "Работа и карьера",
+    title: "Карьера и собеседование",
     description:
       "Говорим о профессиях, обязанностях и карьере; используем Present Perfect с for, since и how long.",
     items: [
@@ -284,7 +284,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "money-shopping",
-    title: "Деньги и покупки",
+    title: "Личный бюджет и банк",
     description:
       "Говорим о деньгах, покупках и банковских услугах; используем количественные слова, too и enough.",
     items: [
@@ -337,7 +337,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "technology-gadgets",
-    title: "Технологии и гаджеты",
+    title: "Устройства и инструкции",
     description:
       "Описываем устройства и их работу, говорим о поломках и инструкциях; изучаем Present Simple Passive.",
     items: [
@@ -443,7 +443,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "communication",
-    title: "Общение и связь",
+    title: "Телефон, письма и вежливые просьбы",
     description:
       "Учимся вежливо задавать вопросы, звонить, писать сообщения и письма; говорим о разных способах связи.",
     items: [
@@ -496,7 +496,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "home-living",
-    title: "Дом и быт",
+    title: "Аренда жилья и бытовые дела",
     description:
       "Говорим о жилье, аренде, соседях и бытовых делах; повторяем артикли и предлоги.",
     items: [
@@ -549,7 +549,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "food-healthy-eating",
-    title: "Еда и здоровое питание",
+    title: "Здоровое питание и диеты",
     description:
       "Говорим о здоровом питании, диетах и пищевых привычках; учимся выражать цель и результат.",
     items: [
@@ -655,7 +655,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "travel-holidays",
-    title: "Путешествия и отдых",
+    title: "Отпуск и проблемы в пути",
     description:
       "Говорим о поездках, видах отдыха и проблемах в пути; повторяем Past Simple и Past Continuous.",
     items: [
@@ -708,7 +708,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "city-transport",
-    title: "Город и транспорт",
+    title: "Маршруты, билеты и пробки",
     description:
       "Говорим о транспорте, городской жизни и дорожных проблемах; повторяем степени сравнения.",
     items: [
@@ -761,7 +761,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "nature-environment",
-    title: "Природа и экология",
+    title: "Экология и забота о планете",
     description:
       "Говорим об экологических проблемах и способах их решения; повторяем условные предложения и модальные глаголы.",
     items: [
@@ -814,7 +814,7 @@ export const B1A_GROUPS: B1AGroup[] = [
   },
   {
     slug: "culture-celebrations",
-    title: "Культура и праздники",
+    title: "Традиции, фестивали и искусство",
     description:
       "Говорим о традициях, праздниках, искусстве и культурных событиях; изучаем относительные местоимения.",
     items: [

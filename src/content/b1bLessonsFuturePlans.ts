@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Планы и амбиции» (future-plans).
+// Урок B1.2 · Тема «Будущие формы и жизненные цели» (future-plans).
 // Раздел на каждый пункт чек-листа: теория, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const FUTURE_PLANS_LESSON: CourseLesson = {
   slug: "future-plans",
-  title: "Планы и амбиции",
+  title: "Будущие формы и жизненные цели",
   subtitle:
     "Говорим о планах, целях и договорённостях: систематизируем все формы будущего (will, be going to, Present Continuous, Present Simple), учимся рассказывать о целях и писать текст о планах на год.",
   sections: [

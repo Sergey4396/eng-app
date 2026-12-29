@@ -304,7 +304,7 @@ export const A0_GROUPS: A0Group[] = [
   },
   {
     slug: "family-people",
-    title: "Семья и люди",
+    title: "Семья и родственники",
     description: "Члены семьи, слова для людей вокруг и простые фразы о своей семье.",
     items: [
       {

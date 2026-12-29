@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Условия и последствия» (conditions-consequences).
+// Словарь B1.2 · Тема «Условные предложения 0–2 и unless» (conditions-consequences).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const CONDITIONS_CONSEQUENCES_TOPIC: DictionaryTopicData = {
   slug: "conditions-consequences",
-  title: "Условия и последствия",
+  title: "Условные предложения 0–2 и unless",
   description: "Слова и связки об условиях, причинах и последствиях: unless, as long as, otherwise, to lead to, effect, therefore.",
   words: [
     word("consequence", "consequence", "/ˈkɒnsɪkwəns/", "последствие", "Global warming has serious consequences for the planet.", "Глобальное потепление имеет серьёзные последствия для планеты.", "as a consequence — в результате; часто во мн. ч. consequences"),

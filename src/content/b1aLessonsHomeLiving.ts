@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Дом и быт» (home-living).
+// Урок B1.1 · Тема «Аренда жилья и бытовые дела» (home-living).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const HOME_LIVING_LESSON: CourseLesson = {
   slug: "home-living",
-  title: "Дом и быт",
+  title: "Аренда жилья и бытовые дела",
   subtitle:
     "Повторяем артикли в разговоре о доме и городе, учимся говорить об аренде жилья, поломках и ремонте, бытовой технике и домашних обязанностях, описывать квартиру и район и писать объявление о сдаче жилья.",
   sections: [

@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Здоровье и образ жизни» (health-lifestyle).
+// Урок B1.2 · Тема «Стресс, привычки и хорошее самочувствие» (health-lifestyle).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const HEALTH_LIFESTYLE_LESSON: CourseLesson = {
   slug: "health-lifestyle",
-  title: "Здоровье и образ жизни",
+  title: "Стресс, привычки и хорошее самочувствие",
   subtitle:
     "Говорим о здоровье, стрессе и полезных привычках: даём советы с should, ought to и had better, используем герундий и инфинитив, описываем симптомы, рассказываем о своих привычках и пишем текст «Как оставаться здоровым».",
   sections: [

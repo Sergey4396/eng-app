@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Жизненный опыт и достижения» (life-experience).
+// Урок B1.2 · Тема «Present Perfect Continuous: for, since, how long» (life-experience).
 // Раздел на каждый пункт чек-листа: теория, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const LIFE_EXPERIENCE_LESSON: CourseLesson = {
   slug: "life-experience",
-  title: "Жизненный опыт и достижения",
+  title: "Present Perfect Continuous: for, since, how long",
   subtitle:
     "Говорим об опыте, целях и достижениях: различаем Present Perfect и Present Perfect Continuous, правильно используем for и since, have been to / have gone to / have been in и рассказываем о своих успехах.",
   sections: [

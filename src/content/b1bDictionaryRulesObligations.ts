@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Правила и обязанности» (rules-obligations).
+// Словарь B1.2 · Тема «Обязанности и запреты» (rules-obligations).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const RULES_OBLIGATIONS_TOPIC: DictionaryTopicData = {
   slug: "rules-obligations",
-  title: "Правила и обязанности",
+  title: "Обязанности и запреты",
   description: "Слова об обязанностях, запретах и разрешениях: compulsory, forbidden, to require, curfew, to be allowed to, dress code.",
   words: [
     word("duty", "duty", "/ˈdjuːti/", "обязанность, долг", "It is our duty to help elderly neighbours.", "Наш долг — помогать пожилым соседям.", "во мн. ч. duties — обязанности; on duty — на дежурстве"),

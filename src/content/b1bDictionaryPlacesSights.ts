@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Города и достопримечательности».
+// Словарь B1.2 · Тема «Достопримечательности и архитектура».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const PLACES_SIGHTS_TOPIC: DictionaryTopicData = {
   slug: "places-sights",
-  title: "Города и достопримечательности",
+  title: "Достопримечательности и архитектура",
   description: "Слова и фразы для описания городов, архитектуры и достопримечательностей: что посмотреть, где находится и чем знаменито место.",
   words: [
     word("landmark", "landmark", "/ˈlændmɑːk/", "достопримечательность, ориентир", "The Eiffel Tower is the most famous landmark of Paris.", "Эйфелева башня — самая известная достопримечательность Парижа.", "a famous / well-known landmark"),

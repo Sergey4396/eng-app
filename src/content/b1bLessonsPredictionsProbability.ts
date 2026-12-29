@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Предсказания и вероятность» (predictions-probability).
+// Урок B1.2 · Тема «Степень уверенности: may, might, probably» (predictions-probability).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const PREDICTIONS_PROBABILITY_LESSON: CourseLesson = {
   slug: "predictions-probability",
-  title: "Предсказания и вероятность",
+  title: "Степень уверенности: may, might, probably",
   subtitle:
     "Делаем прогнозы и говорим о вероятности: will и won't, may, might и could, наречия вероятности и их место в предложении, be likely to и фразы для разной степени уверенности.",
   sections: [

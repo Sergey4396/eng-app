@@ -1,10 +1,10 @@
-// Словарь A1 · Тема «Еда и напитки».
+// Словарь A1 · Тема «Кафе, меню и любимые блюда».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const FOOD_DRINKS_TOPIC: DictionaryTopicData = {
   slug: "food-drinks",
-  title: "Еда и напитки",
+  title: "Кафе, меню и любимые блюда",
   description: "Продукты, блюда, посуда и вежливые фразы, чтобы сделать заказ и спросить цену в кафе.",
   words: [
     word("porridge", "porridge", "/ˈpɒrɪdʒ/", "каша (овсяная)", "I have porridge for breakfast.", "На завтрак я ем кашу.", "неисчисляемое: some porridge"),

@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Раньше и теперь» (used-to-now).
+// Урок B1.2 · Тема «used to, would, be used to и get used to» (used-to-now).
 // Раздел на каждый пункт чек-листа: теория, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const USED_TO_NOW_LESSON: CourseLesson = {
   slug: "used-to-now",
-  title: "Раньше и теперь",
+  title: "used to, would, be used to и get used to",
   subtitle:
     "Говорим о прошлых привычках и переменах в жизни: used to и would для прошлого, be used to и get used to для привычек настоящего, а также рассказываем и пишем о том, что изменилось.",
   sections: [

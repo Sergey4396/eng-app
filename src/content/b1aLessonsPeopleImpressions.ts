@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Люди и первое впечатление» (people-impressions).
+// Урок B1.1 · Тема «Первое впечатление и разговор о людях» (people-impressions).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const PEOPLE_IMPRESSIONS_LESSON: CourseLesson = {
   slug: "people-impressions",
-  title: "Люди и первое впечатление",
+  title: "Первое впечатление и разговор о людях",
   subtitle:
     "Описываем характер и поведение людей, различаем вопросы к подлежащему и дополнению, говорим о первом впечатлении, используем отрицательные приставки и ведём small talk.",
   sections: [

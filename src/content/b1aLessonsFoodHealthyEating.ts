@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Еда и здоровое питание» (food-healthy-eating).
+// Урок B1.1 · Тема «Здоровое питание и диеты» (food-healthy-eating).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const FOOD_HEALTHY_EATING_LESSON: CourseLesson = {
   slug: "food-healthy-eating",
-  title: "Еда и здоровое питание",
+  title: "Здоровое питание и диеты",
   subtitle:
     "Учимся говорить о цели (to, in order to, so that), о здоровом и вредном питании, диетах, способах приготовления и порциях, даём советы с should и рассказываем о своих пищевых привычках и меню на день.",
   sections: [

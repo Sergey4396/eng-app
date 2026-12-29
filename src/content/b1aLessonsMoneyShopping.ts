@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Деньги и покупки» (money-shopping).
+// Урок B1.1 · Тема «Личный бюджет и банк» (money-shopping).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const MONEY_SHOPPING_LESSON: CourseLesson = {
   slug: "money-shopping",
-  title: "Деньги и покупки",
+  title: "Личный бюджет и банк",
   subtitle:
     "Говорим о деньгах, покупках и банковских услугах: all, both, none, each, every, too и enough, количественные слова, банк, цены и скидки, покупки онлайн, финансовые привычки и диалог в магазине.",
   sections: [

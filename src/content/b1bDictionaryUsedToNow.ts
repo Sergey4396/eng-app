@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Раньше и теперь».
+// Словарь B1.2 · Тема «used to, would, be used to и get used to».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const USED_TO_NOW_TOPIC: DictionaryTopicData = {
   slug: "used-to-now",
-  title: "Раньше и теперь",
+  title: "used to, would, be used to и get used to",
   description: "Слова о прошлых привычках и переменах в жизни: как сравнить «раньше» и «теперь» и рассказать о том, к чему вы привыкли.",
   words: [
     word("would-habits", "would (past habits)", "/wʊd/", "бывало, раньше (о повторяющихся действиях в прошлом)", "Every summer we would go to our grandparents' house.", "Каждое лето мы, бывало, ездили к бабушке с дедушкой.", "только для действий, не для состояний: I would be shy — неверно"),

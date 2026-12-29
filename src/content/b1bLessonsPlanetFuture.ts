@@ -1,4 +1,4 @@
-// Урок B1.2 · Тема «Планета и будущее» (planet-future).
+// Урок B1.2 · Тема «Глобальные проблемы и решения» (planet-future).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const PLANET_FUTURE_LESSON: CourseLesson = {
   slug: "planet-future",
-  title: "Планета и будущее",
+  title: "Глобальные проблемы и решения",
   subtitle:
     "Обсуждаем глобальные проблемы и будущее планеты: говорим о последствиях экологических решений (first и second conditional), призываем к действию с should и must, выражаем обеспокоенность и надежду и пишем эссе-призыв.",
   sections: [

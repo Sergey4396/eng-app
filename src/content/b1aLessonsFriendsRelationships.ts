@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Друзья и отношения» (friends-relationships).
+// Урок B1.1 · Тема «Отношения и конфликты» (friends-relationships).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const FRIENDS_RELATIONSHIPS_LESSON: CourseLesson = {
   slug: "friends-relationships",
-  title: "Друзья и отношения",
+  title: "Отношения и конфликты",
   subtitle:
     "Говорим о дружбе и отношениях, различаем Present Simple и Present Continuous, изучаем глаголы состояния, этапы отношений, конфликты, советы и пишем сообщение другу.",
   sections: [

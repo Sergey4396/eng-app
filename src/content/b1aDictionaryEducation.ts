@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Учёба и образование».
+// Словарь B1.1 · Тема «Экзамены и изучение языков».
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const EDUCATION_TOPIC: DictionaryTopicData = {
   slug: "education",
-  title: "Учёба и образование",
+  title: "Экзамены и изучение языков",
   description: "Ступени образования, экзамены и оценки, учёба в вузе и способы изучения языков — слова для рассказов об учёбе.",
   words: [
     word("secondary-school", "secondary school", "/ˌsekəndri ˈskuːl/", "средняя школа", "In Britain, children go to secondary school at the age of eleven.", "В Британии дети идут в среднюю школу в одиннадцать лет.", "primary school — начальная школа; без артикля: at secondary school"),

@@ -1,4 +1,4 @@
-// Урок B1.1 · Тема «Технологии и гаджеты» (technology-gadgets).
+// Урок B1.1 · Тема «Устройства и инструкции» (technology-gadgets).
 // Раздел на каждый пункт чек-листа: теория блоками, мини-тест и практика.
 
 import { list, note, p, q, quiz, table, task } from "./courseTypes";
@@ -6,7 +6,7 @@ import type { CourseLesson } from "./courseTypes";
 
 export const TECHNOLOGY_GADGETS_LESSON: CourseLesson = {
   slug: "technology-gadgets",
-  title: "Технологии и гаджеты",
+  title: "Устройства и инструкции",
   subtitle:
     "Описываем устройства и их работу, говорим о поломках и инструкциях: Present Simple Passive, детали и характеристики гаджетов, технические проблемы, повелительное наклонение и слова-связки, рассказ о любимом гаджете и инструкция к приложению.",
   sections: [

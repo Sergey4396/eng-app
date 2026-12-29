@@ -20,7 +20,7 @@ export type B1BGroup = {
 export const B1B_GROUPS: B1BGroup[] = [
   {
     slug: "how-it-happened",
-    title: "Как это было",
+    title: "Past Perfect и narrative tenses",
     description:
       "Учимся рассказывать истории в прошлом: Past Perfect, Past Perfect Continuous и связки рассказа.",
     items: [
@@ -73,7 +73,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "life-experience",
-    title: "Жизненный опыт и достижения",
+    title: "Present Perfect Continuous: for, since, how long",
     description:
       "Говорим об опыте и достижениях; различаем Present Perfect и Present Perfect Continuous.",
     items: [
@@ -126,7 +126,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "used-to-now",
-    title: "Раньше и теперь",
+    title: "used to, would, be used to и get used to",
     description:
       "Говорим о прошлых привычках и изменениях в жизни; изучаем used to, would, be used to и get used to.",
     items: [
@@ -179,7 +179,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "future-plans",
-    title: "Планы и амбиции",
+    title: "Будущие формы и жизненные цели",
     description:
       "Говорим о планах, целях и договорённостях; повторяем и систематизируем формы будущего времени.",
     items: [
@@ -232,7 +232,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "predictions-probability",
-    title: "Предсказания и вероятность",
+    title: "Степень уверенности: may, might, probably",
     description:
       "Делаем прогнозы и говорим о вероятности; используем may, might, could и наречия вероятности.",
     items: [
@@ -285,7 +285,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "conditions-consequences",
-    title: "Условия и последствия",
+    title: "Условные предложения 0–2 и unless",
     description:
       "Говорим об условиях и их последствиях; изучаем zero, first и second conditional, unless и If I were you.",
     items: [
@@ -338,7 +338,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "rules-obligations",
-    title: "Правила и обязанности",
+    title: "Обязанности и запреты",
     description:
       "Говорим о правилах, обязанностях и разрешениях; различаем must, have to, should и be allowed to.",
     items: [
@@ -391,7 +391,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "advice-problems",
-    title: "Советы и проблемы",
+    title: "Поддержка и что сказать в трудной ситуации",
     description:
       "Учимся давать советы, описывать проблемы и реагировать на них; используем should, ought to, had better и Why don't you…?",
     items: [
@@ -603,7 +603,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "places-sights",
-    title: "Города и достопримечательности",
+    title: "Достопримечательности и архитектура",
     description:
       "Описываем города и достопримечательности; изучаем defining и non-defining relative clauses.",
     items: [
@@ -656,7 +656,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "books-films-music",
-    title: "Книги, фильмы и музыка",
+    title: "Рецензии и обсуждение книг и фильмов",
     description:
       "Говорим о книгах, фильмах и музыке: жанры, сюжет, мнения и рекомендации.",
     items: [
@@ -709,7 +709,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "science-technology",
-    title: "Наука и технологии",
+    title: "Наука и техника будущего",
     description:
       "Говорим о науке, открытиях и технологиях будущего; соединяем пассив и условные предложения.",
     items: [
@@ -762,7 +762,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "planet-future",
-    title: "Планета и будущее",
+    title: "Глобальные проблемы и решения",
     description:
       "Обсуждаем глобальные проблемы и будущее планеты; используем условные предложения и модальные глаголы.",
     items: [
@@ -815,7 +815,7 @@ export const B1B_GROUPS: B1BGroup[] = [
   },
   {
     slug: "health-lifestyle",
-    title: "Здоровье и образ жизни",
+    title: "Стресс, привычки и хорошее самочувствие",
     description:
       "Говорим о здоровье, стрессе и полезных привычках; повторяем модальные глаголы и герундий/инфинитив.",
     items: [

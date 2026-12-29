@@ -1,10 +1,10 @@
-// Словарь B1.1 · Тема «Общение и связь» (communication).
+// Словарь B1.1 · Тема «Телефон, письма и вежливые просьбы» (communication).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const COMMUNICATION_TOPIC: DictionaryTopicData = {
   slug: "communication",
-  title: "Общение и связь",
+  title: "Телефон, письма и вежливые просьбы",
   description: "Телефон, письма и сообщения, вежливые просьбы и косвенные вопросы, жесты и тон — слова для общения на уровне B1.",
   words: [
     word("phone-call", "phone call", "/ˈfəʊn kɔːl/", "телефонный звонок", "I made a phone call to my grandmother yesterday.", "Вчера я позвонил бабушке.", "amE: phone call; BrE также: ring — give somebody a ring"),

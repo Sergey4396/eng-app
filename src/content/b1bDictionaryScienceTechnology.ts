@@ -1,10 +1,10 @@
-// Словарь B1.2 · Тема «Наука и технологии» (science-technology).
+// Словарь B1.2 · Тема «Наука и техника будущего» (science-technology).
 
 import { word, type DictionaryTopicData } from "./a0DictionaryShared";
 
 export const SCIENCE_TECHNOLOGY_TOPIC: DictionaryTopicData = {
   slug: "science-technology",
-  title: "Наука и технологии",
+  title: "Наука и техника будущего",
   description: "Слова и фразы о науке, исследованиях и технологиях будущего: области науки, эксперименты, роботы, дроны и космос.",
   words: [
     word("scientific", "scientific", "/ˌsaɪənˈtɪfɪk/", "научный", "We need more scientific evidence to prove this theory.", "Нам нужно больше научных доказательств, чтобы подтвердить эту теорию.", "science — наука; scientific — научный; scientist — учёный"),

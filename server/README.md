@@ -22,7 +22,7 @@ Node.js (CommonJS) API для eng-app: аккаунты, сессии, проф�
   HOST=127.0.0.1
   DATABASE_URL=postgres://eng_app:<пароль>@127.0.0.1:5432/eng_app
   DATABASE_SSL=disable
-  CORS_ORIGINS=https://sergey4396-eng-app-7bde.twc1.net,http://localhost:3000,http://127.0.0.1:3000
+  CORS_ORIGINS=https://sergey4396-eng-app-7bde.twc1.net,https://english.riabinin.net,http://localhost:3000,http://127.0.0.1:3000
   SESSION_TTL_DAYS=90
   BCRYPT_ROUNDS=10
   ```

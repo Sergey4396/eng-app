@@ -13,6 +13,7 @@ const DEFAULT_CORS_ORIGINS = [
   "http://localhost:4011",
   "http://127.0.0.1:4011",
   "https://sergey4396-eng-app-7bde.twc1.net",
+  "https://english.riabinin.net",
 ];
 
 const config = {

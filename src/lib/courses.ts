@@ -43,6 +43,13 @@ import {
   B2A_GROUP_DICTIONARY_TOPICS,
 } from "@/content/b2aDictionary";
 import { B2A_LESSONS } from "@/content/b2aLessons";
+import { B2B_GROUPS, B2B_TOTAL_ITEMS } from "@/content/b2b";
+import {
+  B2B_DICTIONARY_TOPICS,
+  B2B_DICTIONARY_TOTAL_WORDS,
+  B2B_GROUP_DICTIONARY_TOPICS,
+} from "@/content/b2bDictionary";
+import { B2B_LESSONS } from "@/content/b2bLessons";
 import type { CourseConfig, CourseId } from "@/content/courseTypes";
 import { buildFinalTestBank } from "@/lib/course";
 
@@ -362,6 +369,7 @@ const B2A_COURSE: CourseConfig = defineCourse({
   },
   related: [
     { href: "/b2", label: "← B2" },
+    { href: "/b2b", label: "Ступень B2.2 →" },
     { href: "/b1b", label: "← Повторить B1.2" },
   ],
   groups: B2A_GROUPS,
@@ -372,6 +380,60 @@ const B2A_COURSE: CourseConfig = defineCourse({
   groupDictionaryTopics: B2A_GROUP_DICTIONARY_TOPICS,
 });
 
+const B2B_COURSE: CourseConfig = defineCourse({
+  id: "b2b",
+  level: "B2.2",
+  hub: {
+    eyebrow: "Уровень B2.2 · вторая ступень B2",
+    title: "Английский B2.2: свободная речь об обществе, культуре и будущем",
+    intro:
+      "B2.2 — вторая половина уровня B2: {groups} тем для свободного обсуждения общества, культуры и будущего. Здесь {items} пунктов: социальные изменения, поколения, урбанизация, цифровая грамотность, живопись и дизайн, биоэтика, межкультурный этикет, закон и справедливость, экономика и бизнес, политика, критическое мышление, волонтёрство, мода, философия, потребление и реклама, религии и верования — плюс около 500 новых слов и выражений. Отмечай каждый пункт честно: «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю».",
+    completeMessage:
+      "Курс B2.2 пройден: все уроки, словарь и чек-лист — на твёрдую. Поздравляем — уровень B2 завершён!",
+    finalTestCardText:
+      "Случайные вопросы из всех {lessons} уроков: результат по темам и разбор ошибок. Вопросы и варианты каждый раз новые.",
+    dictionaryCardText:
+      "Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю» и повторяй то, в чём ещё не уверен(а).",
+  },
+  dictionary: {
+    intro:
+      "Все слова курса B2.2 по 16 темам: общество и социальные изменения, поколения, урбанизация, информация и цифровая грамотность, живопись, скульптура и дизайн, биоэтика, межкультурные различия и этикет, закон и справедливость, экономика и бизнес, политика и государство, критическое мышление и аргументация, волонтёрство и благотворительность, мода и самовыражение, философия и поиск смысла, потребление и реклама, религии и верования. У каждого слова — транскрипция, перевод, пример с переводом и озвучка.",
+  },
+  finalTest: {
+    storageKey: "eng-app:b2b-final-test-result",
+    title: "Итоговый тест B2.2",
+    intro:
+      "Проверь, как усвоен курс B2.2: {length} случайных вопросов из всех {topics} тем курса — из каждой темы хотя бы один вопрос. Варианты ответа каждый раз перемешиваются. В конце — результат по темам и разбор ошибок со ссылками на уроки.",
+    levels: {
+      excellent: {
+        title: "Отлично! Курс B2.2 освоен",
+        description:
+          "Ты уверенно отвечаешь почти на все вопросы по всем темам. Если хочешь проверить себя ещё раз — пройди тест заново: вопросы и порядок вариантов каждый раз новые.",
+      },
+      good: {
+        title: "Хороший результат!",
+        description:
+          "Большинство тем уже на хорошем уровне. Ниже видно, где есть ошибки: загляни в уроки по этим темам и попробуй пройти тест ещё раз — новый набор вопросов будет другим.",
+      },
+      "keep-going": {
+        title: "Есть над чем поработать",
+        description:
+          "Не переживай: тест охватывает весь курс B2.2 целиком. Начни с тем, где были ошибки, — уроки, словарь и чек-лист помогут подтянуть материал, а тест можно пройти ещё раз.",
+      },
+    },
+  },
+  related: [
+    { href: "/b2", label: "← B2" },
+    { href: "/b2a", label: "← Повторить B2.1" },
+  ],
+  groups: B2B_GROUPS,
+  totalItems: B2B_TOTAL_ITEMS,
+  lessons: B2B_LESSONS,
+  dictionaryTopics: B2B_DICTIONARY_TOPICS,
+  dictionaryTotalWords: B2B_DICTIONARY_TOTAL_WORDS,
+  groupDictionaryTopics: B2B_GROUP_DICTIONARY_TOPICS,
+});
+
 export const COURSES: Record<CourseId, CourseConfig> = {
   a0: A0_COURSE,
   a1: A1_COURSE,
@@ -379,6 +441,7 @@ export const COURSES: Record<CourseId, CourseConfig> = {
   b1a: B1A_COURSE,
   b1b: B1B_COURSE,
   b2a: B2A_COURSE,
+  b2b: B2B_COURSE,
 };
 
 export function getCourse(id: CourseId): CourseConfig {

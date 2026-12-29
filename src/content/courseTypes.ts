@@ -84,7 +84,7 @@ export function task(
 
 // ---------- Описание курса для универсальных компонентов ----------
 
-export type CourseId = "a0" | "a1" | "a2" | "b1a" | "b1b" | "b2a";
+export type CourseId = "a0" | "a1" | "a2" | "b1a" | "b1b" | "b2a" | "b2b";
 
 export type CourseItem = {
   id: string;

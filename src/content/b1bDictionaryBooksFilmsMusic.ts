@@ -1,0 +1,43 @@
+// Словарь B1.2 · Тема «Книги, фильмы и музыка» (books-films-music).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const BOOKS_FILMS_MUSIC_TOPIC: DictionaryTopicData = {
+  slug: "books-films-music",
+  title: "Книги, фильмы и музыка",
+  description: "Слова и фразы, чтобы говорить о книгах, фильмах и музыке: жанры, сюжет, актёры, оценки, рецензии и рекомендации.",
+  words: [
+    word("novelist", "novelist", "/ˈnɒvəlɪst/", "романист, автор романов", "Agatha Christie is one of the most famous novelists in the world.", "Агата Кристи — одна из самых известных писательниц-романисток в мире.", "novel — роман; novelist — автор романов, а не «новеллист»"),
+    word("author", "author", "/ˈɔːθə/", "автор", "Who is the author of this book?", "Кто автор этой книги?", "author — и о книгах, и о статьях, и о научных работах; о писателе также writer"),
+    word("fiction", "fiction", "/ˈfɪkʃn/", "художественная литература, вымысел", "I prefer fiction to non-fiction because I read to relax.", "Я предпочитаю художественную литературу документальной, потому что читаю, чтобы расслабиться.", "неисчисляемое; science fiction — научная фантастика"),
+    word("non-fiction", "non-fiction", "/ˌnɒn ˈfɪkʃn/", "документальная литература, нон-фикшн", "She reads a lot of non-fiction about history and psychology.", "Она читает много документальной и научно-популярной литературы по истории и психологии.", "пишется через дефис; в AmE также nonfiction"),
+    word("genre", "genre", "/ˈʒɒnrə/", "жанр", "Science fiction is my favourite genre.", "Научная фантастика — мой любимый жанр.", "первый звук — мягкое «ж», ударение на первый слог: /ˈʒɒnrə/"),
+    word("bestseller", "bestseller", "/ˌbestˈselə/", "бестселлер", "Her new novel became a bestseller in just one week.", "Её новый роман стал бестселлером всего за неделю.", "a bestseller = a best-selling book; to top the bestseller list — возглавить список бестселлеров"),
+    word("masterpiece", "masterpiece", "/ˈmɑːstəpiːs/", "шедевр", "Many critics call this film a masterpiece.", "Многие критики называют этот фильм шедевром.", "master + piece; о книге, фильме, картине, музыкальном произведении"),
+    word("page-turner", "page-turner", "/ˈpeɪdʒ ˌtɜːnə/", "захватывающая книга, от которой не оторваться", "The novel is a real page-turner — I couldn't put it down!", "Роман действительно захватывает — я не мог оторваться!", "разговорное; буквально «переворачиватель страниц»; синоним — unputdownable"),
+    word("plot-twist", "plot twist", "/ˈplɒt ˌtwɪst/", "поворот сюжета", "There is an unexpected plot twist at the end of the film.", "В конце фильма неожиданный поворот сюжета.", "plot — сюжет; twist — неожиданный поворот; to give away the plot twist — раскрыть поворот сюжета"),
+    word("ending", "ending", "/ˈendɪŋ/", "концовка, финал", "I didn't expect such a sad ending.", "Я не ожидал(а) такой грустной концовки.", "a happy ending — счастливый финал; at the end of the film — в конце фильма (не in the ending)"),
+    word("villain", "villain", "/ˈvɪlən/", "злодей, главный отрицательный герой", "The villain in this film is more interesting than the hero.", "Злодей в этом фильме интереснее героя.", "villain /ˈvɪlən/ — отрицательный персонаж; положительный герой — a hero"),
+    word("sequel", "sequel", "/ˈsiːkwəl/", "продолжение (книги, фильма)", "The sequel was much weaker than the first film.", "Продолжение оказалось намного слабее первого фильма.", "a sequel to something — продолжение чего-либо; ср. prequel — приквел"),
+    word("scene", "scene", "/siːn/", "сцена, эпизод", "The most exciting scene in the film is the chase in the rain.", "Самая захватывающая сцена в фильме — погоня под дождём.", "scene — отдельная сцена; не путай со scenery — пейзаж, декорации"),
+    word("episode", "episode", "/ˈepɪsəʊd/", "серия, эпизод", "The last episode of the series was really emotional.", "Последняя серия сериала была действительно трогательной.", "episode — серия сериала; series — весь сериал (не «серия»)"),
+    word("cast", "cast", "/kɑːst/", "актёрский состав", "The film has a brilliant cast.", "В фильме блестящий актёрский состав.", "a cast of actors; to be cast as… — получить роль…; неисчисляемое"),
+    word("documentary", "documentary", "/ˌdɒkjuˈmentri/", "документальный фильм", "We watched a documentary about the life of penguins.", "Мы смотрели документальный фильм о жизни пингвинов.", "a documentary about / on something; documentary — документальный"),
+    word("animation", "animation", "/ˌænɪˈmeɪʃn/", "анимация, мультипликация", "Pixar is famous for its computer animation.", "Pixar славится своей компьютерной анимацией.", "неисчисляемое; an animated film / a cartoon — мультфильм"),
+    word("blockbuster", "blockbuster", "/ˈblɒkbʌstə/", "блокбастер", "The new blockbuster earned millions in its first weekend.", "Новый блокбастер заработал миллионы за первые выходные.", "о фильме-хите с огромным бюджетом; от block + buster"),
+    word("soundtrack", "soundtrack", "/ˈsaʊndtræk/", "саундтрек", "The soundtrack of the film is as good as the film itself.", "Саундтрек фильма не хуже самого фильма.", "the soundtrack to a film — саундтрек к фильму"),
+    word("lyrics", "lyrics", "/ˈlɪrɪks/", "слова песни, текст песни", "I love the melody, but I don't understand the lyrics.", "Мне нравится мелодия, но я не понимаю слова песни.", "только во множественном числе: the lyrics are…; a lyric — строчка песни"),
+    word("critic", "critic", "/ˈkrɪtɪk/", "критик", "Film critics gave the new comedy poor reviews.", "Кинокритики дали новой комедии плохие отзывы.", "critic — критик; critical — критический; criticism — критика"),
+    word("rating", "rating", "/ˈreɪtɪŋ/", "рейтинг, оценка", "The film has a rating of 8 out of 10.", "У фильма рейтинг 8 из 10.", "age rating — возрастная категория (12+, 16+); to rate — оценивать"),
+    word("gripping", "gripping", "/ˈɡrɪpɪŋ/", "захватывающий", "The story was so gripping that I read it in one night.", "История была такой захватывающей, что я прочитал(а) её за одну ночь.", "о книге, фильме, сюжете; синонимы: exciting, thrilling"),
+    word("predictable", "predictable", "/prɪˈdɪktəbl/", "предсказуемый", "The ending was too predictable — I knew what would happen.", "Концовка была слишком предсказуемой — я знал(а), что произойдёт.", "от to predict — предсказывать; антоним — unpredictable"),
+    word("catchy", "catchy", "/ˈkætʃi/", "легко запоминающийся (о мелодии)", "It's a really catchy song — I can't stop humming it.", "Это очень легко запоминающаяся песня — я всё время её напеваю.", "о мелодии, мотиве, рекламном слогане: a catchy tune"),
+    word("moving", "moving", "/ˈmuːvɪŋ/", "трогательный, волнующий", "The film is very moving, and many people cried at the end.", "Фильм очень трогательный, и многие плакали в конце.", "синоним — touching; to be moved — быть растроганным"),
+    word("overrated", "overrated", "/ˌəʊvəˈreɪtɪd/", "переоценённый", "In my opinion, this film is overrated.", "По-моему, этот фильм переоценён.", "over- + rated; антоним — underrated"),
+    word("underrated", "underrated", "/ˌʌndəˈreɪtɪd/", "недооценённый", "This young actress is really underrated — she plays brilliantly.", "Эта молодая актриса действительно недооценена — она блестяще играет.", "under- + rated; «недооценённая жемчужина» — a hidden gem"),
+    word("worth-reading", "worth reading", "/ˌwɜːθ ˈriːdɪŋ/", "стоит прочитать", "This book is worth reading if you like detective stories.", "Эту книгу стоит прочитать, если тебе нравятся детективы.", "be worth + V-ing; неверно: worth to read"),
+    word("worth-watching", "worth watching", "/ˌwɜːθ ˈwɒtʃɪŋ/", "стоит посмотреть", "The film is worth watching just for the soundtrack.", "Фильм стоит посмотреть хотя бы ради саундтрека.", "be worth + V-ing; неверно: worth to watch"),
+    word("be-set-in", "to be set in", "/tə bi ˈset ɪn/", "происходить (о месте и времени действия)", "The novel is set in a small village in the nineteenth century.", "Действие романа происходит в маленькой деревне в девятнадцатом веке.", "be set in + место или время; о действии книги, фильма, сериала"),
+    word("be-based-on", "to be based on", "/tə bi ˈbeɪst ɒn/", "быть основанным на", "The film is based on a true story.", "Фильм основан на реальных событиях.", "be based on something; a film based on a novel — фильм по роману"),
+  ],
+};

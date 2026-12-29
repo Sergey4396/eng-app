@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Догадки и предположения».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const DEDUCTIONS_GUESSES_TOPIC: DictionaryTopicData = {
+  slug: "deductions-guesses",
+  title: "Догадки и предположения",
+  description: "Слова и фразы для выводов, догадок и объяснений: как строить предположения о настоящем и прошлом и говорить о том, что кажется странным.",
+  words: [
+    word("deduction", "deduction", "/dɪˈdʌkʃn/", "вывод, умозаключение", "After looking at the photos, the detective made an important deduction.", "Посмотрев на фотографии, детектив сделал важный вывод.", "от глагола deduce — делать вывод; a logical deduction — логический вывод"),
+    word("deduce", "deduce", "/dɪˈdjuːs/", "делать вывод, заключать", "From the footprints, we can deduce that a child was here.", "По следам мы можем сделать вывод, что здесь был ребёнок.", "deduce something from something — сделать вывод на основе чего-либо"),
+    word("guess", "guess", "/ɡes/", "угадывать, догадываться", "Can you guess how old my grandmother is?", "Ты можешь угадать, сколько лет моей бабушке?", "также существительное: a good guess — удачная догадка"),
+    word("apparently", "apparently", "/əˈpærəntli/", "по-видимому, судя по всему", "Apparently, Ben is moving to another city next month.", "По-видимому, Бен в следующем месяце переезжает в другой город.", "говорящий не уверен на 100 %; часто стоит в начале предложения"),
+    word("obviously", "obviously", "/ˈɒbviəsli/", "очевидно, явно", "She is obviously tired — she has been working for ten hours.", "Она явно устала — она работает уже десять часов.", "сильнее, чем apparently: факт почти не вызывает сомнений"),
+    word("clue", "clue", "/kluː/", "улика, подсказка", "The police found an important clue near the bank.", "Полиция нашла важную улику возле банка.", "have no clue — понятия не иметь: I have no clue where he is."),
+    word("sign", "sign", "/saɪn/", "знак, признак", "There was no sign of rain in the morning.", "Утром не было никаких признаков дождя.", "sign of something — признак чего-либо; также «дорожный знак»"),
+    word("proof", "proof", "/pruːf/", "доказательство", "Have you got any proof that he took the money?", "У тебя есть доказательства, что он взял деньги?", "в общем значении неисчисляемое: some proof, a piece of proof"),
+    word("prove", "prove", "/pruːv/", "доказывать", "Can you prove that you were at home at eight o'clock?", "Ты можешь доказать, что был дома в восемь часов?", "prove something to somebody — доказать что-либо кому-либо"),
+    word("suspect", "suspect", "/səˈspekt/", "подозревать", "I suspect that someone forgot to lock the door.", "Я подозреваю, что кто-то забыл запереть дверь.", "глагол: ударение на второй слог; существительное suspect — /ˈsʌspekt/ (подозреваемый)"),
+    word("suspicious", "suspicious", "/səˈspɪʃəs/", "подозрительный; подозревающий", "The man near the shop looked very suspicious.", "Мужчина возле магазина выглядел очень подозрительно.", "be suspicious of somebody — относиться к кому-либо с подозрением"),
+    word("odd", "odd", "/ɒd/", "странный, необычный", "It's odd that the door is open — I always lock it.", "Странно, что дверь открыта — я всегда её запираю.", "синонимы: strange, weird; также «нечётный»: an odd number"),
+    word("weird", "weird", "/wɪəd/", "странный, чудной", "There was a weird noise coming from the kitchen.", "Из кухни доносился странный звук.", "разговорное; о ситуациях, звуках и людях"),
+    word("curious", "curious", "/ˈkjʊəriəs/", "любопытный; странный", "It's curious that nobody answered the phone.", "Любопытно, что никто не ответил на телефон.", "о человеке — «любознательный», о ситуации — «странный, вызывающий интерес»"),
+    word("impossible", "impossible", "/ɪmˈpɒsəbl/", "невозможный", "It is impossible to open this door without a key.", "Невозможно открыть эту дверь без ключа.", "It is impossible to do something; антоним — possible"),
+    word("explanation", "explanation", "/ˌekspləˈneɪʃn/", "объяснение", "I can't find a good explanation for his behaviour.", "Я не могу найти хорошего объяснения его поведению.", "an explanation for something — объяснение чему-либо"),
+    word("reason", "reason", "/ˈriːzn/", "причина", "What is the reason for all this noise?", "Какова причина всего этого шума?", "the reason for something; the reason why… — причина, по которой…"),
+    word("wonder", "wonder", "/ˈwʌndə/", "задаваться вопросом, интересоваться", "I wonder why she didn't come to the party.", "Интересно, почему она не пришла на вечеринку.", "I wonder… — вежливое «интересно…»: I wonder if you can help me."),
+    word("figure-out", "figure out", "/ˈfɪɡər aʊt/", "понимать, разбираться, вычислять", "It took me an hour to figure out how the new phone works.", "Мне понадобился час, чтобы разобраться, как работает новый телефон.", "разговорное; синоним work out"),
+    word("make-sense", "make sense", "/ˌmeɪk ˈsens/", "иметь смысл, быть понятным", "His story didn't make sense, so nobody believed him.", "Его история не имела смысла, поэтому никто ему не поверил.", "It makes sense. — Это логично. / It doesn't make sense. — Это не имеет смысла."),
+    word("mystery", "mystery", "/ˈmɪstri/", "загадка, тайна", "The missing keys are still a mystery to me.", "Пропавшие ключи до сих пор для меня загадка.", "a mystery to somebody — загадка для кого-либо"),
+    word("be-wrong", "be wrong", "/bi ˈrɒŋ/", "ошибаться", "You can be wrong about people — it happens to everyone.", "Ты можешь ошибаться в людях — это случается со всеми.", "I was wrong about him. — Я ошибался на его счёт."),
+    word("be-right", "be right", "/bi ˈraɪt/", "быть правым", "You are right — this café is much better than the old one.", "Ты прав — это кафе намного лучше старого.", "You're right. — Ты прав. / That's right. — Верно."),
+    word("no-wonder", "no wonder", "/nəʊ ˈwʌndə/", "неудивительно", "He has been studying for ten hours — no wonder he is tired.", "Он учится уже десять часов — неудивительно, что он устал.", "no wonder (that) + предложение: No wonder you were late!"),
+    word("have-no-idea", "have no idea", "/hæv nəʊ aɪˈdɪə/", "понятия не иметь", "I have no idea where my glasses are.", "Я понятия не имею, где мои очки.", "после этой фразы часто идёт вопрос: I have no idea what he wants."),
+    word("sound-like", "sound like", "/ˈsaʊnd laɪk/", "звучать как, быть похожим на (по словам)", "That sounds like a great idea!", "Это звучит как отличная идея!", "sound like + существительное; sound + прилагательное: It sounds strange."),
+    word("seem-like", "seem like", "/ˈsiːm laɪk/", "казаться, выглядеть как", "It seems like everyone is talking about this film.", "Кажется, все говорят об этом фильме.", "seem like + существительное; seem + прилагательное: She seems tired."),
+    word("for-some-reason", "for some reason", "/fə sʌm ˈriːzn/", "почему-то", "For some reason, I can't remember his name.", "Почему-то я не могу вспомнить его имя.", "часто в начале предложения; синоним for some reason or other"),
+    word("it-seems", "it seems", "/ɪt ˈsiːmz/", "кажется, по-видимому", "It seems that they have already left.", "Кажется, они уже ушли.", "It seems that + предложение или It seems + прилагательное: It seems easy."),
+    word("it-goes-without-saying", "it goes without saying", "/ɪt ɡəʊz wɪˌðaʊt ˈseɪɪŋ/", "само собой разумеется", "It goes without saying that you mustn't tell anyone about this.", "Само собой разумеется, что ты никому не должен об этом рассказывать.", "обычно перед that: It goes without saying that…"),
+  ],
+};

@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Раньше и теперь».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const USED_TO_NOW_TOPIC: DictionaryTopicData = {
+  slug: "used-to-now",
+  title: "Раньше и теперь",
+  description: "Слова о прошлых привычках и переменах в жизни: как сравнить «раньше» и «теперь» и рассказать о том, к чему вы привыкли.",
+  words: [
+    word("would-habits", "would (past habits)", "/wʊd/", "бывало, раньше (о повторяющихся действиях в прошлом)", "Every summer we would go to our grandparents' house.", "Каждое лето мы, бывало, ездили к бабушке с дедушкой.", "только для действий, не для состояний: I would be shy — неверно"),
+    word("be-used-to", "to be used to", "/tə bi ˈjuːst tə/", "быть привыкшим к чему-то", "I am used to getting up early.", "Я привык рано вставать.", "be used to + существительное или V-ing: I'm used to the noise / to living alone"),
+    word("get-used-to", "to get used to", "/tə ˌɡet ˈjuːst tə/", "привыкать к чему-то", "He is getting used to his new school.", "Он понемногу привыкает к новой школе.", "get used to + существительное или V-ing; подчёркивает процесс привыкания"),
+    word("no-longer", "no longer", "/nəʊ ˈlɒŋɡə/", "больше не", "I no longer work at that company.", "Я больше не работаю в той компании.", "ставится перед глаголом; в конце предложения — not… any more"),
+    word("any-more", "any more", "/ˌeni ˈmɔː/", "больше (в отрицаниях, в конце предложения)", "I don't live in the city centre any more.", "Я больше не живу в центре города.", "пишется раздельно: not… any more; в американском варианте часто anymore"),
+    word("move-house", "to move house", "/tə ˌmuːv ˈhaʊs/", "переехать в другой дом, сменить жильё", "We moved house when I was ten years old.", "Мы переехали, когда мне было десять лет.", "move house = сменить дом; move to a city = переехать в город"),
+    word("settle-down", "to settle down", "/tə ˌsetl ˈdaʊn/", "остепениться, обосноваться", "After travelling for years, she decided to settle down in a small town.", "После многих лет путешествий она решила обосноваться в маленьком городке."),
+    word("adapt", "to adapt", "/tə əˈdæpt/", "адаптироваться, приспосабливаться", "It took me a few months to adapt to my new job.", "Мне потребовалось несколько месяцев, чтобы адаптироваться к новой работе.", "adapt to something — приспособиться к чему-то"),
+    word("adjust", "to adjust", "/tə əˈdʒʌst/", "приспособиться, подстроиться", "It was hard to adjust to life without my friends.", "Было трудно приспособиться к жизни без друзей.", "adjust to something; синоним — adapt to"),
+    word("gradually", "gradually", "/ˈɡrædʒuəli/", "постепенно", "Gradually, the village became a busy town.", "Постепенно деревня превратилась в оживлённый город.", "синонимы: slowly, little by little"),
+    word("quit", "to quit", "/tə ˈkwɪt/", "бросить, уйти (с работы, из секции)", "He quit his job and went travelling.", "Он ушёл с работы и отправился путешествовать.", "quit – quit – quit: she quit smoking"),
+    word("tend-to", "to tend to", "/tə ˈtend tə/", "обычно, иметь склонность", "People tend to forget new words if they don't revise them.", "Люди обычно забывают новые слова, если их не повторять.", "tend to do something — часто делать что-то"),
+    word("be-familiar-with", "to be familiar with", "/tə bi fəˈmɪliə wɪð/", "быть знакомым с чем-то", "I'm familiar with this area because I grew up here.", "Я хорошо знаю этот район, потому что вырос здесь.", "familiar with something — знакомый с чем-то"),
+    word("unfamiliar", "unfamiliar", "/ˌʌnfəˈmɪliə/", "незнакомый, непривычный", "The city was completely unfamiliar to me.", "Город был мне совершенно незнаком.", "unfamiliar to somebody — незнакомый кому-то"),
+    word("unusual", "unusual", "/ʌnˈjuːʒuəl/", "необычный", "It was unusual to see snow in April.", "Увидеть снег в апреле было необычно.", "антоним — usual"),
+    word("remind", "to remind", "/tə rɪˈmaɪnd/", "напоминать (кому-то сделать что-то)", "Please remind me to call my mum.", "Пожалуйста, напомни мне позвонить маме.", "remind somebody to do something"),
+    word("remind-of", "to remind of", "/tə rɪˈmaɪnd ɒv/", "напоминать о чём-то, вызывать воспоминания", "This smell reminds me of my grandmother's kitchen.", "Этот запах напоминает мне бабушкину кухню.", "remind somebody of something / somebody"),
+    word("look-forward-to", "to look forward to", "/tə ˌlʊk ˈfɔːwəd tə/", "ждать с нетерпением", "I'm looking forward to seeing my friends again.", "Я с нетерпением жду встречи с друзьями.", "после look forward to — V-ing или существительное: to the weekend"),
+    word("miss", "to miss", "/tə ˈmɪs/", "скучать по кому-то или чему-то", "I miss my old school and my classmates.", "Я скучаю по старой школе и одноклассникам.", "miss + человек или место (без предлога): miss my friends"),
+    word("nostalgic", "nostalgic", "/nɒˈstældʒɪk/", "испытывающий ностальгию, тоскующий по прошлому", "Old photos always make me feel nostalgic.", "Старые фотографии всегда навевают на меня ностальгию."),
+    word("nostalgia", "nostalgia", "/nɒˈstældʒə/", "ностальгия", "When I hear that song, I feel a strong sense of nostalgia.", "Когда я слышу эту песню, я испытываю сильную ностальгию.", "неисчисляемое: a sense of nostalgia"),
+    word("previously", "previously", "/ˈpriːviəsli/", "ранее, прежде", "Previously, there was a small cinema on this street.", "Раньше на этой улице был маленький кинотеатр.", "синоним — before; звучит более формально"),
+    word("formerly", "formerly", "/ˈfɔːməli/", "прежде, раньше (о названии, должности)", "The building was formerly a school, but now it is a museum.", "Раньше это здание было школой, а теперь это музей.", "часто с be: he was formerly a teacher"),
+    word("in-the-old-days", "in the old days", "/ɪn ði ˌəʊld ˈdeɪz/", "в старые времена, раньше", "In the old days, people wrote letters by hand.", "В старые времена люди писали письма от руки."),
+    word("at-that-time", "at that time", "/ət ˈðæt taɪm/", "в то время", "At that time, I was living with my grandparents.", "В то время я жил с бабушкой и дедушкой."),
+    word("switch-to", "to switch to", "/tə ˈswɪtʃ tuː/", "перейти на что-то другое", "I switched to a new school in September.", "В сентябре я перешёл в новую школу.", "switch to + существительное: switch to a new job / a different subject"),
+    word("outdated", "outdated", "/aʊtˈdeɪtɪd/", "устаревший, вышедший из употребления", "My dad still uses an outdated phone that cannot connect to the internet.", "Мой папа до сих пор пользуется устаревшим телефоном, который не подключается к интернету.", "антоним — up-to-date (современный); о вещах, идеях и привычках"),
+    word("compared-to", "compared to", "/kəmˈpeəd tə/", "по сравнению с", "Compared to ten years ago, the town has changed a lot.", "По сравнению с тем, что было десять лет назад, город сильно изменился.", "также compared with"),
+    word("more-and-more", "more and more", "/ˌmɔːr ən ˈmɔː/", "всё больше и больше", "More and more people are working from home.", "Всё больше людей работают из дома.", "more and more + прилагательное или существительное: more and more popular"),
+    word("currently", "currently", "/ˈkʌrəntli/", "в настоящее время, сейчас", "I'm currently studying for a degree in engineering.", "Сейчас я учусь на инженера.", "более формально, чем now; ставится перед глаголом или после be"),
+  ],
+};

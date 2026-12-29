@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Жизненный опыт и достижения».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const LIFE_EXPERIENCE_TOPIC: DictionaryTopicData = {
+  slug: "life-experience",
+  title: "Жизненный опыт и достижения",
+  description: "Слова об опыте, целях и достижениях: как говорить об успехах, трудностях и этапах жизни на уровне B1.",
+  words: [
+    word("achieve", "to achieve", "/tə əˈtʃiːv/", "достигать, добиваться", "She worked hard and finally achieved her dream.", "Она много работала и наконец осуществила свою мечту.", "achieve + цель или результат: achieve a goal, achieve success"),
+    word("succeed", "to succeed", "/tə səkˈsiːd/", "добиваться успеха, преуспевать", "If you never try, you will never succeed.", "Если никогда не пробовать, ты никогда не добьёшься успеха.", "succeed in doing something — добиться успеха в чём-то"),
+    word("failure", "failure", "/ˈfeɪljə/", "неудача, провал", "Don't be afraid of failure — it teaches you a lot.", "Не бойся неудач — они многому учат.", "антоним — success; глагол — to fail"),
+    word("graduation", "graduation", "/ˌɡrædʒuˈeɪʃn/", "выпускной, окончание учёбы", "My sister's graduation was a wonderful day for the whole family.", "День выпуска моей сестры был замечательным днём для всей семьи.", "to graduate from university — окончить университет"),
+    word("challenge", "challenge", "/ˈtʃælɪndʒ/", "трудная задача, испытание", "Learning a new language is a real challenge, but it is worth it.", "Учить новый язык — настоящая трудная задача, но оно того стоит.", "a challenge for somebody; прилагательное — challenging"),
+    word("overcome", "to overcome", "/tə ˌəʊvəˈkʌm/", "преодолевать", "He overcame his fear of public speaking.", "Он преодолел страх публичных выступлений.", "overcome – overcame – overcome"),
+    word("progress", "progress", "/ˈprəʊɡres/", "прогресс, успехи", "My English is getting better — I can see real progress.", "Мой английский становится лучше — я вижу настоящие успехи.", "неисчисляемое: make progress, a lot of progress (без a)"),
+    word("opportunity", "opportunity", "/ˌɒpəˈtjuːnəti/", "возможность, шанс", "The course gave me an opportunity to practise my English.", "Курс дал мне возможность попрактиковать английский.", "an opportunity to do something"),
+    word("recently", "recently", "/ˈriːsntli/", "недавно, в последнее время", "I have recently started going to the gym.", "В последнее время я начал ходить в спортзал.", "с Present Perfect: I have recently…"),
+    word("lately", "lately", "/ˈleɪtli/", "в последнее время", "Have you seen any good films lately?", "Ты видел какие-нибудь хорошие фильмы в последнее время?", "чаще в вопросах и отрицаниях с Present Perfect"),
+    word("ever-since", "ever since", "/ˌevə ˈsɪns/", "с тех пор как", "We met at a summer camp and we have been friends ever since.", "Мы познакомились в летнем лагере, и с тех пор мы друзья.", "ever since + Past Simple, главное предложение — в Present Perfect"),
+    word("for-ages", "for ages", "/fər ˈeɪdʒɪz/", "целую вечность, очень давно", "I haven't seen my cousin for ages.", "Я не видел двоюродного брата целую вечность.", "разговорное; = for a very long time"),
+    word("milestone", "milestone", "/ˈmaɪlstəʊn/", "важный этап, веха", "Passing my driving test was an important milestone for me.", "Сдача экзамена по вождению стала для меня важным этапом.", "a major / important milestone"),
+    word("accomplishment", "accomplishment", "/əˈkʌmplɪʃmənt/", "достижение, успех", "Winning the competition was my biggest accomplishment last year.", "Победа в соревновании была моим самым большим достижением в прошлом году.", "глагол — to accomplish — выполнить, добиться"),
+    word("take-up", "to take up", "/tə ˌteɪk ˈʌp/", "начать заниматься (хобби, спортом)", "I took up swimming two years ago.", "Я начал заниматься плаванием два года назад.", "take up – took up – taken up; take up + существительное или V-ing"),
+    word("master", "to master", "/tə ˈmɑːstə/", "освоить в совершенстве", "It takes years to master a musical instrument.", "Чтобы в совершенстве освоить музыкальный инструмент, нужны годы."),
+    word("manage-to", "to manage to", "/tə ˈmænɪdʒ tə/", "суметь (сделать что-то трудное)", "I finally managed to pass my driving test.", "Я наконец сумел сдать экзамен по вождению.", "manage to do something — с трудом, но сделать"),
+    word("set-a-goal", "to set a goal", "/tə ˌset ə ˈɡəʊl/", "поставить цель", "At the beginning of the year, I set a goal to read ten books.", "В начале года я поставил цель прочитать десять книг.", "set – set – set; goal исчисляемое: a goal"),
+    word("reach-a-goal", "to reach a goal", "/tə ˌriːtʃ ə ˈɡəʊl/", "достичь цели", "It took me three years to reach this goal.", "Мне потребовалось три года, чтобы достичь этой цели.", "синонимы: to achieve a goal, to reach a target"),
+    word("gain-experience", "to gain experience", "/tə ˌɡeɪn ɪkˈspɪəriəns/", "получить опыт", "I worked in a café during the summer to gain experience.", "Летом я работал в кафе, чтобы получить опыт.", "experience в этом значении неисчисляемое (без an)"),
+    word("valuable", "valuable", "/ˈvæljuəbl/", "ценный", "The trip was a valuable experience for me.", "Поездка стала для меня ценным опытом.", "valuable advice / experience / lesson"),
+    word("effort", "effort", "/ˈefət/", "усилие", "Learning to play the violin takes a lot of effort.", "Чтобы научиться играть на скрипке, нужно много усилий.", "make an effort — приложить усилие; take effort — требовать усилий"),
+    word("put-effort-into", "to put effort into", "/tə ˌpʊt ˈefət ˌɪntuː/", "вкладывать усилия во что-то", "If you put effort into your studies, you will see results.", "Если вкладывать усилия в учёбу, будет виден результат.", "into + существительное или V-ing"),
+    word("determination", "determination", "/dɪˌtɜːmɪˈneɪʃn/", "решимость, целеустремлённость", "She showed great determination and finished the marathon.", "Она проявила большую решимость и добежала марафон.", "прилагательное — determined"),
+    word("determined", "determined", "/dɪˈtɜːmɪnd/", "полный решимости, настойчивый", "I'm determined to pass this exam.", "Я полон решимости сдать этот экзамен.", "be determined to do something"),
+    word("persistence", "persistence", "/pəˈsɪstəns/", "настойчивость, упорство", "Persistence is the key to success.", "Настойчивость — ключ к успеху.", "глагол — to persist — упорно продолжать"),
+    word("keep-trying", "to keep trying", "/tə ˌkiːp ˈtraɪɪŋ/", "продолжать пытаться", "Don't give up — just keep trying!", "Не сдавайся — просто продолжай пытаться!", "keep + V-ing = продолжать делать что-то"),
+    word("sign-up", "to sign up", "/tə ˌsaɪn ˈʌp/", "записаться (на курс, секцию)", "I signed up for a photography course last week.", "На прошлой неделе я записался на курс фотографии.", "sign up for something — записаться на что-то"),
+    word("get-a-degree", "to get a degree", "/tə ˌɡet ə dɪˈɡriː/", "получить диплом, высшее образование", "She got a degree in economics and found a job in a bank.", "Она получила диплом по экономике и нашла работу в банке.", "a degree in something — диплом по специальности"),
+    word("pass-a-driving-test", "to pass a driving test", "/tə ˌpɑːs ə ˈdraɪvɪŋ test/", "сдать экзамен по вождению", "He passed his driving test at the first attempt.", "Он сдал экзамен по вождению с первой попытки.", "чаще с притяжательным: pass my / your driving test; антоним — to fail"),
+  ],
+};

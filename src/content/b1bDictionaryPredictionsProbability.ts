@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Предсказания и вероятность» (predictions-probability).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const PREDICTIONS_PROBABILITY_TOPIC: DictionaryTopicData = {
+  slug: "predictions-probability",
+  title: "Предсказания и вероятность",
+  description: "Слова и выражения о прогнозах, вероятности и уверенности: likely, chance, forecast, in the long run, time will tell.",
+  words: [
+    word("likely", "likely", "/ˈlaɪkli/", "вероятный, скорее всего", "The most likely result of the match is a draw.", "Наиболее вероятный результат матча — ничья.", "be likely to do something — вероятно сделать что-то; антоним — unlikely"),
+    word("unlikely", "unlikely", "/ʌnˈlaɪkli/", "маловероятный", "It is unlikely that he will call today.", "Маловероятно, что он позвонит сегодня.", "it is unlikely that… / be unlikely to do"),
+    word("be-likely-to", "be likely to", "/bi ˈlaɪkli tə/", "вероятно, может (сделать что-л.)", "It is likely to snow tonight.", "Сегодня вечером, вероятно, пойдёт снег.", "be likely to + инфинитив; то же, что will probably"),
+    word("be-unlikely-to", "be unlikely to", "/bi ʌnˈlaɪkli tə/", "вряд ли (сделает)", "He is unlikely to agree to our plan.", "Он вряд ли согласится на наш план.", "be unlikely to + инфинитив; = probably won't"),
+    word("possibility", "possibility", "/ˌpɒsəˈbɪləti/", "возможность, вероятность", "There is a possibility that school will be cancelled tomorrow.", "Есть вероятность, что завтра занятия отменят.", "possibility of doing something / possibility that…"),
+    word("probability", "probability", "/ˌprɒbəˈbɪləti/", "вероятность", "The probability of rain is high today.", "Сегодня высокая вероятность дождя.", "in all probability — весьма вероятно"),
+    word("forecast", "forecast", "/ˈfɔːkɑːst/", "прогноз", "The weather forecast says it will be sunny at the weekend.", "В прогнозе погоды говорится, что на выходных будет солнечно.", "weather forecast — прогноз погоды; мн. ч. forecasts"),
+    word("to-forecast", "to forecast", "/tə ˈfɔːkɑːst/", "прогнозировать", "Experts forecast that prices will rise next year.", "Эксперты прогнозируют, что цены вырастут в следующем году.", "формы: forecast – forecast – forecast (без -ed)"),
+    word("to-predict", "to predict", "/tə prɪˈdɪkt/", "предсказывать", "It is difficult to predict what will happen in ten years.", "Трудно предсказать, что произойдёт через десять лет.", "to predict + существительное или придаточное с will"),
+    word("to-expect", "to expect", "/tʊ ɪkˈspekt/", "ожидать, рассчитывать", "We expect the train to arrive at six.", "Мы ожидаем, что поезд прибудет в шесть.", "expect somebody to do something — ожидать, что кто-то что-то сделает"),
+    word("expectation", "expectation", "/ˌekspekˈteɪʃn/", "ожидание", "My expectations were high, but the trip was boring.", "Мои ожидания были высокими, но поездка оказалась скучной.", "чаще во мн. ч. expectations; live up to expectations — оправдать ожидания"),
+    word("doubt", "doubt", "/daʊt/", "сомнение", "There is some doubt about the date of the meeting.", "Есть некоторые сомнения по поводу даты встречи.", "без артикля: there is no doubt — нет сомнений"),
+    word("to-doubt", "to doubt", "/tə ˈdaʊt/", "сомневаться", "I doubt that she will come to the party.", "Я сомневаюсь, что она придёт на вечеринку.", "I doubt (that)… — сомневаюсь, что…; I don't doubt — я не сомневаюсь"),
+    word("no-doubt", "no doubt", "/ˌnəʊ ˈdaʊt/", "несомненно, без сомнения", "No doubt he will be late again.", "Несомненно, он снова опоздает."),
+    word("certain", "certain", "/ˈsɜːtn/", "уверенный; несомненный", "I am certain that he is right.", "Я уверен, что он прав.", "be certain of / that…; антоним — uncertain"),
+    word("uncertain", "uncertain", "/ʌnˈsɜːtn/", "неуверенный, неясный", "The future of the project is still uncertain.", "Будущее проекта всё ещё неясно.", "приставка un- + certain"),
+    word("supposedly", "supposedly", "/səˈpəʊzɪdli/", "предположительно, якобы", "Supposedly, this is the best café in town.", "Предположительно, это лучшее кафе в городе.", "подчёркивает, что говорящий сам не уверен в информации"),
+    word("in-the-long-run", "in the long run", "/ɪn ðə ˌlɒŋ ˈrʌn/", "в долгосрочной перспективе", "In the long run, learning English will help your career.", "В долгосрочной перспективе изучение английского поможет твоей карьере."),
+    word("in-the-short-term", "in the short term", "/ɪn ðə ˌʃɔːt ˈtɜːm/", "в краткосрочной перспективе", "In the short term, the new rule may cause problems.", "В краткосрочной перспективе новое правило может создать проблемы.", "антоним по смыслу — in the long run"),
+    word("trend", "trend", "/trend/", "тенденция", "There is a growing trend of working from home.", "Растёт тенденция к работе из дома.", "a growing trend — растущая тенденция"),
+    word("unpredictable", "unpredictable", "/ˌʌnprɪˈdɪktəbl/", "непредсказуемый", "The weather in the mountains is very unpredictable.", "Погода в горах очень непредсказуемая.", "приставка un- + predictable (предсказуемый)"),
+    word("chances-are", "chances are", "/ˌtʃɑːnsɪz ˈɑː/", "скорее всего, вероятнее всего", "Chances are, he has already left.", "Скорее всего, он уже ушёл.", "разговорное; после chances are можно поставить (that)"),
+    word("almost-certainly", "almost certainly", "/ˌɔːlməʊst ˈsɜːtnli/", "почти наверняка", "She has studied hard, so she will almost certainly pass the exam.", "Она усердно занималась, поэтому почти наверняка сдаст экзамен.", "ставится после will, перед смысловым глаголом"),
+    word("there-is-a-chance", "there is a chance", "/ðeər ɪz ə ˈtʃɑːns/", "есть вероятность, есть шанс", "There is a chance that it will snow at the weekend.", "Есть вероятность, что на выходных пойдёт снег.", "there is a chance of doing something / there is a chance that…"),
+    word("hopefully", "hopefully", "/ˈhəʊpfəli/", "будем надеяться", "Hopefully, the weather will be better tomorrow.", "Будем надеяться, завтра погода будет лучше.", "выражает надежду говорящего, а не «с надеждой»"),
+    word("to-imagine", "to imagine", "/tʊ ɪˈmædʒɪn/", "представлять себе, воображать", "I can imagine how happy she will be.", "Я могу представить, как она будет счастлива.", "imagine + V-ing: Imagine living on Mars."),
+    word("by-2050", "by 2050", "/baɪ ˌtwenti ˈfɪfti/", "к 2050 году", "By 2050, many cities will use only green energy.", "К 2050 году многие города будут использовать только зелёную энергию.", "by + срок — «к какому-то моменту»; in 2050 — «в 2050 году»"),
+    word("i-suppose", "I suppose", "/aɪ səˈpəʊz/", "я полагаю, наверное", "I suppose he is still at work.", "Я полагаю, он всё ещё на работе.", "разговорное; звучит менее уверенно, чем I think"),
+    word("chance", "chance", "/tʃɑːns/", "шанс, вероятность", "There is a good chance that we will win.", "Есть хороший шанс, что мы победим.", "a good / high chance of doing something"),
+    word("time-will-tell", "time will tell", "/ˌtaɪm wɪl ˈtel/", "время покажет", "Maybe he will change his mind — time will tell.", "Может быть, он передумает — время покажет."),
+  ],
+};

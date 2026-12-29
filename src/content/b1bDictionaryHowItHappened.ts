@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Как это было».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const HOW_IT_HAPPENED_TOPIC: DictionaryTopicData = {
+  slug: "how-it-happened",
+  title: "Как это было",
+  description: "Слова и связки для рассказа о прошлом: как соединить события, показать, что случилось раньше, и описать неожиданный поворот.",
+  words: [
+    word("narrative", "narrative", "/ˈnærətɪv/", "рассказ, повествование", "The teacher asked us to write a short narrative about a memorable day.", "Учитель попросил нас написать короткий рассказ о запомнившемся дне.", "прилагательное narrative — повествовательный: a narrative text"),
+    word("realise", "to realise", "/tə ˈrɪəlaɪz/", "осознать, понять", "I suddenly realised that I had left my phone at home.", "Я вдруг понял, что оставил телефон дома.", "в американском варианте — realize; после realise часто идёт that"),
+    word("all-of-a-sudden", "all of a sudden", "/ˌɔːl əv ə ˈsʌdn/", "внезапно, вдруг", "All of a sudden, the lights went out and everyone screamed.", "Внезапно погас свет, и все закричали.", "синонимы: suddenly, unexpectedly"),
+    word("fortunately", "fortunately", "/ˈfɔːtʃənətli/", "к счастью", "Fortunately, we arrived at the station just in time.", "К счастью, мы приехали на вокзал как раз вовремя.", "ставим в начало предложения и выделяем запятой"),
+    word("unfortunately", "unfortunately", "/ʌnˈfɔːtʃənətli/", "к сожалению", "Unfortunately, I had left my passport at home.", "К сожалению, я оставил паспорт дома."),
+    word("meanwhile", "meanwhile", "/ˈmiːnwaɪl/", "тем временем, а в это время", "I was cooking dinner. Meanwhile, the children were playing in the garden.", "Я готовил ужин. Тем временем дети играли в саду.", "связывает два одновременных действия"),
+    word("by-the-time", "by the time", "/baɪ ðə ˈtaɪm/", "к тому времени как, когда", "By the time we got to the cinema, the film had already started.", "Когда мы добрались до кинотеатра, фильм уже начался.", "by the time + Past Simple, главное предложение — в Past Perfect"),
+    word("as-soon-as", "as soon as", "/əz ˈsuːn əz/", "как только", "As soon as she saw me, she started laughing.", "Как только она меня увидела, она начала смеяться.", "as soon as + Past Simple, затем второе действие в Past Simple или Past Perfect"),
+    word("afterwards", "afterwards", "/ˈɑːftəwədz/", "после, потом, впоследствии", "We watched a film and afterwards we went for a walk.", "Мы посмотрели фильм, а потом пошли гулять.", "в американском варианте — afterward"),
+    word("turn-out", "to turn out", "/tə ˌtɜːn ˈaʊt/", "оказаться, обернуться", "The test turned out to be easier than I had expected.", "Тест оказался легче, чем я ожидал.", "turn out + to be / that: It turned out that…"),
+    word("end-up", "to end up", "/tə ˌend ˈʌp/", "в итоге оказаться, закончить (чем-то)", "We got lost and ended up in a small village.", "Мы заблудились и в итоге оказались в маленькой деревне.", "end up + место или V-ing: we ended up staying at home"),
+    word("look-back", "to look back", "/tə ˌlʊk ˈbæk/", "оглядываться назад, вспоминать", "When I look back, I understand how lucky I was.", "Когда я оглядываюсь назад, я понимаю, как мне повезло.", "look back on something — вспоминать что-то"),
+    word("recall", "to recall", "/tə rɪˈkɔːl/", "вспоминать, припоминать", "I can't recall where I put my keys.", "Не могу вспомнить, куда я положил ключи.", "чаще в вопросах и отрицаниях; более формально, чем remember"),
+    word("recognise", "to recognise", "/tə ˈrekəɡnaɪz/", "узнавать (знакомого, место)", "I didn't recognise her because she had cut her hair.", "Я её не узнал, потому что она подстриглась.", "в американском варианте — recognize"),
+    word("notice", "to notice", "/tə ˈnəʊtɪs/", "замечать, обратить внимание", "She noticed that the door was open.", "Она заметила, что дверь открыта.", "notice somebody do / doing something"),
+    word("incident", "incident", "/ˈɪnsɪdənt/", "происшествие, случай", "Nobody was hurt in the incident, but the car was damaged.", "В этом происшествии никто не пострадал, но машина была повреждена."),
+    word("coincidence", "coincidence", "/kəʊˈɪnsɪdəns/", "совпадение", "It was a strange coincidence: we had chosen the same hotel.", "Это было странное совпадение: мы выбрали один и тот же отель.", "What a coincidence! — Какое совпадение!"),
+    word("in-the-meantime", "in the meantime", "/ɪn ðə ˈmiːntaɪm/", "тем временем, а пока", "The doctor was busy, so in the meantime we waited in the hall.", "Доктор был занят, поэтому пока мы ждали в холле.", "in the meantime = meanwhile, но чаще стоит внутри предложения"),
+    word("flashback", "flashback", "/ˈflæʃbæk/", "воспоминание о прошлом (в фильме, книге)", "The film uses flashbacks to show the hero's childhood.", "В фильме используются воспоминания о прошлом, чтобы показать детство героя."),
+    word("narrator", "narrator", "/nəˈreɪtə/", "рассказчик", "The narrator tells the story in the first person.", "Рассказчик ведёт повествование от первого лица."),
+    word("opening", "opening", "/ˈəʊpnɪŋ/", "начало (рассказа, фильма)", "The opening of the story describes a stormy night.", "В начале рассказа описывается грозовая ночь.", "антоним — ending (концовка)"),
+    word("break-out", "to break out", "/tə ˌbreɪk ˈaʊt/", "начаться, разразиться (о пожаре, войне, грозе)", "A fire broke out on the top floor of the hotel, but nobody was hurt.", "На верхнем этаже отеля вспыхнул пожар, но никто не пострадал.", "break out – broke out – broken out; о пожаре, войне, болезни, ссоре"),
+    word("shortly-after", "shortly after", "/ˌʃɔːtli ˈɑːftə/", "вскоре после", "Shortly after the accident, the police arrived.", "Вскоре после аварии приехала полиция."),
+    word("at-the-beginning", "at the beginning", "/ət ðə bɪˈɡɪnɪŋ/", "в начале", "At the beginning of the story, the main character feels lonely.", "В начале рассказа главный герой чувствует себя одиноким.", "at the beginning of something; в конце — at the end of"),
+    word("earlier", "earlier", "/ˈɜːliə/", "раньше, ранее", "I had met her earlier that week, but I couldn't remember her name.", "Я встречал её ранее на той неделе, но не мог вспомнить её имя.", "Past Perfect + earlier = действие произошло ещё раньше"),
+    word("eventually", "eventually", "/ɪˈventʃuəli/", "в конце концов, в итоге", "Eventually, we found a hotel and spent the night there.", "В конце концов мы нашли гостиницу и переночевали там.", "не путай с possibly — «возможно»"),
+    word("unexpectedly", "unexpectedly", "/ˌʌnɪkˈspektɪdli/", "неожиданно", "He arrived unexpectedly on Friday evening.", "Он неожиданно приехал в пятницу вечером.", "прилагательное — unexpected"),
+    word("out-of-the-blue", "out of the blue", "/ˌaʊt əv ðəˈbluː/", "неожиданно, как гром среди ясного неба", "She called me out of the blue after five years.", "Она позвонила мне неожиданно, спустя пять лет.", "разговорное выражение; синоним — all of a sudden"),
+    word("by-chance", "by chance", "/baɪ ˈtʃɑːns/", "случайно", "I found my old diary by chance when I was cleaning the room.", "Я случайно нашёл старый дневник, когда убирал комнату."),
+    word("to-my-surprise", "to my surprise", "/tə maɪ səˈpraɪz/", "к моему удивлению", "To my surprise, he remembered my name.", "К моему удивлению, он помнил моё имя.", "местоимение можно менять: to his / her surprise"),
+  ],
+};

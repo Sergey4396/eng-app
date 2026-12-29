@@ -1,0 +1,43 @@
+// Словарь B1.2 · Тема «Планы и амбиции».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const FUTURE_PLANS_TOPIC: DictionaryTopicData = {
+  slug: "future-plans",
+  title: "Планы и амбиции",
+  description: "Слова о планах, целях и договорённостях: как говорить о намерениях, подготовке и будущих переменах на уровне B1.",
+  words: [
+    word("ambition", "ambition", "/æmˈbɪʃn/", "стремление, мечта, честолюбие", "Her ambition is to become a successful architect.", "Её цель — стать успешным архитектором.", "ambition to do something; прилагательное — ambitious"),
+    word("aim", "aim", "/eɪm/", "цель, намерение", "My main aim for this year is to speak English fluently.", "Моя главная цель на этот год — свободно говорить по-английски.", "with the aim of doing something — с целью сделать что-то"),
+    word("aim-to", "to aim to", "/tə ˈeɪm tə/", "ставить себе целью, стремиться", "We aim to finish the project by Friday.", "Мы ставим целью закончить проект к пятнице.", "aim to do something; также aim at doing something"),
+    word("intention", "intention", "/ɪnˈtenʃn/", "намерение", "I have no intention of changing my plans.", "У меня нет намерения менять свои планы.", "intention of doing something / to do something"),
+    word("intend", "to intend", "/tə ɪnˈtend/", "намереваться, планировать", "We intend to move to a bigger flat next year.", "Мы намереваемся переехать в следующем году в квартиру побольше.", "intend to do something; звучит более формально, чем plan"),
+    word("arrange", "to arrange", "/tə əˈreɪndʒ/", "организовать, договориться", "My parents arranged a surprise party for my birthday.", "Родители организовали для меня сюрприз на день рождения.", "arrange to do something; arrange something for somebody"),
+    word("arrangement", "arrangement", "/əˈreɪndʒmənt/", "договорённость, приготовления", "We have made all the arrangements for the trip.", "Мы всё подготовили и обо всём договорились для поездки.", "make arrangements for something; чаще во множественном числе"),
+    word("make-up-your-mind", "to make up your mind", "/tə ˌmeɪk ʌp jɔː ˈmaɪnd/", "принять решение, определиться", "I can't make up my mind about which course to choose.", "Я никак не могу решиться, какой курс выбрать.", "= to decide; о другом человеке: make up his / her mind"),
+    word("promise", "to promise", "/tə ˈprɒmɪs/", "обещать", "I promise I'll call you as soon as I arrive.", "Обещаю, я позвоню тебе, как только приеду.", "promise to do something / promise somebody that…"),
+    word("offer", "to offer", "/tu ˈɒfə/", "предлагать, вызваться сделать", "My brother offered to help me with my homework.", "Мой брат предложил помочь мне с домашним заданием.", "offer to do something; offer somebody something"),
+    word("hope-to", "to hope to", "/tə ˈhəʊp tə/", "надеяться (сделать что-то)", "I hope to study abroad next year.", "Я надеюсь в следующем году учиться за рубежом.", "hope to do something; hope for something"),
+    word("gap-year", "gap year", "/ˌɡæp ˈjɪə/", "год перерыва (между школой и вузом)", "My cousin is taking a gap year before university.", "Мой двоюродный брат берёт год перерыва перед университетом.", "чаще с take: take a gap year"),
+    word("take-a-year-off", "to take a year off", "/tə ˌteɪk ə ˌjɪər ˈɒf/", "взять год перерыва (от работы, учёбы)", "He took a year off work to travel around Asia.", "Он взял год перерыва на работе, чтобы попутешествовать по Азии.", "take time off — взять отпуск, сделать перерыв"),
+    word("volunteering", "volunteering", "/ˌvɒlənˈtɪərɪŋ/", "волонтёрство", "Volunteering can teach you a lot of useful skills.", "Волонтёрство может научить множеству полезных навыков.", "неисчисляемое; to volunteer — работать волонтёром"),
+    word("volunteer", "to volunteer", "/tə ˌvɒlənˈtɪə/", "работать волонтёром, вызваться добровольно", "I'd like to volunteer at an animal shelter this summer.", "Мне бы хотелось этим летом поработать волонтёром в приюте для животных.", "volunteer to do something — добровольно вызваться сделать"),
+    word("entrepreneur", "entrepreneur", "/ˌɒntrəprəˈnɜː/", "предприниматель", "My uncle is an entrepreneur who started his own business.", "Мой дядя — предприниматель, который открыл своё дело."),
+    word("start-a-business", "to start a business", "/tə ˌstɑːt ə ˈbɪznəs/", "открыть своё дело, начать бизнес", "She wants to start a business selling handmade clothes.", "Она хочет открыть дело по продаже одежды ручной работы.", "также to set up a business — основать бизнес"),
+    word("enter-university", "to enter university", "/tu ˌentər ˌjuːnɪˈvɜːsəti/", "поступить в университет", "In Russia, students usually enter university after school.", "В России студенты обычно поступают в университет после школы.", "в разговорной речи чаще go to university или get into university"),
+    word("get-a-place", "to get a place", "/tə ˌɡet ə ˈpleɪs/", "получить место (в вузе, на курсе)", "She worked hard and got a place on the medical course.", "Она много занималась и получила место на медицинском курсе.", "get a place at university / on a course"),
+    word("be-about-to", "to be about to", "/tə bi əˈbaʊt tə/", "собираться вот-вот что-то сделать", "We are about to leave — hurry up!", "Мы вот-вот выходим — поторопись!", "be about to do something = собираться сделать это прямо сейчас"),
+    word("on-the-point-of", "to be on the point of", "/tə bi ɒn ðə ˈpɔɪnt əv/", "быть на грани, вот-вот", "She was on the point of crying when she heard the news.", "Она была на грани слёз, когда услышала эту новость.", "on the point of + V-ing: on the point of leaving"),
+    word("in-the-near-future", "in the near future", "/ɪn ðə ˌnɪə ˈfjuːtʃə/", "в ближайшем будущем", "I hope to visit Japan in the near future.", "Надеюсь в ближайшем будущем побывать в Японии."),
+    word("someday", "someday", "/ˈsʌmdeɪ/", "когда-нибудь (в будущем)", "Someday I want to open my own café.", "Когда-нибудь я хочу открыть собственное кафе.", "о неопределённом будущем; в британском варианте также some day"),
+    word("sooner-or-later", "sooner or later", "/ˌsuːnər ɔː ˈleɪtə/", "рано или поздно", "Sooner or later, you will have to make a choice.", "Рано или поздно тебе придётся сделать выбор."),
+    word("motivation", "motivation", "/ˌməʊtɪˈveɪʃn/", "мотивация, побуждение", "My main motivation for learning English is to study abroad.", "Моя главная мотивация учить английский — учёба за рубежом.", "глагол — to motivate — мотивировать; прилагательное — motivated"),
+    word("be-willing-to", "to be willing to", "/tə bi ˈwɪlɪŋ tə/", "быть готовым сделать что-то, хотеть", "She is willing to work part-time to pay for her studies.", "Она готова работать неполный день, чтобы оплачивать учёбу.", "be willing to do something = не против, готов сделать; существительное — willingness"),
+    word("preparation", "preparation", "/ˌprepəˈreɪʃn/", "подготовка", "Good preparation is the key to passing exams.", "Хорошая подготовка — ключ к сдаче экзаменов.", "in preparation for something — в рамках подготовки к чему-то"),
+    word("plan-ahead", "to plan ahead", "/tə ˌplæn əˈhed/", "планировать заранее", "If you want a cheap ticket, you should plan ahead.", "Если хочешь дешёвый билет, планируй заранее."),
+    word("look-ahead", "to look ahead", "/tə ˌlʊk əˈhed/", "смотреть в будущее", "Looking ahead, I see a lot of exciting changes in my life.", "Заглядывая в будущее, я вижу много интересных перемен в своей жизни."),
+    word("study-abroad", "to study abroad", "/tə ˌstʌdi əˈbrɔːd/", "учиться за рубежом", "Many students want to study abroad after school.", "Многие ученики хотят учиться за рубежом после школы."),
+    word("enrol", "to enrol", "/tu ɪnˈrəʊl/", "записываться (на курс, в вуз)", "I'm going to enrol in a photography course.", "Я собираюсь записаться на курс фотографии.", "enrol in / on something; в американском варианте — enroll"),
+    word("apply-for", "to apply for", "/tu əˈplaɪ fə/", "подавать заявление на что-то", "She is applying for a scholarship at a Canadian university.", "Она подаёт заявление на стипендию в канадском университете.", "apply for a job / a place / a visa; apply to a university — подавать документы в вуз"),
+  ],
+};

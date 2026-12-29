@@ -29,6 +29,13 @@ import {
   B1A_GROUP_DICTIONARY_TOPICS,
 } from "@/content/b1aDictionary";
 import { B1A_LESSONS } from "@/content/b1aLessons";
+import { B1B_GROUPS, B1B_TOTAL_ITEMS } from "@/content/b1b";
+import {
+  B1B_DICTIONARY_TOPICS,
+  B1B_DICTIONARY_TOTAL_WORDS,
+  B1B_GROUP_DICTIONARY_TOPICS,
+} from "@/content/b1bDictionary";
+import { B1B_LESSONS } from "@/content/b1bLessons";
 import type { CourseConfig, CourseId } from "@/content/courseTypes";
 import { buildFinalTestBank } from "@/lib/course";
 
@@ -238,6 +245,7 @@ const B1A_COURSE: CourseConfig = defineCourse({
   },
   related: [
     { href: "/b1", label: "← B1" },
+    { href: "/b1b", label: "Ступень B1.2 →" },
     { href: "/a2", label: "← Повторить A2" },
   ],
   groups: B1A_GROUPS,
@@ -248,11 +256,66 @@ const B1A_COURSE: CourseConfig = defineCourse({
   groupDictionaryTopics: B1A_GROUP_DICTIONARY_TOPICS,
 });
 
+const B1B_COURSE: CourseConfig = defineCourse({
+  id: "b1b",
+  level: "B1.2",
+  hub: {
+    eyebrow: "Уровень B1.2 · вторая ступень B1",
+    title: "Английский B1.2: мнения, истории и планы",
+    intro:
+      "B1.2 — вторая половина уровня B1: {groups} тем о прошлом и жизненном опыте, планах и предсказаниях, условиях, правилах и советах, догадках, изобретениях, косвенной речи, городах, книгах и фильмах, науке, будущем планеты и здоровом образе жизни. Здесь {items} пунктов: Past Perfect и narrative tenses, Present Perfect Continuous, used to / be used to, формы будущего, модальные глаголы, условные предложения 0–2, пассив, косвенная речь и relative clauses — плюс около 500 новых слов. Отмечай каждый пункт честно: «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю».",
+    completeMessage:
+      "Курс B1.2 пройден: все уроки, словарь и чек-лист — на твёрдую. Поздравляем — уровень B1 завершён!",
+    finalTestCardText:
+      "Случайные вопросы из всех {lessons} уроков: результат по темам и разбор ошибок. Вопросы и варианты каждый раз новые.",
+    dictionaryCardText:
+      "Слово, транскрипция, перевод, пример и озвучка. Отмечай «Знаю твёрдо», «Знаю, но не твёрдо» или «Не знаю» и повторяй то, в чём ещё не уверен(а).",
+  },
+  dictionary: {
+    intro:
+      "Все слова курса B1.2 по 16 темам: как это было, жизненный опыт и достижения, «раньше и теперь», планы и амбиции, предсказания и вероятность, условия и последствия, правила и обязанности, советы и проблемы, догадки и предположения, изобретения и открытия, косвенная речь, города и достопримечательности, книги, фильмы и музыка, наука и технологии, планета и будущее, здоровье и образ жизни. У каждого слова — транскрипция, перевод, пример с переводом и озвучка.",
+  },
+  finalTest: {
+    storageKey: "eng-app:b1b-final-test-result",
+    title: "Итоговый тест B1.2",
+    intro:
+      "Проверь, как усвоен курс B1.2: {length} случайных вопросов из всех {topics} тем курса — из каждой темы хотя бы один вопрос. Варианты ответа каждый раз перемешиваются. В конце — результат по темам и разбор ошибок со ссылками на уроки.",
+    levels: {
+      excellent: {
+        title: "Отлично! Курс B1.2 освоен",
+        description:
+          "Ты уверенно отвечаешь почти на все вопросы по всем темам. Если хочешь проверить себя ещё раз — пройди тест заново: вопросы и порядок вариантов каждый раз новые.",
+      },
+      good: {
+        title: "Хороший результат!",
+        description:
+          "Большинство тем уже на хорошем уровне. Ниже видно, где есть ошибки: загляни в уроки по этим темам и попробуй пройти тест ещё раз — новый набор вопросов будет другим.",
+      },
+      "keep-going": {
+        title: "Есть над чем поработать",
+        description:
+          "Не переживай: тест охватывает весь курс B1.2 целиком. Начни с тем, где были ошибки, — уроки, словарь и чек-лист помогут подтянуть материал, а тест можно пройти ещё раз.",
+      },
+    },
+  },
+  related: [
+    { href: "/b1", label: "← B1" },
+    { href: "/b1a", label: "← Повторить B1.1" },
+  ],
+  groups: B1B_GROUPS,
+  totalItems: B1B_TOTAL_ITEMS,
+  lessons: B1B_LESSONS,
+  dictionaryTopics: B1B_DICTIONARY_TOPICS,
+  dictionaryTotalWords: B1B_DICTIONARY_TOTAL_WORDS,
+  groupDictionaryTopics: B1B_GROUP_DICTIONARY_TOPICS,
+});
+
 export const COURSES: Record<CourseId, CourseConfig> = {
   a0: A0_COURSE,
   a1: A1_COURSE,
   a2: A2_COURSE,
   b1a: B1A_COURSE,
+  b1b: B1B_COURSE,
 };
 
 export function getCourse(id: CourseId): CourseConfig {

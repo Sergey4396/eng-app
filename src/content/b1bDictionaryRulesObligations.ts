@@ -1,0 +1,43 @@
+// Словарь B1.2 · Тема «Правила и обязанности» (rules-obligations).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const RULES_OBLIGATIONS_TOPIC: DictionaryTopicData = {
+  slug: "rules-obligations",
+  title: "Правила и обязанности",
+  description: "Слова об обязанностях, запретах и разрешениях: compulsory, forbidden, to require, curfew, to be allowed to, dress code.",
+  words: [
+    word("duty", "duty", "/ˈdjuːti/", "обязанность, долг", "It is our duty to help elderly neighbours.", "Наш долг — помогать пожилым соседям.", "во мн. ч. duties — обязанности; on duty — на дежурстве"),
+    word("obligation", "obligation", "/ˌɒblɪˈɡeɪʃn/", "обязательство, обязанность", "You have a legal obligation to pay taxes.", "У тебя есть юридическая обязанность платить налоги.", "under an obligation — быть обязанным"),
+    word("compulsory", "compulsory", "/kəmˈpʌlsəri/", "обязательный (по правилам)", "Sport is compulsory at our school.", "Физкультура в нашей школе обязательна.", "антоним — optional; о том, что требуют правила или закон"),
+    word("mandatory", "mandatory", "/ˈmændətəri/", "обязательный, предписанный", "Wearing a helmet is mandatory on this road.", "На этой дороге шлем обязателен.", "формальный синоним compulsory"),
+    word("optional", "optional", "/ˈɒpʃənl/", "необязательный, по выбору", "The second course is optional, but I recommend it.", "Второй курс необязательный, но я его рекомендую.", "антоним compulsory"),
+    word("voluntary", "voluntary", "/ˈvɒləntri/", "добровольный", "She does voluntary work at the animal shelter.", "Она занимается добровольной работой в приюте для животных.", "voluntary work — неоплачиваемая работа по желанию"),
+    word("permitted", "permitted", "/pəˈmɪtɪd/", "разрешённый", "Smoking is not permitted in the building.", "Курение в здании запрещено.", "be permitted to do something; антоним forbidden"),
+    word("forbidden", "forbidden", "/fəˈbɪdn/", "запрещённый", "Taking photos here is strictly forbidden.", "Фотографировать здесь строго запрещено.", "be forbidden to do something; антоним permitted"),
+    word("to-allow", "to allow", "/tʊ əˈlaʊ/", "разрешать", "My parents allow me to stay out until ten.", "Родители разрешают мне гулять до десяти.", "allow somebody to do something"),
+    word("to-require", "to require", "/tə rɪˈkwaɪə/", "требовать", "The job requires good computer skills.", "Эта работа требует хороших навыков работы с компьютером.", "require somebody to do something"),
+    word("requirement", "requirement", "/rɪˈkwaɪəmənt/", "требование", "The main requirement is a valid passport.", "Главное требование — действующий паспорт."),
+    word("responsibility", "responsibility", "/rɪˌspɒnsəˈbɪləti/", "ответственность, обязанность", "Feeding the dog is my responsibility.", "Кормить собаку — моя обязанность.", "take responsibility for — взять на себя ответственность за"),
+    word("to-obey", "to obey", "/tʊ əˈbeɪ/", "подчиняться, соблюдать", "Soldiers must obey orders.", "Солдаты должны подчиняться приказам.", "obey the rules / the law; антоним disobey"),
+    word("to-break-a-rule", "to break a rule", "/tə ˌbreɪk ə ˈruːl/", "нарушить правило", "If you break a rule, you will get a warning.", "Если ты нарушишь правило, получишь предупреждение.", "break the rules — нарушать правила"),
+    word("discipline", "discipline", "/ˈdɪsəplɪn/", "дисциплина", "The school is famous for its strict discipline.", "Школа известна своей строгой дисциплиной.", "self-discipline — самодисциплина"),
+    word("ban", "ban", "/bæn/", "запрет", "The government introduced a ban on smoking in cafés.", "Правительство ввело запрет на курение в кафе.", "a ban on something"),
+    word("to-ban", "to ban", "/tə ˈbæn/", "запрещать", "Our school has banned mobile phones during lessons.", "Наша школа запретила телефоны на уроках."),
+    word("curfew", "curfew", "/ˈkɜːfjuː/", "комендантский час; время, когда нужно быть дома", "Teenagers in the town have a curfew after ten o'clock.", "Подросткам в городе нельзя выходить после десяти.", "в Великобритании — время, к которому дети должны быть дома"),
+    word("restriction", "restriction", "/rɪˈstrɪkʃn/", "ограничение", "There are special restrictions on the use of water in summer.", "Летом действуют особые ограничения на использование воды."),
+    word("to-restrict", "to restrict", "/tə rɪˈstrɪkt/", "ограничивать", "The new law restricts the sale of energy drinks.", "Новый закон ограничивает продажу энергетиков."),
+    word("to-limit", "to limit", "/tə ˈlɪmɪt/", "ограничивать", "We should limit the time we spend online.", "Нам следует ограничивать время, которое мы проводим в сети."),
+    word("to-forbid", "to forbid", "/tə fəˈbɪd/", "запрещать", "My parents forbid me to use the phone at night.", "Родители запрещают мне пользоваться телефоном ночью.", "forbid – forbade – forbidden; forbid somebody to do something"),
+    word("to-enforce", "to enforce", "/tʊ ɪnˈfɔːs/", "обеспечивать соблюдение (закона, правил)", "The police are there to enforce the law.", "Полиция следит за соблюдением закона.", "enforce the law / a rule — заставлять соблюдать"),
+    word("punishment", "punishment", "/ˈpʌnɪʃmənt/", "наказание", "The usual punishment for cheating is a bad mark.", "Обычное наказание за списывание — плохая оценка."),
+    word("to-be-supposed-to", "to be supposed to", "/tə bi səˈpəʊzd tuː/", "должен, предполагается (по правилам или договорённости)", "You are supposed to turn off your phone in the cinema.", "В кинотеатре ты должен выключать телефон.", "be supposed to do — так положено по правилам или договорённости"),
+    word("to-be-allowed-to", "to be allowed to", "/tə bi əˈlaʊd tuː/", "иметь разрешение (что-либо делать)", "We are not allowed to use dictionaries in the exam.", "На экзамене нам не разрешают пользоваться словарями.", "be allowed to + инфинитив"),
+    word("to-be-in-charge-of", "to be in charge of", "/tə bi ɪn ˈtʃɑːdʒ əv/", "отвечать за, руководить", "Ms Brown is in charge of the school library.", "Госпожа Браун отвечает за школьную библиотеку."),
+    word("house-rules", "house rules", "/ˈhaʊs ruːlz/", "домашние правила; правила заведения", "Our house rules are simple: no shoes inside and no loud music after ten.", "Наши домашние правила просты: без обуви в доме и без громкой музыки после десяти."),
+    word("dress-code", "dress code", "/ˈdres kəʊd/", "дресс-код, правила одежды", "The restaurant has a smart dress code.", "В ресторане действует дресс-код: элегантная одежда."),
+    word("safety-rules", "safety rules", "/ˈseɪfti ruːlz/", "правила безопасности", "We learned the safety rules before the experiment.", "Мы выучили правила безопасности перед экспериментом."),
+    word("to-respect", "to respect", "/tə rɪˈspekt/", "уважать, соблюдать", "Students should respect their teachers and classmates.", "Ученики должны уважать учителей и одноклассников."),
+    word("to-break-the-law", "to break the law", "/tə ˌbreɪk ðə ˈlɔː/", "нарушать закон", "It is wrong to break the law, even if nobody sees you.", "Нарушать закон неправильно, даже если никто тебя не видит."),
+  ],
+};

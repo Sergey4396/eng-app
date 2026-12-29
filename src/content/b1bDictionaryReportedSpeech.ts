@@ -1,0 +1,42 @@
+// Словарь B1.2 · Тема «Косвенная речь».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const REPORTED_SPEECH_TOPIC: DictionaryTopicData = {
+  slug: "reported-speech",
+  title: "Косвенная речь",
+  description: "Глаголы и выражения для передачи чужих слов: как сообщить, спросить, попросить, напомнить или пересказать разговор своими словами.",
+  words: [
+    word("reported-speech", "reported speech", "/rɪˌpɔːtɪd ˈspiːtʃ/", "косвенная речь", "In reported speech we don't use quotation marks.", "В косвенной речи мы не используем кавычки.", "также indirect speech; в косвенной речи времена обычно сдвигаются на шаг назад"),
+    word("direct-speech", "direct speech", "/daɪˌrekt ˈspiːtʃ/", "прямая речь", "«I'm tired,» she said — this is direct speech.", "«Я устала», — сказала она — это прямая речь.", "прямая речь на письме выделяется кавычками"),
+    word("tell", "tell", "/tel/", "говорить, рассказывать (кому-либо)", "She told me that she had lost her keys.", "Она сказала мне, что потеряла ключи.", "tell somebody something — без предлога to: tell me, tell him; say something to somebody"),
+    word("mention", "mention", "/ˈmenʃn/", "упоминать", "He mentioned that he had seen the film before.", "Он упомянул, что уже видел этот фильм.", "mention something to somebody — упомянуть что-либо кому-либо"),
+    word("claim", "claim", "/kleɪm/", "утверждать, заявлять", "The man claimed that he had not seen the thief.", "Мужчина утверждал, что не видел вора.", "claim to be / claim that… — заявлять, что…"),
+    word("remind", "remind", "/rɪˈmaɪnd/", "напоминать", "She reminded me to call my grandmother.", "Она напомнила мне позвонить бабушке.", "remind somebody to do something; remind somebody of somebody — напоминать кого-либо"),
+    word("inform", "inform", "/ɪnˈfɔːm/", "сообщать, информировать", "The teacher informed us that the test had been moved.", "Учитель сообщил нам, что тест перенесли.", "официальный стиль: inform somebody that… / inform somebody of something"),
+    word("admit", "admit", "/ədˈmɪt/", "признавать(ся)", "He admitted that he had broken the window.", "Он признался, что разбил окно.", "admit doing something: He admitted breaking the window."),
+    word("deny", "deny", "/dɪˈnaɪ/", "отрицать", "She denied that she had taken the money.", "Она отрицала, что взяла деньги.", "deny doing something: She denied taking the money."),
+    word("refuse", "refuse", "/rɪˈfjuːz/", "отказываться", "He refused to answer my question.", "Он отказался отвечать на мой вопрос.", "refuse to do something — отказаться делать что-либо"),
+    word("insist", "insist", "/ɪnˈsɪst/", "настаивать", "She insisted that she was right.", "Она настаивала на том, что права.", "insist on something / insist that…"),
+    word("persuade", "persuade", "/pəˈsweɪd/", "уговаривать, убеждать", "I persuaded my friend to come to the concert with me.", "Я уговорил друга пойти со мной на концерт.", "persuade somebody to do something"),
+    word("encourage", "encourage", "/ɪnˈkʌrɪdʒ/", "подбадривать, поддерживать, уговаривать", "My parents encouraged me to try a new hobby.", "Родители поддержали меня и предложили попробовать новое хобби.", "encourage somebody to do something"),
+    word("enquire", "enquire", "/ɪnˈkwaɪə/", "спрашивать, осведомляться", "A woman enquired where the nearest bank was.", "Женщина спросила, где находится ближайший банк.", "амер. вариант inquire; enquire about something"),
+    word("according-to", "according to", "/əˈkɔːdɪŋ tuː/", "согласно чему-либо, по словам", "According to Tom, the shop is closed on Mondays.", "По словам Тома, магазин закрыт по понедельникам.", "according to + существительное или имя, но не according to me"),
+    word("statement", "statement", "/ˈsteɪtmənt/", "заявление, утверждение", "The police wrote down every statement carefully.", "Полиция тщательно записала каждое заявление.", "to make a statement — сделать заявление"),
+    word("speaker", "speaker", "/ˈspiːkə/", "говорящий, выступающий", "The speaker said that the meeting would start at ten.", "Выступающий сказал, что собрание начнётся в десять.", "также «оратор» и «колонка» (speaker)"),
+    word("listener", "listener", "/ˈlɪsənə/", "слушатель", "A good listener remembers what the speaker said.", "Хороший слушатель помнит, что сказал говорящий.", "от глагола listen — слушать"),
+    word("exact-words", "exact words", "/ɪɡˌzækt ˈwɜːdz/", "точные слова", "Try to remember his exact words.", "Постарайся вспомнить его точные слова.", "в косвенной речи мы передаём смысл, а не точные слова"),
+    word("in-your-own-words", "in your own words", "/ɪn jɔːr əʊn ˈwɜːdz/", "своими словами", "Retell the story in your own words.", "Перескажи историю своими словами.", "часто после глаголов retell, explain, describe"),
+    word("paraphrase", "paraphrase", "/ˈpærəfreɪz/", "перефразировать", "Can you paraphrase what the teacher has just said?", "Ты можешь перефразировать то, что только что сказал учитель?", "передавать смысл другими словами"),
+    word("retell", "retell", "/ˌriːˈtel/", "пересказывать", "Retell the dialogue as if you were the main character.", "Перескажи диалог так, как будто ты главный герой.", "retell a story / a conversation"),
+    word("translate", "translate", "/trænzˈleɪt/", "переводить (с языка на язык)", "Could you translate this sentence into English?", "Ты можешь перевести это предложение на английский?", "translate from Russian into English"),
+    word("quote", "quote", "/kwəʊt/", "цитировать; цитата", "He likes to quote his favourite writers.", "Он любит цитировать своих любимых писателей.", "quote somebody — цитировать кого-либо; a quote from a film"),
+    word("quotation", "quotation", "/kwəʊˈteɪʃn/", "цитата", "The opening quotation of the essay is from Shakespeare.", "Начальная цитата в эссе — из Шекспира.", "quotation marks — кавычки"),
+    word("mean", "mean", "/miːn/", "значить, означать", "What does this word mean?", "Что значит это слово?", "в косвенной речи: She asked what the word meant."),
+    word("announce", "announce", "/əˈnaʊns/", "объявлять, сообщать (официально)", "The school announced that the trip had been cancelled.", "Школа объявила, что поездка отменена.", "announce something to somebody / announce that…"),
+    word("greet", "greet", "/ɡriːt/", "приветствовать", "She greeted us with a big smile.", "Она поприветствовала нас широкой улыбкой.", "greet somebody with something — встретить кого-либо чем-либо"),
+    word("introduce", "introduce", "/ˌɪntrəˈdjuːs/", "представлять, знакомить", "He introduced me to his parents.", "Он познакомил меня со своими родителями.", "introduce somebody to somebody — познакомить кого-либо с кем-либо; introduce yourself — представиться"),
+    word("introduction", "introduction", "/ˌɪntrəˈdʌkʃn/", "представление, знакомство; введение", "Let me start with a short introduction.", "Позвольте мне начать с короткого представления.", "an introduction to something — введение во что-либо"),
+    word("thank-somebody", "thank somebody", "/ˈθæŋk ˌsʌmbədi/", "благодарить кого-либо", "He thanked me for helping him with the project.", "Он поблагодарил меня за помощь с проектом.", "thank somebody for something — благодарить кого-либо за что-либо"),
+  ],
+};

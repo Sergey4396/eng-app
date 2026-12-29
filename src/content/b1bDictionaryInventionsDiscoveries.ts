@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Изобретения и открытия».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const INVENTIONS_DISCOVERIES_TOPIC: DictionaryTopicData = {
+  slug: "inventions-discoveries",
+  title: "Изобретения и открытия",
+  description: "Слова и выражения об изобретениях, открытиях и научных прорывах: кто, что и когда создал и как это изменило мир.",
+  words: [
+    word("invent", "invent", "/ɪnˈvent/", "изобретать", "Who invented the first computer?", "Кто изобрёл первый компьютер?", "invent something — изобрести что-либо; не путай с discover — открыть, обнаружить"),
+    word("invention", "invention", "/ɪnˈvenʃn/", "изобретение", "The internet is one of the most important inventions in history.", "Интернет — одно из самых важных изобретений в истории.", "the invention of something — изобретение чего-либо"),
+    word("inventor", "inventor", "/ɪnˈventə/", "изобретатель", "Thomas Edison was a famous American inventor.", "Томас Эдисон был известным американским изобретателем.", "a talented inventor; изобретательница — a female inventor"),
+    word("discover", "discover", "/dɪˈskʌvə/", "открывать, обнаруживать", "Scientists discovered a new planet last year.", "Учёные открыли новую планету в прошлом году.", "discover something — открыть то, что уже существовало: discover a new island"),
+    word("discovery", "discovery", "/dɪˈskʌvəri/", "открытие", "The discovery of penicillin changed medicine.", "Открытие пенициллина изменило медицину.", "make a discovery — совершить открытие"),
+    word("create", "create", "/kriˈeɪt/", "создавать", "The company created a new app for learning languages.", "Компания создала новое приложение для изучения языков.", "create something from something — создать что-либо из чего-либо"),
+    word("develop", "develop", "/dɪˈveləp/", "разрабатывать, развивать", "It took the team five years to develop a new vaccine.", "Команде потребовалось пять лет, чтобы разработать новую вакцину.", "develop a product / a technology; в пассиве: was developed"),
+    word("development", "development", "/dɪˈveləpmənt/", "разработка, развитие", "The development of the smartphone has changed our lives.", "Разработка смартфона изменила нашу жизнь.", "research and development (R&D) — исследования и разработки"),
+    word("breakthrough", "breakthrough", "/ˈbreɪkθruː/", "прорыв, крупное достижение", "The new medicine was a real breakthrough in cancer treatment.", "Новое лекарство стало настоящим прорывом в лечении рака.", "a breakthrough in something — прорыв в чём-либо"),
+    word("innovation", "innovation", "/ˌɪnəˈveɪʃn/", "инновация, нововведение", "This robot is a great example of modern innovation.", "Этот робот — отличный пример современных инноваций.", "часто во мн. ч.: technical innovations — технические новшества"),
+    word("innovative", "innovative", "/ˈɪnəveɪtɪv/", "инновационный, новаторский", "The company is famous for its innovative ideas.", "Компания известна своими инновационными идеями.", "an innovative solution — новаторское решение"),
+    word("engine", "engine", "/ˈendʒɪn/", "двигатель", "The steam engine was one of the key inventions of the industrial era.", "Паровой двигатель был одним из ключевых изобретений индустриальной эпохи.", "a car engine; search engine — поисковая система"),
+    word("light-bulb", "light bulb", "/ˈlaɪt bʌlb/", "лампочка", "The light bulb was invented by Thomas Edison.", "Лампочку изобрёл Томас Эдисон.", "в разговорной речи часто просто bulb"),
+    word("printing-press", "printing press", "/ˈprɪntɪŋ pres/", "печатный станок", "The printing press appeared in the 15th century.", "Печатный станок появился в XV веке.", "invented by Johannes Gutenberg"),
+    word("wheel", "wheel", "/wiːl/", "колесо", "Nobody knows exactly when the wheel was invented.", "Никто не знает точно, когда изобрели колесо.", "on wheels — на колёсах"),
+    word("compass", "compass", "/ˈkʌmpəs/", "компас", "The compass helped sailors find the right direction.", "Компас помогал морякам находить верное направление.", "также «циркуль»"),
+    word("penicillin", "penicillin", "/ˌpenɪˈsɪlɪn/", "пенициллин", "Penicillin was discovered by accident in 1928.", "Пенициллин был открыт случайно в 1928 году.", "ударение на третий слог: /ˌpenɪˈsɪlɪn/"),
+    word("x-ray", "X-ray", "/ˈeks reɪ/", "рентген, рентгеновский снимок", "The X-ray was discovered by Wilhelm Röntgen in 1895.", "Рентгеновское излучение было открыто Вильгельмом Рентгеном в 1895 году.", "to have an X-ray — сделать рентген; an X-ray machine"),
+    word("patent", "patent", "/ˈpætnt/", "патент", "The inventor got a patent for his new machine.", "Изобретатель получил патент на свою новую машину.", "to get / to take out a patent for something"),
+    word("prototype", "prototype", "/ˈprəʊtətaɪp/", "прототип", "The first prototype of the plane was very small.", "Первый прототип самолёта был очень маленьким.", "a working prototype — рабочий прототип"),
+    word("pioneer", "pioneer", "/ˌpaɪəˈnɪə/", "пионер, первопроходец", "Marie Curie was a pioneer in the study of radioactivity.", "Мария Кюри была первопроходцем в изучении радиоактивности.", "a pioneer in something — первопроходец в чём-либо"),
+    word("revolutionise", "revolutionise", "/ˌrevəˈluːʃənaɪz/", "совершать переворот, коренным образом менять", "The internet has revolutionised the way we shop.", "Интернет коренным образом изменил то, как мы делаем покупки.", "амер. написание: revolutionize"),
+    word("era", "era", "/ˈɪərə/", "эпоха, эра", "We live in the era of digital technology.", "Мы живём в эпоху цифровых технологий.", "the digital era; the industrial era"),
+    word("century", "century", "/ˈsentʃəri/", "век, столетие", "The telephone was invented in the 19th century.", "Телефон был изобретён в XIX веке.", "in the 20th century; XXI век — the 21st century"),
+    word("industrial", "industrial", "/ɪnˈdʌstriəl/", "промышленный, индустриальный", "The Industrial Revolution began in Britain in the 18th century.", "Промышленная революция началась в Британии в XVIII веке.", "the Industrial Revolution — промышленная революция"),
+    word("digital", "digital", "/ˈdɪdʒɪtl/", "цифровой", "Most people today use digital cameras.", "Большинство людей сегодня пользуются цифровыми фотоаппаратами.", "digital technology — цифровые технологии"),
+    word("by-accident", "by accident", "/baɪ ˈæksɪdənt/", "случайно", "Alexander Fleming discovered penicillin by accident.", "Александр Флеминг открыл пенициллин случайно.", "синоним by chance; антоним on purpose — специально"),
+    word("come-up-with", "come up with", "/kʌm ʌp wɪð/", "придумать, предложить (идею)", "Our class came up with a great idea for the school project.", "Наш класс придумал отличную идею для школьного проекта.", "come up with an idea / a solution / a plan"),
+    word("turn-into", "turn into", "/tɜːn ˈɪntuː/", "превращаться во что-либо", "His small workshop has turned into a big modern factory.", "Его маленькая мастерская превратилась в большую современную фабрику.", "turn into something — превратиться во что-либо"),
+    word("change-the-world", "change the world", "/ˌtʃeɪndʒ ðə ˈwɜːld/", "изменить мир", "The internet changed the world in just a few years.", "Интернет изменил мир всего за несколько лет.", "change the world / change people's lives — изменить мир / жизнь людей"),
+  ],
+};

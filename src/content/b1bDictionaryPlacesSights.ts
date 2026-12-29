@@ -1,0 +1,43 @@
+// Словарь B1.2 · Тема «Города и достопримечательности».
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const PLACES_SIGHTS_TOPIC: DictionaryTopicData = {
+  slug: "places-sights",
+  title: "Города и достопримечательности",
+  description: "Слова и фразы для описания городов, архитектуры и достопримечательностей: что посмотреть, где находится и чем знаменито место.",
+  words: [
+    word("landmark", "landmark", "/ˈlændmɑːk/", "достопримечательность, ориентир", "The Eiffel Tower is the most famous landmark of Paris.", "Эйфелева башня — самая известная достопримечательность Парижа.", "a famous / well-known landmark"),
+    word("cathedral", "cathedral", "/kəˈθiːdrəl/", "собор", "We climbed to the top of the cathedral to see the city.", "Мы поднялись на вершину собора, чтобы увидеть город.", "ударение на второй слог: /kəˈθiːdrəl/"),
+    word("castle", "castle", "/ˈkɑːsl/", "замок", "The old castle stands on a hill above the river.", "Старый замок стоит на холме над рекой.", "буква t не читается: /ˈkɑːsl/"),
+    word("ruins", "ruins", "/ˈruːɪnz/", "руины, развалины", "We walked around the ruins of the old castle for two hours.", "Мы два часа бродили по руинам старого замка.", "обычно во мн. ч.: the ruins of something — руины чего-либо"),
+    word("monument", "monument", "/ˈmɒnjumənt/", "памятник, монумент", "There is a monument to Pushkin in the centre of the square.", "В центре площади стоит памятник Пушкину.", "a monument to somebody — памятник кому-либо (без of)"),
+    word("fountain", "fountain", "/ˈfaʊntən/", "фонтан", "Children love playing near the fountain in the park.", "Дети любят играть возле фонтана в парке.", "буква t часто не произносится: /ˈfaʊntən/"),
+    word("architecture", "architecture", "/ˈɑːkɪtektʃə/", "архитектура", "The architecture of this old town is amazing.", "Архитектура этого старинного города потрясающая.", "неисчисляемое существительное: modern architecture"),
+    word("historic", "historic", "/hɪˈstɒrɪk/", "исторический (важный, знаменитый)", "This is a historic building where the first president lived.", "Это историческое здание, где жил первый президент.", "historic = важный для истории; historical = относящийся к истории: historical films"),
+    word("medieval", "medieval", "/ˌmediˈiːvl/", "средневековый", "The town is famous for its medieval streets and walls.", "Город известен своими средневековыми улицами и стенами.", "о Средневековье; ударение на последний слог: /ˌmediˈiːvl/"),
+    word("narrow-streets", "narrow streets", "/ˌnærəʊ ˈstriːts/", "узкие улицы", "The old town is full of narrow streets and small cafés.", "Старый город полон узких улиц и маленьких кафе.", "антоним — wide streets — широкие улицы"),
+    word("cobbled-streets", "cobbled streets", "/ˌkɒbld ˈstriːts/", "мощёные улицы", "Tourists love walking along the cobbled streets of the old town.", "Туристы обожают гулять по мощёным улицам старого города.", "cobblestone — булыжник; a cobbled street — мощёная камнем улица"),
+    word("old-town", "old town", "/ˌəʊld ˈtaʊn/", "старый город", "The old town is the most beautiful part of the city.", "Старый город — самая красивая часть города.", "the Old Town — исторический центр города"),
+    word("city-walls", "city walls", "/ˌsɪti ˈwɔːlz/", "городские стены", "You can walk along the city walls and enjoy the view.", "Можно прогуляться по городским стенам и полюбоваться видом.", "часто во мн. ч.: the city walls of Dubrovnik"),
+    word("viewpoint", "viewpoint", "/ˈvjuːpɔɪnt/", "смотровая площадка; точка зрения", "From this viewpoint, you can see the whole city.", "С этой смотровой площадки виден весь город.", "также «точка зрения»: from my viewpoint"),
+    word("panoramic-view", "panoramic view", "/ˌpærəˈræmɪk ˈvjuː/", "панорамный вид", "The hotel has a panoramic view of the sea.", "Из отеля открывается панорамный вид на море.", "a view of something — вид на что-либо"),
+    word("tourist-attraction", "tourist attraction", "/ˌtʊərɪst əˈtrækʃn/", "туристическая достопримечательность", "The Red Square is the main tourist attraction in Moscow.", "Красная площадь — главная туристическая достопримечательность Москвы.", "a popular / main tourist attraction"),
+    word("district", "district", "/ˈdɪstrɪkt/", "район (города, страны)", "We stayed in a quiet district far from the centre.", "Мы остановились в тихом районе далеко от центра.", "a business / residential district — деловой / спальный район"),
+    word("quarter", "quarter", "/ˈkwɔːtə/", "квартал (часть города)", "The old quarter of the city is famous for its art galleries.", "Старый квартал города известен своими художественными галереями.", "часто в названиях: the Latin Quarter in Paris"),
+    word("town-hall", "town hall", "/ˌtaʊn ˈhɔːl/", "мэрия, городская ратуша", "The town hall is the oldest building in the square.", "Ратуша — самое старое здание на площади.", "два слова, основное ударение падает на hall"),
+    word("mosque", "mosque", "/mɒsk/", "мечеть", "The Blue Mosque in Istanbul is a famous sight.", "Голубая мечеть в Стамбуле — известная достопримечательность.", "произносится /mɒsk/, буква s не озвончается"),
+    word("fortress", "fortress", "/ˈfɔːtrəs/", "крепость", "The fortress protected the city from enemies for centuries.", "Крепость веками защищала город от врагов.", "синоним stronghold"),
+    word("dome", "dome", "/dəʊm/", "купол", "The golden dome of the cathedral can be seen from far away.", "Золотой купол собора виден издалека.", "a golden dome — золотой купол"),
+    word("spire", "spire", "/spaɪə/", "шпиль", "The church has a tall spire that reaches the sky.", "У церкви высокий шпиль, уходящий в небо.", "остроконечная верхушка башни или церкви"),
+    word("facade", "facade", "/fəˈsɑːd/", "фасад", "The facade of the theatre was decorated with statues.", "Фасад театра был украшен статуями.", "читается /fəˈsɑːd/ — буква c не произносится"),
+    word("attract", "attract", "/əˈtrækt/", "привлекать", "The festival attracts thousands of tourists every summer.", "Фестиваль привлекает тысячи туристов каждое лето.", "attract somebody; be attracted by something"),
+    word("tourist", "tourist", "/ˈtʊərɪst/", "турист", "Every tourist wants to take a photo of this tower.", "Каждый турист хочет сфотографировать эту башню.", "туризм — tourism, а «туристический» — tourist: tourist information"),
+    word("date-back-to", "date back to", "/ˌdeɪt ˈbæk tuː/", "восходить к (какому-либо времени)", "The cathedral dates back to the 12th century.", "Собор восходит к XII веку.", "date back to + век или год: The castle dates back to 1590."),
+    word("be-located", "be located", "/bi ləʊˈkeɪtɪd/", "находиться, быть расположенным", "The museum is located in the heart of the old town.", "Музей находится в самом сердце старого города.", "синоним be situated; be located in / on / near"),
+    word("must-see", "must-see", "/ˌmʌst ˈsiː/", "то, что обязательно стоит увидеть", "The new museum is a must-see for everyone who visits our city.", "Новый музей обязательно стоит увидеть всем, кто приезжает в наш город.", "a must-see place; a must-see film"),
+    word("picturesque", "picturesque", "/ˌpɪktʃəˈresk/", "живописный", "We spent the weekend in a picturesque village by the lake.", "Мы провели выходные в живописной деревне у озера.", "о месте: a picturesque town — живописный городок"),
+    word("charming", "charming", "/ˈtʃɑːmɪŋ/", "очаровательный", "The hotel is small but very charming.", "Отель небольшой, но очень очаровательный.", "от существительного charm — очарование"),
+    word("worth-visiting", "worth visiting", "/ˌwɜːθ ˈvɪzɪtɪŋ/", "который стоит посетить", "The cathedral is really worth visiting.", "Собор действительно стоит посетить.", "be worth + V-ing: It's worth seeing. — Это стоит увидеть."),
+  ],
+};

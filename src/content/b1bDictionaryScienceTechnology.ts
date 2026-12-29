@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Наука и технологии» (science-technology).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const SCIENCE_TECHNOLOGY_TOPIC: DictionaryTopicData = {
+  slug: "science-technology",
+  title: "Наука и технологии",
+  description: "Слова и фразы о науке, исследованиях и технологиях будущего: области науки, эксперименты, роботы, дроны и космос.",
+  words: [
+    word("scientific", "scientific", "/ˌsaɪənˈtɪfɪk/", "научный", "We need more scientific evidence to prove this theory.", "Нам нужно больше научных доказательств, чтобы подтвердить эту теорию.", "science — наука; scientific — научный; scientist — учёный"),
+    word("researcher", "researcher", "/rɪˈsɜːtʃə/", "исследователь, исследовательница", "Researchers at the university have found a new way to treat the disease.", "Исследователи в университете нашли новый способ лечить эту болезнь.", "research — исследование, исследовать; researcher — тот, кто занимается исследованиями"),
+    word("laboratory", "laboratory", "/ləˈbɒrətri/", "лаборатория", "All the tests were done in a modern laboratory.", "Все тесты были сделаны в современной лаборатории.", "сокращённо — lab: in the laboratory / in the lab"),
+    word("experiment", "experiment", "/ɪkˈsperɪmənt/", "эксперимент, опыт", "The scientists did an experiment with light and water.", "Учёные провели эксперимент со светом и водой.", "do / carry out / perform an experiment — проводить эксперимент"),
+    word("hypothesis", "hypothesis", "/haɪˈpɒθəsɪs/", "гипотеза", "The results of the experiment supported our hypothesis.", "Результаты эксперимента подтвердили нашу гипотезу.", "множественное число — hypotheses /haɪˈpɒθəsiːz/; to test a hypothesis — проверить гипотезу"),
+    word("data", "data", "/ˈdeɪtə/", "данные", "The data from the sensors is analysed by a computer.", "Данные с датчиков анализируются компьютером.", "в современном английском data часто со значением множественного числа (данные); collect data — собирать данные"),
+    word("evidence", "evidence", "/ˈevɪdəns/", "доказательства, данные", "There is no evidence that this diet works.", "Нет доказательств, что эта диета работает.", "неисчисляемое: some evidence (не an evidence); evidence that…"),
+    word("to-analyse", "to analyse", "/tə ˈænəlaɪz/", "анализировать", "We need to analyse the results before we make a conclusion.", "Нам нужно проанализировать результаты, прежде чем делать вывод.", "BrE analyse, AmE analyze; существительное — analysis /əˈnæləsɪs/"),
+    word("to-carry-out-an-experiment", "to carry out an experiment", "/tə ˌkæri aʊt ən ɪkˈsperɪmənt/", "проводить эксперимент", "The students carried out an experiment to see how plants grow in the dark.", "Ученики провели эксперимент, чтобы увидеть, как растения растут в темноте.", "carry – carried – carried; также carry out research / a test — проводить исследование, тест"),
+    word("theory", "theory", "/ˈθɪəri/", "теория", "In theory, the new engine should use less fuel.", "Теоретически новый двигатель должен расходовать меньше топлива.", "in theory — в теории, теоретически; theory of relativity — теория относительности"),
+    word("formula", "formula", "/ˈfɔːmjələ/", "формула", "Water has a simple chemical formula: H2O.", "У воды простая химическая формула: H2O.", "множественное число — formulas (расчётные формулы) или formulae (химические) /ˈfɔːmjəliː/"),
+    word("molecule", "molecule", "/ˈmɒlɪkjuːl/", "молекула", "A water molecule is made of two hydrogen atoms and one oxygen atom.", "Молекула воды состоит из двух атомов водорода и одного атома кислорода.", "be made of / consist of — состоять из"),
+    word("atom", "atom", "/ˈætəm/", "атом", "Everything around us is made of atoms.", "Всё вокруг нас состоит из атомов.", "an atom of oxygen; не путай с molecule — молекула"),
+    word("cell", "cell", "/sel/", "клетка (биологическая)", "Our body is made up of millions of cells.", "Наше тело состоит из миллионов клеток.", "cell — биологическая клетка; также «камера» (в тюрьме) и «ячейка» (в таблице)"),
+    word("gene", "gene", "/dʒiːn/", "ген", "Scientists have found a gene that is responsible for eye colour.", "Учёные нашли ген, отвечающий за цвет глаз.", "gene — ген; genetic — генетический; genetics — генетика"),
+    word("physics", "physics", "/ˈfɪzɪks/", "физика", "Physics was my favourite subject at school.", "Физика была моим любимым предметом в школе.", "неисчисляемое: physics is…; physicist /ˈfɪzɪsɪst/ — физик"),
+    word("chemistry", "chemistry", "/ˈkemɪstri/", "химия", "We did a lot of chemistry experiments last term.", "В прошлом семестре мы провели много экспериментов по химии.", "chemist — химик, а также аптекарь (BrE); chemical — химический; химикат"),
+    word("biology", "biology", "/baɪˈɒlədʒi/", "биология", "Biology helps us understand how living things work.", "Биология помогает понять, как устроены живые организмы.", "biologist — биолог; biological — биологический"),
+    word("astronomy", "astronomy", "/əˈstrɒnəmi/", "астрономия", "Astronomy is the science of stars and planets.", "Астрономия — это наука о звёздах и планетах.", "astronomer — астроном; не путай с astrology — астрология"),
+    word("genetics", "genetics", "/dʒəˈnetɪks/", "генетика", "Recent developments in genetics have changed medicine.", "Последние достижения генетики изменили медицину.", "неисчисляемое: genetics is…; geneticist — генетик"),
+    word("gravity", "gravity", "/ˈɡrævəti/", "гравитация, сила тяжести", "Gravity makes objects fall to the ground.", "Гравитация заставляет предметы падать на землю.", "неисчисляемое; zero gravity — невесомость"),
+    word("artificial-intelligence", "artificial intelligence", "/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/", "искусственный интеллект", "Artificial intelligence is already used in many mobile apps.", "Искусственный интеллект уже используется во многих мобильных приложениях.", "сокращённо AI /ˌeɪ ˈaɪ/; неисчисляемое — без артикля a"),
+    word("robotics", "robotics", "/rəʊˈbɒtɪks/", "робототехника", "Robotics is one of the fastest-growing areas of technology.", "Робототехника — одна из самых быстрорастущих областей технологий.", "неисчисляемое: robotics is…; robot — робот"),
+    word("drone", "drone", "/drəʊn/", "дрон, беспилотник", "Drones are used to take photos and deliver parcels.", "Дроны используют для съёмки и доставки посылок.", "to deliver parcels — доставлять посылки"),
+    word("spacecraft", "spacecraft", "/ˈspeɪskrɑːft/", "космический корабль", "The spacecraft reached Mars after eight months.", "Космический корабль достиг Марса через восемь месяцев.", "множественное число — spacecraft (без -s)"),
+    word("satellite", "satellite", "/ˈsætəlaɪt/", "спутник", "The satellite sends information back to Earth.", "Спутник отправляет информацию обратно на Землю.", "a weather satellite — метеоспутник; satellite TV — спутниковое телевидение"),
+    word("sensor", "sensor", "/ˈsensə/", "датчик", "A sensor in the room checks the temperature every minute.", "Датчик в комнате проверяет температуру каждую минуту.", "sensor — датчик; не путай с censor — цензор"),
+    word("virtual-reality", "virtual reality", "/ˌvɜːtʃuəl riˈæləti/", "виртуальная реальность", "With virtual reality you can visit museums from home.", "С виртуальной реальностью можно посещать музеи из дома.", "сокращённо VR /ˌviː ˈɑː/; a VR headset — очки виртуальной реальности"),
+    word("solar-panel", "solar panel", "/ˌsəʊlə ˈpænl/", "солнечная панель", "Solar panels turn sunlight into electricity.", "Солнечные панели превращают солнечный свет в электричество.", "solar — солнечный; solar energy / solar power — солнечная энергия"),
+    word("powered-by", "powered by", "/ˈpaʊəd baɪ/", "работающий на (источнике энергии)", "This car is powered by electricity, not petrol.", "Этот автомобиль работает на электричестве, а не на бензине.", "be powered by + источник энергии: wind, the sun, batteries; power — приводить в действие"),
+  ],
+};

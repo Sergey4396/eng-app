@@ -1,0 +1,41 @@
+// Словарь B1.2 · Тема «Условия и последствия» (conditions-consequences).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const CONDITIONS_CONSEQUENCES_TOPIC: DictionaryTopicData = {
+  slug: "conditions-consequences",
+  title: "Условия и последствия",
+  description: "Слова и связки об условиях, причинах и последствиях: unless, as long as, otherwise, to lead to, effect, therefore.",
+  words: [
+    word("consequence", "consequence", "/ˈkɒnsɪkwəns/", "последствие", "Global warming has serious consequences for the planet.", "Глобальное потепление имеет серьёзные последствия для планеты.", "as a consequence — в результате; часто во мн. ч. consequences"),
+    word("outcome", "outcome", "/ˈaʊtkʌm/", "результат, исход", "Nobody knows the outcome of the election yet.", "Пока никто не знает исход выборов.", "синоним result; чаще об исходе события или процесса"),
+    word("to-depend-on", "to depend on", "/tə dɪˈpend ɒn/", "зависеть от", "Whether we go out depends on the weather.", "Пойдём ли мы гулять, зависит от погоды.", "It depends — «как когда», «зависит от обстоятельств»"),
+    word("unless", "unless", "/ənˈles/", "если не, если только не", "You won't pass the exam unless you study harder.", "Ты не сдашь экзамен, если не будешь больше заниматься.", "unless = if not; после unless не ставим will"),
+    word("as-long-as", "as long as", "/əz ˈlɒŋ əz/", "при условии что; пока", "You can borrow my bike as long as you return it by six.", "Ты можешь взять мой велосипед при условии, что вернёшь его к шести."),
+    word("provided-that", "provided that", "/prəˈvaɪdɪd ðət/", "при условии, что", "The concert will take place provided that the weather is good.", "Концерт состоится при условии, что погода будет хорошей.", "более формальный вариант as long as"),
+    word("otherwise", "otherwise", "/ˈʌðəwaɪz/", "иначе, в противном случае", "Write down my number, otherwise you will forget it.", "Запиши мой номер, иначе забудешь его."),
+    word("even-if", "even if", "/ˈiːvn ɪf/", "даже если", "Even if it rains, we will go to the park.", "Даже если пойдёт дождь, мы пойдём в парк.", "подчёркивает, что условие ничего не изменит"),
+    word("if-i-were-you", "if I were you", "/ɪf aɪ wɜː ˈjuː/", "на твоём месте", "If I were you, I would apologise to her.", "На твоём месте я бы извинился перед ней.", "после if I were you — would + инфинитив; так дают совет"),
+    word("to-lead-to", "to lead to", "/tə ˈliːd tuː/", "приводить к, вести к", "Too much fast food can lead to health problems.", "Слишком много фастфуда может привести к проблемам со здоровьем.", "lead – led – led; lead to + существительное или V-ing"),
+    word("to-cause", "to cause", "/tə kɔːz/", "быть причиной, вызывать", "Heavy rain caused a lot of damage in the village.", "Сильный дождь причинил много ущерба в деревне."),
+    word("effect", "effect", "/ɪˈfekt/", "эффект, воздействие", "The new law had a positive effect on the environment.", "Новый закон положительно повлиял на окружающую среду.", "have an effect on something; не путай с affect (глагол)"),
+    word("to-affect", "to affect", "/tʊ əˈfekt/", "влиять на, затрагивать", "The noise from the road affects my sleep.", "Шум с дороги влияет на мой сон.", "affect — глагол, effect — существительное"),
+    word("impact", "impact", "/ˈɪmpækt/", "влияние, воздействие", "Social media has a huge impact on young people.", "Соцсети оказывают огромное влияние на молодёжь.", "have an impact on something"),
+    word("benefit", "benefit", "/ˈbenɪfɪt/", "польза, выгода", "One benefit of sport is that it reduces stress.", "Одна из полезных сторон спорта — он снижает стресс.", "benefit of / to something; for the benefit of — на благо"),
+    word("advantage", "advantage", "/ədˈvɑːntɪdʒ/", "преимущество, плюс", "One advantage of living in a city is good transport.", "Одно преимущество жизни в городе — хороший транспорт.", "take advantage of — воспользоваться чем-либо"),
+    word("disadvantage", "disadvantage", "/ˌdɪsədˈvɑːntɪdʒ/", "недостаток, минус", "The main disadvantage of this phone is its price.", "Главный недостаток этого телефона — его цена.", "приставка dis- + advantage"),
+    word("to-suffer", "to suffer", "/tə ˈsʌfə/", "страдать, пострадать", "Many people suffer from headaches because of the heat.", "Многие люди страдают от головной боли из-за жары.", "suffer from something — страдать от чего-либо"),
+    word("to-prevent", "to prevent", "/tə prɪˈvent/", "предотвращать, мешать", "Regular exercise can prevent serious illnesses.", "Регулярные упражнения могут предотвратить серьёзные болезни.", "prevent somebody from doing something — мешать кому-то делать что-то"),
+    word("risk", "risk", "/rɪsk/", "риск", "There is a high risk of forest fires this summer.", "Этим летом высокий риск лесных пожаров.", "a risk of doing something; at risk — в опасности"),
+    word("to-risk", "to risk", "/tə ˈrɪsk/", "рисковать", "If you don't leave now, you risk missing the train.", "Если не уйдёшь сейчас, ты рискуешь опоздать на поезд.", "risk + V-ing (без to)"),
+    word("alternative", "alternative", "/ɔːlˈtɜːnətɪv/", "альтернатива, другой вариант", "Cycling is a healthy alternative to driving.", "Велосипед — здоровая альтернатива машине.", "an alternative to something"),
+    word("to-consider", "to consider", "/tə kənˈsɪdə/", "рассматривать, обдумывать", "We are considering moving to another city.", "Мы обдумываем переезд в другой город.", "consider + V-ing (не consider to do)"),
+    word("in-that-case", "in that case", "/ɪn ˈðæt keɪs/", "в таком случае", "The shop is closed? In that case, we'll go tomorrow.", "Магазин закрыт? В таком случае пойдём завтра."),
+    word("as-a-result", "as a result", "/əz ə rɪˈzʌlt/", "в результате, в итоге", "It rained all day, and as a result, the match was cancelled.", "Весь день шёл дождь, и в результате матч отменили.", "as a result of something — в результате чего-либо"),
+    word("therefore", "therefore", "/ˈðeəfɔː/", "поэтому, следовательно", "The road was icy; therefore, we drove very slowly.", "Дорога была обледеневшей, поэтому мы ехали очень медленно.", "формальнее, чем so; обычно отделяется запятой"),
+    word("thanks-to", "thanks to", "/ˈθæŋks tuː/", "благодаря", "Thanks to her help, I passed the test.", "Благодаря её помощи я сдал тест.", "thanks to + существительное или местоимение; обычно о положительной причине"),
+    word("due-to", "due to", "/ˈdjuː tuː/", "из-за, вследствие", "The flight was delayed due to bad weather.", "Рейс задержали из-за плохой погоды.", "due to + существительное; чаще в формальном стиле"),
+    word("to-avoid", "to avoid", "/tʊ əˈvɔɪd/", "избегать", "Leave early to avoid the traffic.", "Выходи пораньше, чтобы избежать пробок.", "avoid + V-ing (без to)"),
+    word("to-result-in", "to result in", "/tə rɪˈzʌlt ɪn/", "приводить к, иметь результатом", "The heavy snow resulted in many cancelled flights.", "Из-за сильного снегопада отменили много рейсов.", "result in — приводить к; result from — быть следствием"),
+  ],
+};

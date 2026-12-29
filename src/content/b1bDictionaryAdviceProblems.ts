@@ -1,0 +1,43 @@
+// Словарь B1.2 · Тема «Советы и проблемы» (advice-problems).
+
+import { word, type DictionaryTopicData } from "./a0DictionaryShared";
+
+export const ADVICE_PROBLEMS_TOPIC: DictionaryTopicData = {
+  slug: "advice-problems",
+  title: "Советы и проблемы",
+  description: "Слова и фразы, чтобы дать совет, описать трудность, посочувствовать и поддержать: ought to, had better, to deal with, sympathy.",
+  words: [
+    word("suggestion", "suggestion", "/səˈdʒestʃən/", "предложение, совет", "Thanks for your suggestion — I'll think about it.", "Спасибо за предложение — я подумаю.", "make a suggestion — внести предложение"),
+    word("to-suggest", "to suggest", "/tə səˈdʒest/", "предлагать, советовать", "She suggested going to the cinema.", "Она предложила пойти в кино.", "suggest + V-ing (не suggest to do); suggest that somebody (should) do"),
+    word("tip", "tip", "/tɪp/", "совет, подсказка", "Here are some tips on how to learn new words.", "Вот несколько советов, как учить новые слова.", "a tip on / for something"),
+    word("ought-to", "ought to", "/ˈɔːt tuː/", "следует, должен (по моральному долгу)", "You ought to apologise to her.", "Тебе следует извиниться перед ней.", "ought to + инфинитив; отрицание oughtn't to"),
+    word("had-better", "had better", "/həd ˈbetə/", "лучше бы, следует (срочный совет)", "You had better hurry, or you'll miss the bus.", "Тебе лучше поторопиться, иначе опоздаешь на автобус.", "had better + инфинитив без to; отрицание had better not; сокращение you'd better"),
+    word("why-dont-you", "why don't you", "/waɪ ˈdəʊnt juː/", "почему бы тебе не…, а не… ли тебе", "Why don't you talk to your parents about it?", "Почему бы тебе не поговорить об этом с родителями?", "после why don't you — глагол без to; это мягкий совет"),
+    word("how-about", "how about", "/haʊ əˈbaʊt/", "как насчёт…", "How about joining a sports club?", "Как насчёт того, чтобы записаться в спортивный клуб?", "how about + V-ing"),
+    word("trouble", "trouble", "/ˈtrʌbl/", "неприятность, беда", "If you have trouble with maths, ask your teacher for help.", "Если у тебя проблемы с математикой, попроси учителя о помощи.", "have trouble with something / doing something"),
+    word("issue", "issue", "/ˈɪʃuː/", "проблема, вопрос", "We need to discuss an important issue before the trip.", "Нам нужно обсудить важный вопрос перед поездкой.", "мягче и формальнее, чем problem"),
+    word("difficulty", "difficulty", "/ˈdɪfɪkəlti/", "трудность, сложность", "She had difficulty finding the address.", "Ей было трудно найти адрес.", "have difficulty (in) doing something"),
+    word("solution", "solution", "/səˈluːʃn/", "решение (проблемы)", "We need to find a solution to this problem.", "Нам нужно найти решение этой проблемы.", "a solution to something (не for)"),
+    word("to-solve", "to solve", "/tə sɒlv/", "решать (проблему)", "Don't worry, we can solve this problem together.", "Не волнуйся, мы можем решить эту проблему вместе."),
+    word("to-deal-with", "to deal with", "/tə ˈdiːl wɪð/", "иметь дело с, справляться с", "How do you deal with stress before exams?", "Как ты справляешься со стрессом перед экзаменами?", "deal – dealt – dealt; deal with a problem / a person"),
+    word("to-cope-with", "to cope with", "/tə ˈkəʊp wɪð/", "справляться с (трудной ситуацией)", "It is hard to cope with so much homework.", "Трудно справляться с таким большим объёмом домашней работы."),
+    word("worry", "worry", "/ˈwʌri/", "беспокойство, тревога", "His main worry is the final exam.", "Его главное беспокойство — итоговый экзамен.", "worries — заботы, проблемы"),
+    word("to-worry", "to worry", "/tə ˈwʌri/", "волноваться, беспокоиться", "Try not to worry about things you can't change.", "Старайся не беспокоиться о том, что не можешь изменить.", "worry about something — беспокоиться о чём-либо"),
+    word("support", "support", "/səˈpɔːt/", "поддержка", "Thank you for your support during a difficult time.", "Спасибо за поддержку в трудное время."),
+    word("to-support", "to support", "/tə səˈpɔːt/", "поддерживать", "My friends supported me when I failed my driving test.", "Друзья поддерживали меня, когда я завалил экзамен по вождению."),
+    word("sympathy", "sympathy", "/ˈsɪmpəθi/", "сочувствие", "She listened to my story with great sympathy.", "Она выслушала мой рассказ с большим сочувствием.", "express sympathy — выразить сочувствие; не «симпатия»"),
+    word("to-sympathise", "to sympathise", "/ˈsɪmpəθaɪz/", "сочувствовать", "I sympathise with you — it's hard to lose a friend.", "Я тебе сочувствую — тяжело терять друга.", "sympathise with somebody — сочувствовать кому-либо"),
+    word("to-complain", "to complain", "/tə kəmˈpleɪn/", "жаловаться", "He often complains about the noise from the street.", "Он часто жалуется на шум с улицы.", "complain about something / complain to somebody"),
+    word("complaint", "complaint", "/kəmˈpleɪnt/", "жалоба", "The waiter apologised for the mistake after our complaint.", "Официант извинился за ошибку после нашей жалобы.", "make a complaint — подать жалобу"),
+    word("to-disagree", "to disagree", "/tə ˌdɪsəˈɡriː/", "не соглашаться", "I disagree with you, but I respect your opinion.", "Я с тобой не согласен, но уважаю твоё мнение.", "disagree with somebody / something"),
+    word("misunderstanding", "misunderstanding", "/ˌmɪsʌndəˈstændɪŋ/", "недоразумение, непонимание", "It was just a misunderstanding — nobody wanted to hurt you.", "Это было просто недоразумение — никто не хотел тебя обидеть."),
+    word("to-forgive", "to forgive", "/tə fəˈɡɪv/", "прощать", "It is not always easy to forgive people who hurt you.", "Не всегда легко прощать людей, которые тебя обидели.", "forgive – forgave – forgiven; forgive somebody for something"),
+    word("its-worth-trying", "it's worth trying", "/ɪts ˌwɜːθ ˈtraɪɪŋ/", "стоит попробовать", "I know it's hard, but it's worth trying.", "Я знаю, это трудно, но стоит попробовать.", "be worth + V-ing: it's worth trying — стоит попробовать"),
+    word("to-look-on-the-bright-side", "to look on the bright side", "/tə ˌlʊk ɒn ðə ˌbraɪt ˈsaɪd/", "видеть хорошее, смотреть на вещи с оптимизмом", "Even in a bad situation, she always looks on the bright side.", "Даже в плохой ситуации она всегда видит хорошее.", "look on the bright side — «искать плюсы»"),
+    word("not-the-end-of-the-world", "it's not the end of the world", "/ɪts ˌnɒt ði ˌend əv ðə ˈwɜːld/", "это не конец света", "So you failed one test? It's not the end of the world.", "Сдал один тест на двойку? Это не конец света."),
+    word("to-put-yourself-in-somebodys-shoes", "to put yourself in somebody's shoes", "/tə ˌpʊt jɔːself ɪn ˌsʌmbədiz ˈʃuːz/", "поставить себя на чьё-то место", "Try to put yourself in your mum's shoes before you argue with her.", "Попробуй поставить себя на место мамы, прежде чем спорить с ней.", "put yourself in somebody's shoes — представить себя на месте другого человека"),
+    word("to-ask-for-advice", "to ask for advice", "/tʊ ˌɑːsk fər ədˈvaɪs/", "просить совета", "Don't be afraid to ask for advice when you need it.", "Не бойся просить совета, когда он тебе нужен.", "advice неисчисляемое: a piece of advice"),
+    word("to-face-a-problem", "to face a problem", "/tə ˌfeɪs ə ˈprɒbləm/", "столкнуться с проблемой", "Sooner or later you will have to face this problem.", "Рано или поздно тебе придётся столкнуться с этой проблемой."),
+    word("to-get-into-trouble", "to get into trouble", "/tə ˌɡet ɪntə ˈtrʌbl/", "попасть в беду, нарваться на неприятности", "He got into trouble for coming home late.", "У него были неприятности из-за позднего возвращения домой.", "get into trouble with somebody — иметь проблемы с кем-то (начальством, полицией)"),
+  ],
+};

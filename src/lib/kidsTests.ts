@@ -174,7 +174,7 @@ export const KIDS_TEST_FINISH_BONUS = 20;
 // Игры
 // ---------------------------------------------------------------------------
 
-export type KidsGameId = "flying" | "letters" | "spinner" | "moles" | "catch" | "drawing" | "piano";
+export type KidsGameId = "flying" | "letters" | "spinner" | "moles" | "catch" | "runner" | "drawing" | "piano";
 
 export type KidsGameDef = {
   id: KidsGameId;
@@ -226,6 +226,14 @@ export const KIDS_GAMES: KidsGameDef[] = [
     price: 44,
     icons: [img("hedgehogStartImage")],
     hintRu: "Водите пальцем или мышью по полю — ёжик бежит за ним. Яблоки и ягоды дают очки, сыр замедляет ёжика, а молния ускоряет.",
+  },
+  {
+    id: "runner",
+    titleRu: "Бегущий ёжик",
+    descRu: "Ёжик бежит по траве, собирает монеты и уворачивается от стен и луж. Продержитесь 2 минуты!",
+    price: 15,
+    icons: [img("run_00001")],
+    hintRu: "Водите пальцем или мышью по полю — ёжик бежит за пальцем. Собирайте монеты, не врезайтесь в стены и не попадайте в лужи. Раунд длится 2 минуты.",
   },
   {
     id: "drawing",

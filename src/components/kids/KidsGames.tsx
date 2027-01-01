@@ -15,6 +15,7 @@ import KidsMolesGame from "@/components/kids/games/KidsMolesGame";
 import KidsCatchGame from "@/components/kids/games/KidsCatchGame";
 import KidsDrawingGame from "@/components/kids/games/KidsDrawingGame";
 import KidsPianoGame from "@/components/kids/games/KidsPianoGame";
+import KidsRunnerGame from "@/components/kids/games/KidsRunnerGame";
 
 function getServerHash(): string | null {
   return null;
@@ -120,6 +121,7 @@ export default function KidsGames() {
     if (hash === "spinner") return <KidsSpinnerGame onExit={onExit} />;
     if (hash === "moles") return <KidsMolesGame onExit={onExit} />;
     if (hash === "catch") return <KidsCatchGame onExit={onExit} />;
+    if (hash === "runner") return <KidsRunnerGame onExit={onExit} />;
     if (hash === "drawing") return <KidsDrawingGame onExit={onExit} />;
     if (hash === "piano") return <KidsPianoGame onExit={onExit} />;
   }

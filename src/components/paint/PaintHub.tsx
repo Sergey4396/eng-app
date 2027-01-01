@@ -62,14 +62,14 @@ function Catalog({ onOpen }: { onOpen: (id: string) => void }) {
         <div className="mt-6">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Раскраски</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/60 sm:text-base">
-            {PAINT_PAINTINGS.length} раскрасок по английским словам: животные, техника, прилагательные и глаголы. Выберите цвет, узорную краску и ширину
+            {PAINT_PAINTINGS.length} раскрасок по английским словам: животные, техника, прилагательные, глаголы и праздники. Выберите цвет, узорную краску и ширину
             кисти, затем ведите мышкой или пальцем по картинке — краска ложится только туда, где вы провели, и не выходит за границы кусочка. Готовую
             картинку можно скачать.
           </p>
         </div>
 
         {/* Категории */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4" role="tablist" aria-label="Категории раскрасок">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label="Категории раскрасок">
           {PAINT_CATEGORIES.map((cat) => {
             const active = cat.id === category;
             const count = PAINT_PAINTINGS.filter((p) => p.set === cat.id).length;
@@ -93,7 +93,9 @@ function Catalog({ onOpen }: { onOpen: (id: string) => void }) {
                 <span className="min-w-0">
                   <span className="block text-base font-extrabold leading-tight">{cat.titleEn}</span>
                   <span className="mt-0.5 block text-sm leading-tight text-foreground/60">{cat.titleRu}</span>
-                  <span className="mt-1 block text-xs font-semibold text-foreground/45">{count} раскрасок</span>
+                  <span className="mt-1 block text-xs font-semibold text-foreground/45">
+                    {count} {count === 1 ? "раскраска" : count < 5 ? "раскраски" : "раскрасок"}
+                  </span>
                 </span>
               </button>
             );

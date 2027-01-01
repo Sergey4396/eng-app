@@ -36,6 +36,19 @@ const COIN_FRAMES = Array.from({ length: 8 }, (_, i) => `coin0${i + 1}`);
 const WALL_IMAGES = ["wall3", "wall4"];
 const POOL_IMAGES = ["pool1", "pool2", "pool3", "pool4"];
 
+const PRELOAD_IMAGES: string[] = [
+  ...RUN_FRAMES,
+  ...FALL_FRAMES,
+  ...HIT_FRAMES_A,
+  ...HIT_FRAMES_B,
+  ...COIN_FRAMES,
+  ...WALL_IMAGES,
+  ...POOL_IMAGES,
+  "catRunningGrass",
+  "start",
+  "finish",
+];
+
 const HIT_FRAME_A_TIME = 2 / 60;
 const HIT_FRAME_B_TIME = 4 / 60;
 const FALL_FRAME_TIME = 2 / 60;
@@ -91,6 +104,21 @@ export default function KidsRunnerGame({ onExit }: { onExit: () => void }) {
   const hudCoinElRef = useRef<HTMLImageElement>(null);
   const audioRef = useRef(audio);
   audioRef.current = audio;
+  const preloadedRef = useRef<HTMLImageElement[]>([]);
+
+  // Заранее загружаем и декодируем все кадры анимаций, чтобы на медленной сети
+  // ёжик и монеты не «застревали» на первом кадре при быстрой смене src.
+  useEffect(() => {
+    const images = PRELOAD_IMAGES.map((name) => {
+      const image = new Image();
+      image.src = kidsImg(name);
+      return image;
+    });
+    preloadedRef.current = images;
+    for (const image of images) {
+      if (typeof image.decode === "function") void image.decode().catch(() => {});
+    }
+  }, []);
 
   const syncObjects = () => {
     setObjects([...objectsRef.current]);
@@ -605,6 +633,12 @@ export default function KidsRunnerGame({ onExit }: { onExit: () => void }) {
       <p className="mx-auto mt-3 max-w-2xl text-center text-xs leading-relaxed text-foreground/50">
         Водите пальцем или мышью по полю — ёжик бежит за пальцем. Собирайте монеты, не врезайтесь в стены и не попадайте в лужи. Раунд длится 2 минуты.
       </p>
+      {/* Скрытый предзагрузчик всех спрайтов игры (кадры бега, удара, падения, монет, стен и луж). */}
+      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 h-px w-px overflow-hidden opacity-0">
+        {PRELOAD_IMAGES.map((name) => (
+          <img key={name} src={kidsImg(name)} alt="" draggable={false} />
+        ))}
+      </div>
     </KidsShell>
   );
 }

@@ -1713,7 +1713,7 @@ export const PAINT_PAINTINGS: PaintPainting[] = [
   "layers": {
    "1": {
     "url": "/paint/p/set4-p0-1.png",
-    "area": 0.02906
+    "area": 0.02901
    },
    "2": {
     "url": "/paint/p/set4-p0-2.png",
@@ -1721,7 +1721,7 @@ export const PAINT_PAINTINGS: PaintPainting[] = [
    },
    "3": {
     "url": "/paint/p/set4-p0-3.png",
-    "area": 0.06580
+    "area": 0.06577
    },
    "4": {
     "url": "/paint/p/set4-p0-4.png",
@@ -1737,7 +1737,7 @@ export const PAINT_PAINTINGS: PaintPainting[] = [
    },
    "7": {
     "url": "/paint/p/set4-p0-7.png",
-    "area": 0.00864
+    "area": 0.00863
    },
    "8": {
     "url": "/paint/p/set4-p0-8.png",
@@ -1745,15 +1745,15 @@ export const PAINT_PAINTINGS: PaintPainting[] = [
    },
    "9": {
     "url": "/paint/p/set4-p0-9.png",
-    "area": 0.02614
+    "area": 0.02613
    },
    "10": {
     "url": "/paint/p/set4-p0-10.png",
-    "area": 0.01972
+    "area": 0.01971
    },
    "11": {
     "url": "/paint/p/set4-p0-11.png",
-    "area": 0.01299
+    "area": 0.01298
    },
    "12": {
     "url": "/paint/p/set4-p0-12.png",
@@ -1781,7 +1781,7 @@ export const PAINT_PAINTINGS: PaintPainting[] = [
    },
    "18": {
     "url": "/paint/p/set4-p0-18.png",
-    "area": 0.77025
+    "area": 0.77037
    }
   }
  }
